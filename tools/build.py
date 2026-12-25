@@ -527,6 +527,24 @@ def tile_points(cid: str, parquet: Path, cdir: Path, out: Path) -> dict:
             "attributes": attrs}
 
 
+def count_invalid(con, p: str, workers: int = 16) -> int:
+    """Rows whose geometry is not OGC-valid. A coverage item is one row group
+    of a few hundred very large multipolygons, which DuckDB checks on one
+    thread, so split the rows over several cursors."""
+    from concurrent.futures import ThreadPoolExecutor
+    n = con.execute("SELECT count(*) FROM read_parquet(?)", [p]).fetchone()[0]
+    if n < 10_000:
+        def part(i: int) -> int:
+            return con.cursor().execute(
+                "SELECT count(*) FROM (SELECT geometry, row_number() OVER () AS r "
+                "FROM read_parquet(?)) WHERE r % ? = ? AND geometry IS NOT NULL "
+                "AND NOT ST_IsValid(geometry)", [p, workers, i]).fetchone()[0]
+        with ThreadPoolExecutor(workers) as ex:
+            return sum(ex.map(part, range(workers)))
+    return con.execute("SELECT count(*) FROM read_parquet(?) WHERE geometry IS NOT NULL "
+                       "AND NOT ST_IsValid(geometry)", [p]).fetchone()[0]
+
+
 def describe(con, path: Path, epsg: int) -> dict:
     p = str(path)
     cols = con.execute("SELECT column_name, column_type FROM (DESCRIBE SELECT * FROM "
@@ -540,12 +558,20 @@ def describe(con, path: Path, epsg: int) -> dict:
     if epsg == 4326:
         wgs = native
     else:
+        # Each row's envelope, with 20 points on every edge, transformed:
+        # it bounds the transformed geometry closely, while transforming the
+        # metropolitan coverage features themselves (millions of vertices
+        # each) takes minutes.
+        edge = ("list_transform(range(21), lambda i: ST_Point(x0 + (x1 - x0) * i / 20, y0)) || "
+                "list_transform(range(21), lambda i: ST_Point(x0 + (x1 - x0) * i / 20, y1)) || "
+                "list_transform(range(21), lambda i: ST_Point(x0, y0 + (y1 - y0) * i / 20)) || "
+                "list_transform(range(21), lambda i: ST_Point(x1, y0 + (y1 - y0) * i / 20))")
         wgs = con.execute(
             "SELECT ST_XMin(e), ST_YMin(e), ST_XMax(e), ST_YMax(e) FROM (SELECT ST_Extent_Agg("
-            f"ST_Transform(geometry, 'EPSG:{epsg}', 'EPSG:4326', always_xy := true)) e "
-            "FROM read_parquet(?))", [p]).fetchone()
-    invalid = con.execute("SELECT count(*) FROM read_parquet(?) WHERE geometry IS NOT NULL "
-                          "AND NOT ST_IsValid(geometry)", [p]).fetchone()[0]
+            f"ST_Transform(ST_Collect({edge}), 'EPSG:{epsg}', 'EPSG:4326', always_xy := true)) e "
+            "FROM (SELECT bbox.xmin AS x0, bbox.ymin AS y0, bbox.xmax AS x1, bbox.ymax AS y1 "
+            "FROM read_parquet(?) WHERE geometry IS NOT NULL))", [p]).fetchone()
+    invalid = count_invalid(con, p)
     return {
         "columns": [{"name": n, "type": str(t)} for n, t in cols if n != "bbox"],
         "geometry_types": gtypes,
