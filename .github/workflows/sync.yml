@@ -174,6 +174,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: synced-metadata
+          include-hidden-files: true
           path: |
             catalog/
             tools/upstream.json
@@ -186,10 +187,17 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
+      actions: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
+
+      # Remove the generated trees first, so that a file the run no longer
+      # writes (an item ARCEP withdrew) is deleted in the commit, not kept.
+      # The artifact holds the whole catalog/, hand-written AGENTS.md included.
+      - name: Clear the generated metadata
+        run: git rm -r -q catalog tools/reports
 
       - uses: actions/download-artifact@v4
         with:
@@ -204,7 +212,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add catalog tools/upstream.json tools/reports
+          git add -A catalog tools/upstream.json tools/reports
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "chore(sync): record ARCEP's files as of $(date -u +%F)"
           for i in 1 2 3; do
@@ -212,6 +220,14 @@ jobs:
             sleep 10
           done
           exit 1
+
+      # A push with GITHUB_TOKEN starts no workflow. If a catalog edit was
+      # merged during the run, its publish run found the bucket ahead and
+      # stopped, so publish main now. With nothing new it changes nothing.
+      - name: Publish main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish.yml --repo "$GITHUB_REPOSITORY" --ref main
 
   report:
     needs: [probe, rebuild, commit]
@@ -225,10 +241,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          PUBLISHED: ${{ needs.rebuild.outputs.changed }}
         run: |
           title="Sync failed"
           n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" --json number,title \
                 --jq "[.[] | select(.title == \"$title\")][0].number // empty")
-          body="The sync run failed: $RUN. The catalog was restored and the changed collections are retried on the next run; the log names them. A file ARCEP adds that tools/spec.py does not know (a new technology, territory, operator code or column) stops the build on purpose: update tools/spec.py or tools/columns.py. See tools/sync.py."
+          if [ "$PUBLISHED" = "true" ]; then
+            body="The sync run failed after publishing: $RUN. The new data and metadata are live in the bucket. If the commit job failed, the bucket is ahead of main and publish.yml refuses to run: commit the run's synced-metadata artifact (catalog/, tools/reports/, tools/upstream.json) to main. If the documented queries failed, fix the docs the log names. See tools/sync.py."
+          else
+            body="The sync run failed before publishing: $RUN. The catalog was restored and the changed collections are retried on the next run; the log names them. A file ARCEP adds that tools/spec.py does not know (a new technology, territory, operator code or column) stops the build on purpose: update tools/spec.py or tools/columns.py. See tools/sync.py."
+          fi
           if [ -n "$n" ]; then gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body "$body"
           else gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"; fi

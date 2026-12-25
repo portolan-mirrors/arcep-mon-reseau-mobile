@@ -32,7 +32,9 @@ rebuild (only the changed collections, or those named with --collection)
        records the new state.
     4. The offline gates run (tests/run_all.py with CI_LIGHT=1). Only then are
        the rebuilt data files uploaded and the metadata published.
-    5. The work files are deleted.
+    5. The work files are deleted (a dry run keeps work/publish to inspect).
+       work/publish is emptied before each run, so only this run's files
+       upload.
 
     A failure restores catalog/ and tools/, so the next run sees the same
     collections as changed again, and exits 1 so the workflow opens an issue.
@@ -151,6 +153,9 @@ def chiitiler_up(port: int) -> bool:
 
 def rebuild(changed: list[str], state: dict, work: Path, dry_run: bool) -> None:
     raw, out = work / "raw", work / "publish"
+    # Start from an empty publish dir: tools/upload_data.py uploads all of it,
+    # and a stale build of another collection left there must never upload.
+    shutil.rmtree(out, ignore_errors=True)
     saved = snapshot_files([CATALOG, REPORTS, STATE])
     try:
         run([PY, "tools/download.py", "--raw", raw, *sum((["--collection", c] for c in changed), [])])
@@ -180,6 +185,8 @@ def rebuild(changed: list[str], state: dict, work: Path, dry_run: bool) -> None:
     finally:
         shutil.rmtree(raw, ignore_errors=True)
         shutil.rmtree(work / "tmp", ignore_errors=True)
+        if not dry_run:
+            shutil.rmtree(out, ignore_errors=True)
 
 
 def main() -> int:
