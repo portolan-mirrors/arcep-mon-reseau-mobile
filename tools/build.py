@@ -1,0 +1,592 @@
+#!/usr/bin/env python3
+"""Convert the upstream ARCEP files of one or more collections.
+
+    python3 tools/build.py --raw RAW --out PUBLISH [--collection ID ...]
+
+RAW holds the files tools/download.py fetched (``<theme>/<vintage>/...``).
+PUBLISH receives ``<collection>/...`` data files, ready for
+tools/upload_data.py. Each build writes ``tools/reports/<collection>.json``:
+the upstream files it read (key, size, ETag, LastModified), rows, columns,
+value profiles of the styled columns, extents, and the size and sha256
+multihash of every output. tools/make_catalog.py writes the STAC from these
+reports alone, so a rebuild with unchanged input writes the same catalog.
+
+Point collections (CSV): DuckDB reads every column as text, then each column
+whose every value parses as a number (with a comma or a point as the decimal
+separator) and has no leading zero becomes BIGINT or DOUBLE. Columns that hold
+codes (INSEE codes, MCC/MNC, identifiers) stay text whatever they look like.
+Point geometry comes from the coordinate columns ARCEP documents for each file.
+
+Coverage collections (GeoPackage in 7z): one item per territory, holding every
+operator's map for that territory in the territory's source CRS. Each
+feature is kept as ARCEP ships it: one multipolygon per operator, level and
+(in metropolitan France) department. Text attributes are trimmed and an
+empty string becomes NULL; no other value changes.
+
+Guards: every output row count equals the source row count, every coverage
+operator code has a name in tools/spec.py, every GeoPackage's SRID is the one
+ARCEP documents for its territory, and a
+byte-identical duplicate upstream file is read once and recorded.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime
+import gzip
+import hashlib
+import json
+import os
+import re
+import shutil
+import sqlite3
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+
+import spec  # noqa: E402
+import upstream  # noqa: E402
+
+REPORTS = ROOT / "tools" / "reports"
+
+# Columns kept as text whatever their values look like: codes and identifiers.
+TEXT_COLS = re.compile(
+    r"^(insee_.*|code_insee|codgeo|id_.*|num_.*|numero_.*|identifiant_.*|imei|imsi|mcc.*|mnc.*|"
+    r"cell_id|lac|tac|pci|dialed_number|call_number|sms_sending_number|sms_content|trace_name|"
+    r"departement|nom_.*|url|lien_arrete|terminal|operating_system_version|date.*|hour.*|"
+    r"num_arrete|num_zone_arrete|id_dossier)$",
+    re.I,
+)
+
+# Point geometry: (x column, y column, EPSG) per collection, from ARCEP's docs.
+POINT_GEOM = {
+    "mobile-sites": ("longitude", "latitude", 4326),
+    "qos-measurements": ("longitude_start", "latitude_start", 4326),
+    "crowdsourcing-measurements": ("longitude_start", "latitude_start", 4326),
+    "targeted-coverage-zones": ("x_lambert_93", "y_lambert_93", 2154),
+    "targeted-coverage-sites": ("x_lambert_93", "y_lambert_93", 2154),
+    "fixed-4g-sites": ("x_lambert_93", "y_lambert_93", 2154),
+}
+# Coordinate columns dropped after the geometry is built from them: the
+# geometry holds the same numbers. The measurement files keep theirs, since
+# they also carry an end point.
+DROP_AFTER_GEOM = {"mobile-sites", "targeted-coverage-zones", "targeted-coverage-sites",
+                   "fixed-4g-sites"}
+
+# Projection of the x/y columns of the sites files, per department, from
+# documentation_sites.md ("Les coordonnées sont indiquées dans les systèmes de
+# projection suivants").
+SITES_XY_EPSG = {"971": 5490, "972": 5490, "973": 2972, "974": 2975, "976": 4471,
+                 "977": 32620, "978": 32620}
+
+# Columns profiled for the styles and docs.
+PROFILE = {
+    "mobile-sites": ["nom_op", "code_op", "site_5g", "site_4g", "site_3g", "site_2g", "source_file"],
+    "qos-measurements": ["protocole", "operator", "situation", "techno_start", "territory",
+                         "source_file"],
+    "crowdsourcing-measurements": ["protocole", "operator", "techno_start", "source_file"],
+    "targeted-coverage-zones": ["origine_zone", "origine_coordonnees", "num_arrete"],
+    "targeted-coverage-sites": ["op_leader", "sites_mes", "origine_zone", "num_arrete"],
+    "fixed-4g-sites": ["sites_mes", "20801", "20810", "num_arrete"],
+}
+COVERAGE_PROFILE = ["operateur", "operateur_nom", "niveau", "niveau_libelle", "techno", "usage",
+                    "date", "dept", "operateur_infra", "operateur_commercial"]
+COVERAGE_TILE_ATTRS = ["operateur", "operateur_nom", "niveau", "niveau_libelle", "date"]
+
+TIPPECANOE_POINTS = ["-z12", "-r1", "--drop-densest-as-needed", "--extend-zooms-if-still-dropping"]
+
+# PMTiles header centre: tippecanoe writes the maxzoom as the centre zoom and
+# the middle of the bbox, which for France with its overseas territories is
+# in the Atlantic. The browser opens at the centre, so it is set to
+# metropolitan France at zoom 5.
+CENTER = (2.5, 46.6, 5)
+TIPPECANOE_COVERAGE = ["-z11", "--coalesce-densest-as-needed", "--detect-shared-borders",
+                       "--simplification=4", "--no-tiny-polygon-reduction-at-maximum-zoom"]
+
+
+def run(args, **kw) -> None:
+    print("+", " ".join(str(a) for a in args), flush=True)
+    subprocess.run([str(a) for a in args], check=True, **kw)
+
+
+def duck(memory=os.environ.get("ARCEP_DUCKDB_MEMORY", "24GB")):
+    import duckdb
+    con = duckdb.connect()
+    con.execute(f"INSTALL spatial; LOAD spatial; SET memory_limit = '{memory}'; "
+                "SET preserve_insertion_order = true; SET enable_progress_bar = false; "
+                "SET geometry_always_xy = true")
+    return con
+
+
+def multihash(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 22), b""):
+            h.update(chunk)
+    return "1220" + h.hexdigest()
+
+
+def file_entry(path: Path, out_root: Path) -> dict:
+    return {"path": path.relative_to(out_root).as_posix(), "size": path.stat().st_size,
+            "checksum": multihash(path)}
+
+
+def src_entry(f: upstream.UpstreamFile) -> dict:
+    return {**f.to_json(), "url": f.url, "page_url": f.page_url, "vintage": f.vintage}
+
+
+def gpio(*args) -> None:
+    """gpio through tools/gpio_wrap.py (see its docstring), with gpio's own Python."""
+    exe = shutil.which("gpio")
+    if not exe:
+        raise SystemExit("gpio is not on PATH (uv tool install geoparquet-io==1.8.0)")
+    py = Path(exe).resolve().parent / "python"
+    run([py, ROOT / "tools" / "gpio_wrap.py", *args])
+
+
+# --------------------------------------------------------------------------- CSV
+
+
+def csv_relation(paths: list[Path]) -> str:
+    """A DuckDB read_csv call over the files, every column as text."""
+    files = "[" + ", ".join(f"'{p}'" for p in paths) + "]"
+    return (f"read_csv({files}, all_varchar = true, header = true, union_by_name = true, "
+            "filename = true, nullstr = ['', 'NA'], strict_mode = false, sample_size = -1)")
+
+
+def infer_types(con, rel: str, cols: list[str]) -> dict[str, str]:
+    """BIGINT or DOUBLE for each column whose every value is a number with no
+    leading zero; VARCHAR for the rest and for TEXT_COLS."""
+    out = {}
+    cand = [c for c in cols if c != "filename" and not TEXT_COLS.match(c)]
+    if cand:
+        exprs = []
+        for c in cand:
+            q = f'"{c}"'
+            v = f"replace(trim({q}), ',', '.')"
+            # TRY_CAST('4.9' AS BIGINT) rounds rather than failing, so an
+            # integer column is one whose every value is digits only.
+            exprs += [f"count({q})", f"count(TRY_CAST({v} AS DOUBLE))",
+                      f"count_if(regexp_matches(trim({q}), '^-?[0-9]{{1,18}}$'))",
+                      f"count_if(regexp_matches(trim({q}), '^-?0[0-9]'))"]
+        row = con.execute(f"SELECT {', '.join(exprs)} FROM {rel}").fetchone()
+        for i, c in enumerate(cand):
+            n, dbl, big, lead = row[4 * i: 4 * i + 4]
+            if n and dbl == n and lead == 0:
+                out[c] = "BIGINT" if big == n else "DOUBLE"
+    return {c: out.get(c, "VARCHAR") for c in cols if c != "filename"}
+
+
+def empty_columns(con, rel: str, cols: list[str]) -> list[str]:
+    """Columns with no value in any row of any file read. ARCEP's measurement
+    files share one header of about 100 columns whichever test they hold, and
+    the crowdsourcing file fills fewer than ten; a trailing separator on every
+    line of the 4G fixe file makes DuckDB invent ``column18``. The report
+    lists every column dropped."""
+    cand = [c for c in cols if c != "filename"]
+    row = con.execute("SELECT " + ", ".join(f'count(NULLIF(trim("{c}"), \'\'))' for c in cand)
+                      + f" FROM {rel}").fetchone()
+    return [c for c, n in zip(cand, row) if n == 0]
+
+
+def typed_select(types: dict[str, str]) -> str:
+    parts = []
+    for c, t in types.items():
+        q = f'"{c}"'
+        if t == "VARCHAR":
+            # Text is trimmed: the 2026 QoS files spell `situation` both
+            # INTRAIN and "INTRAIN ".
+            parts.append(f"NULLIF(trim({q}), '') AS {q}")
+        else:
+            parts.append(f"CAST(replace(trim({q}), ',', '.') AS {t}) AS {q}")
+    return ", ".join(parts)
+
+
+def build_points(cid: str, files: list[upstream.UpstreamFile], raw: Path, out: Path) -> dict:
+    con = duck()
+    cdir = out / cid
+    cdir.mkdir(parents=True, exist_ok=True)
+    read, dupes, seen = [], [], {}
+    for f in files:
+        if spec.collection_of(f)[1] == "counts":
+            continue
+        if f.etag in seen:
+            dupes.append({"key": f.key, "same_as": seen[f.etag]})
+            continue
+        seen[f.etag] = f.key
+        read.append(f)
+    paths = [raw / f.key.removeprefix(upstream.BUCKET_PREFIX) for f in read]
+    rel = csv_relation(paths)
+    cols = [r[0] for r in con.execute(f"DESCRIBE SELECT * FROM {rel}").fetchall()]
+    # A UTF-8 byte order mark that survives into a header name is removed.
+    clean = {c: c.lstrip("\ufeff").strip() for c in cols}
+    dropped = empty_columns(con, rel, cols)
+    cols = [c for c in cols if c not in dropped]
+    types = infer_types(con, rel, cols)
+    src_rows = con.execute(f"SELECT count(*) FROM {rel}").fetchone()[0]
+    xcol, ycol, epsg = POINT_GEOM[cid]
+    if types.get(xcol) not in ("DOUBLE", "BIGINT") or types.get(ycol) not in ("DOUBLE", "BIGINT"):
+        raise SystemExit(f"{cid}: coordinate columns {xcol}/{ycol} are not numeric: "
+                         f"{types.get(xcol)}/{types.get(ycol)}")
+    con.execute(f"CREATE TEMP TABLE t AS SELECT {typed_select(types)}, "
+                f"regexp_extract(filename, '[^/]+$') AS source_file FROM {rel}")
+    for old, new in clean.items():
+        if old != new and old != "filename":
+            con.execute(f'ALTER TABLE t RENAME COLUMN "{old}" TO "{new}"')
+    # Plausible-coordinate guard: France and its overseas territories. A row
+    # outside keeps its attributes and gets a NULL geometry.
+    if epsg == 4326:
+        ok = (f'"{xcol}" BETWEEN -180 AND 180 AND "{ycol}" BETWEEN -90 AND 90 '
+              f'AND NOT ("{xcol}" = 0 AND "{ycol}" = 0)')
+    else:
+        ok = f'"{xcol}" BETWEEN 0 AND 1300000 AND "{ycol}" BETWEEN 6000000 AND 7200000'
+    geom = (f"CASE WHEN {ok} THEN ST_SetCRS(ST_Point(\"{xcol}\", \"{ycol}\"), 'EPSG:{epsg}') "
+            "END AS geometry")
+    extra = ""
+    if cid == "mobile-sites":
+        cases = " ".join(f"WHEN '{d}' THEN {e}" for d, e in SITES_XY_EPSG.items())
+        extra = f", CASE insee_dep {cases} ELSE 2154 END AS xy_epsg"
+    keep = [c for c in con.execute("DESCRIBE t").fetchall()]
+    names = [k[0] for k in keep]
+    if cid in DROP_AFTER_GEOM:
+        names = [n for n in names if n not in (xcol, ycol)]
+    select = ", ".join(f'"{n}"' for n in names)
+    stage = cdir / f"{cid}.stage.parquet"
+    target = cdir / f"{cid}.parquet"
+    con.execute(f"COPY (SELECT {select}{extra}, {geom} FROM t) TO '{stage}' (FORMAT parquet)")
+    no_geom = con.execute(f"SELECT count(*) FROM t WHERE NOT coalesce({ok}, false)").fetchone()[0]
+    gpio("convert", "geoparquet", stage, target, "--overwrite", "--no-repair-geometry")
+    stage.unlink()
+    rows = con.execute("SELECT count(*) FROM read_parquet(?)", [str(target)]).fetchone()[0]
+    if rows != src_rows:
+        raise SystemExit(f"{cid}: wrote {rows} rows, read {src_rows}")
+    rep = {
+        "collection": cid,
+        "kind": "points",
+        "sources": [src_entry(f) for f in files],
+        "duplicates_skipped": dupes,
+        "empty_columns_dropped": dropped,
+        "rows": rows,
+        "rows_without_geometry": no_geom,
+        "rows_per_file": dict(con.execute(
+            "SELECT source_file, count(*) FROM t GROUP BY 1 ORDER BY 1").fetchall()),
+        "epsg": epsg,
+        "geometry_from": [xcol, ycol],
+        "file": file_entry(target, out),
+        **describe(con, target, epsg),
+        "profiles": profiles(con, target, PROFILE.get(cid, [])),
+    }
+    if "date_start" in names:
+        # ARCEP writes dates as DD/MM/YYYY; the range is the campaign's span.
+        rep["date_range"] = [str(v) if v else None for v in con.execute(
+            "SELECT min(d), max(d) FROM (SELECT TRY_STRPTIME(date_start, '%d/%m/%Y')::DATE d "
+            "FROM t)").fetchone()]
+    counts = [f for f in files if spec.collection_of(f)[1] == "counts"]
+    if counts:
+        rep["counts_5g"] = build_counts(con, counts[0], raw, out)
+    rep["pmtiles"] = tile_points(cid, target, cdir, out)
+    return rep
+
+
+def build_counts(con, f: upstream.UpstreamFile, raw: Path, out: Path) -> dict:
+    """The 5G site count table, as plain (non-spatial) Parquet."""
+    path = raw / f.key.removeprefix(upstream.BUCKET_PREFIX)
+    rel = csv_relation([path])
+    cols = [r[0] for r in con.execute(f"DESCRIBE SELECT * FROM {rel}").fetchall()]
+    types = infer_types(con, rel, cols)
+    target = out / "mobile-sites" / "sites-5g-counts.parquet"
+    con.execute(f"COPY (SELECT {typed_select(types)} FROM {rel} ORDER BY ALL) TO '{target}' "
+                "(FORMAT parquet, COMPRESSION zstd)")
+    rows = con.execute(f"SELECT count(*) FROM read_parquet('{target}')").fetchone()[0]
+    src = con.execute(f"SELECT count(*) FROM {rel}").fetchone()[0]
+    if rows != src:
+        raise SystemExit(f"5G counts: wrote {rows} rows, read {src}")
+    tcols = con.execute(f"DESCRIBE SELECT * FROM read_parquet('{target}')").fetchall()
+    return {"source": src_entry(f), "rows": rows, "file": file_entry(target, out),
+            "columns": [{"name": c[0].lstrip("\ufeff"), "type": c[1]} for c in tcols],
+            "profiles": profiles(con, target, ["NIVGEO", "nom_operateur"]),
+            "date_range": [str(v) for v in con.execute(
+                f"SELECT min(date), max(date) FROM read_parquet('{target}')").fetchone()]}
+
+
+# --------------------------------------------------------------------------- coverage
+
+
+def gpkg_epsg(gpkg: Path) -> int | None:
+    """EPSG code of the GeoPackage's layer CRS. Some ARCEP files store
+    Lambert-93 under a private srs_id (100000, organization NONE), so the WKT
+    is resolved with pyproj rather than trusting the id."""
+    from pyproj import CRS
+    with sqlite3.connect(f"file:{gpkg}?mode=ro", uri=True) as lite:
+        srid, org, org_id, wkt = lite.execute(
+            "SELECT s.srs_id, s.organization, s.organization_coordsys_id, s.definition "
+            "FROM gpkg_geometry_columns g JOIN gpkg_spatial_ref_sys s USING (srs_id)").fetchone()
+    if str(org).upper() == "EPSG":
+        return int(org_id)
+    return CRS.from_wkt(wkt).to_epsg(min_confidence=70)
+
+
+def extract_gpkg(archive: Path, tmp: Path) -> Path:
+    run(["7z", "x", "-y", f"-o{tmp}", archive], stdout=subprocess.DEVNULL)
+    found = list(tmp.glob("*.gpkg"))
+    if len(found) != 1:
+        raise SystemExit(f"{archive.name}: expected one .gpkg, found {[p.name for p in found]}")
+    return found[0]
+
+
+def build_coverage(cid: str, files: list[upstream.UpstreamFile], raw: Path, out: Path,
+                   work: Path) -> dict:
+    con = duck("40GB")
+    cdir = out / cid
+    cdir.mkdir(parents=True, exist_ok=True)
+    by_item: dict[str, list[upstream.UpstreamFile]] = {}
+    for f in files:
+        by_item.setdefault(spec.collection_of(f)[1], []).append(f)
+    ops = " ".join(f"WHEN {k} THEN '{v}'" for k, v in spec.OPERATORS.items())
+    lv = " ".join(f"WHEN '{k}' THEN '{v}'" for k, v in spec.NIVEAUX.items())
+    items = {}
+    seqs = []
+    for item, ifiles in sorted(by_item.items()):
+        terr = spec.coverage_parts(ifiles[0])[1]
+        _iid, terr_name, epsg = spec.TERRITORIES[terr]
+        idir = cdir / item
+        idir.mkdir(parents=True, exist_ok=True)
+        stage = idir / f"{item}.stage.parquet"
+        parts_stage = []
+        per_file = {}
+        with tempfile.TemporaryDirectory(dir=work) as td:
+            for n, f in enumerate(ifiles):
+                ex = Path(td) / str(n)
+                ex.mkdir()
+                gpkg = extract_gpkg(raw / f.key.removeprefix(upstream.BUCKET_PREFIX), ex)
+                desc = con.execute("DESCRIBE SELECT * FROM ST_Read(?)", [str(gpkg)]).fetchall()
+                gcols = [c for c, t, *_ in desc if str(t).startswith("GEOMETRY")]
+                if len(gcols) != 1:
+                    raise SystemExit(f"{gpkg.name}: geometry columns {gcols}")
+                g = f'"{gcols[0]}"'
+                attrs = [c for c, *_ in desc if c not in ("fid", gcols[0])]
+                expected = {"operateur", "date", "techno", "usage", "niveau", "dept"}
+                missing = expected - set(attrs)
+                if missing:
+                    raise SystemExit(f"{gpkg.name}: missing columns {sorted(missing)}")
+                found = gpkg_epsg(gpkg)
+                if found != epsg:
+                    raise SystemExit(f"{gpkg.name}: CRS EPSG:{found}, ARCEP documents EPSG:{epsg}")
+                src_rows, src_parts = con.execute(
+                    f"SELECT count(*), sum(ST_NumGeometries({g})) FROM ST_Read(?)",
+                    [str(gpkg)]).fetchone()
+                p = Path(td) / f"{n}.parquet"
+                # Text attributes keep their value; an empty string (ARCEP's
+                # 3G and overseas maps have no level) becomes NULL.
+                sel = ", ".join(
+                    f'NULLIF(trim(CAST("{c}" AS VARCHAR)), \'\') AS "{c}"' if c != "operateur" else
+                    'CAST("operateur" AS BIGINT) AS "operateur"' for c in attrs)
+                con.execute(f"""
+                    COPY (
+                      SELECT {sel},
+                             CASE CAST(operateur AS BIGINT) {ops} END AS operateur_nom,
+                             CASE NULLIF(trim(niveau), '') {lv} END AS niveau_libelle,
+                             '{f.name}' AS source_file,
+                             ST_SetCRS({g}, 'EPSG:{epsg}') AS geometry
+                      FROM ST_Read(?)
+                    ) TO '{p}' (FORMAT parquet)""", [str(gpkg)])
+                got = con.execute(f"SELECT count(*) FROM '{p}'").fetchone()[0]
+                unknown = con.execute(f"SELECT DISTINCT operateur FROM '{p}' "
+                                      "WHERE operateur_nom IS NULL").fetchall()
+                if unknown:
+                    raise SystemExit(f"{gpkg.name}: operator codes {unknown} are not in "
+                                     "spec.OPERATORS; add them with their source")
+                if got != src_rows:
+                    raise SystemExit(f"{gpkg.name}: {got} features written, {src_rows} in "
+                                     "the source")
+                per_file[f.name] = {"features": src_rows, "polygons": src_parts}
+                parts_stage.append(p)
+                gpkg.unlink()
+            files_sql = "[" + ", ".join(f"'{p}'" for p in parts_stage) + "]"
+            con.execute(f"COPY (SELECT * FROM read_parquet({files_sql}, union_by_name = true)) "
+                        f"TO '{stage}' (FORMAT parquet)")
+        target = idir / f"{item}.parquet"
+        gpio("convert", "geoparquet", stage, target, "--overwrite", "--no-repair-geometry")
+        stage.unlink()
+        rows = con.execute("SELECT count(*) FROM read_parquet(?)", [str(target)]).fetchone()[0]
+        if rows != sum(v["features"] for v in per_file.values()):
+            raise SystemExit(f"{cid}/{item}: row count mismatch")
+        seq = work / f"{cid}-{item}.geojsonseq"
+        export_seq(con, target, epsg, COVERAGE_TILE_ATTRS + ["dept"], seq)
+        seqs.append(seq)
+        items[item] = {
+            "territory": terr, "territory_name": terr_name, "epsg": epsg,
+            "sources": [src_entry(f) for f in ifiles],
+            "per_file": per_file, "rows": rows,
+            "file": file_entry(target, out),
+            **describe(con, target, epsg),
+            "profiles": profiles(con, target, COVERAGE_PROFILE),
+        }
+        print(f"{cid}/{item}: {rows} features from {len(ifiles)} files", flush=True)
+    pm = cdir / f"{cid}.pmtiles"
+    run(["tippecanoe", "-o", pm, "--force", "-Z0", "-P", "--quiet", "-l", "coverage",
+         *TIPPECANOE_COVERAGE, *seqs])
+    for s in seqs:
+        s.unlink()
+    if "metropole" in items:
+        set_center(pm, *CENTER)
+    else:
+        b = next(iter(items.values()))["bbox"]
+        set_center(pm, (b[0] + b[2]) / 2, (b[1] + b[3]) / 2, 9)
+    return {"collection": cid, "kind": "coverage", "items": items,
+            "pmtiles": {**pmtiles_meta(pm), **file_entry(pm, out),
+                        "tippecanoe": TIPPECANOE_COVERAGE}}
+
+
+# --------------------------------------------------------------------------- shared
+
+
+def export_seq(con, parquet: Path, epsg: int, attrs: list[str], seq: Path) -> None:
+    """GeoJSON text sequence in WGS 84 for tippecanoe."""
+    cols = ", ".join(f'"{a}"' for a in attrs)
+    geom = ("geometry" if epsg == 4326 else
+            f"ST_Transform(geometry, 'EPSG:{epsg}', 'EPSG:4326', always_xy := true)")
+    con.execute(f"""
+        COPY (SELECT {cols}, {geom} AS geometry FROM read_parquet('{parquet}')
+              WHERE geometry IS NOT NULL)
+        TO '{seq}' (FORMAT gdal, DRIVER 'GeoJSONSeq', LAYER_CREATION_OPTIONS 'RS=NO')""")
+
+
+def tile_points(cid: str, parquet: Path, cdir: Path, out: Path) -> dict:
+    con = duck()
+    attrs = {
+        "mobile-sites": ["code_op", "nom_op", "num_site", "nom_com", "site_2g", "site_3g",
+                         "site_4g", "site_5g", "date_ouverturecommerciale_5g"],
+        "qos-measurements": ["operator", "protocole", "situation", "techno_start", "result",
+                             "bitrate_dl", "bitrate_ul", "source_file"],
+        "crowdsourcing-measurements": ["operator", "protocole", "techno_start", "bitrate_dl",
+                                       "bitrate_ul", "latency_result"],
+        "targeted-coverage-zones": ["num_arrete", "nom_point_arrete", "nom_commune",
+                                    "origine_zone", "20801", "20810", "20815", "20820"],
+        "targeted-coverage-sites": ["num_arrete", "nom_site_arrete", "nom_de_la_zone", "op_leader",
+                                    "sites_mes", "20801", "20810", "20815", "20820"],
+        "fixed-4g-sites": ["num_arrete", "nom_site_arrete", "20801", "20810", "sites_mes"],
+    }[cid]
+    have = {r[0] for r in con.execute(
+        "SELECT name FROM parquet_schema(?)", [str(parquet)]).fetchall()}
+    attrs = [a for a in attrs if a in have]
+    seq = cdir / f"{cid}.geojsonseq"
+    export_seq(con, parquet, POINT_GEOM[cid][2], attrs, seq)
+    pm = cdir / f"{cid}.pmtiles"
+    run(["tippecanoe", "-o", pm, "--force", "-Z0", "-P", "--quiet", "-l", cid,
+         *TIPPECANOE_POINTS, seq])
+    seq.unlink()
+    set_center(pm, *CENTER)
+    return {**pmtiles_meta(pm), **file_entry(pm, out), "tippecanoe": TIPPECANOE_POINTS,
+            "attributes": attrs}
+
+
+def describe(con, path: Path, epsg: int) -> dict:
+    p = str(path)
+    cols = con.execute("SELECT column_name, column_type FROM (DESCRIBE SELECT * FROM "
+                       "read_parquet(?))", [p]).fetchall()
+    gtypes = sorted(r[0] for r in con.execute(
+        "SELECT DISTINCT ST_GeometryType(geometry)::VARCHAR FROM read_parquet(?) "
+        "WHERE geometry IS NOT NULL", [p]).fetchall())
+    native = con.execute(
+        "SELECT min(bbox.xmin), min(bbox.ymin), max(bbox.xmax), max(bbox.ymax) "
+        "FROM read_parquet(?)", [p]).fetchone()
+    if epsg == 4326:
+        wgs = native
+    else:
+        wgs = con.execute(
+            "SELECT ST_XMin(e), ST_YMin(e), ST_XMax(e), ST_YMax(e) FROM (SELECT ST_Extent_Agg("
+            f"ST_Transform(geometry, 'EPSG:{epsg}', 'EPSG:4326', always_xy := true)) e "
+            "FROM read_parquet(?))", [p]).fetchone()
+    invalid = con.execute("SELECT count(*) FROM read_parquet(?) WHERE geometry IS NOT NULL "
+                          "AND NOT ST_IsValid(geometry)", [p]).fetchone()[0]
+    return {
+        "columns": [{"name": n, "type": str(t)} for n, t in cols if n != "bbox"],
+        "geometry_types": gtypes,
+        "bbox_native": [round(v, 3) for v in native],
+        "bbox": [round(v, 6) for v in wgs],
+        "invalid_geometries": invalid,
+    }
+
+
+def profiles(con, path: Path, cols: list[str]) -> dict:
+    have = {r[0] for r in con.execute("SELECT name FROM parquet_schema(?)", [str(path)]).fetchall()}
+    out = {}
+    for c in cols:
+        if c not in have:
+            continue
+        rows = con.execute(f'SELECT "{c}", count(*) FROM read_parquet(?) GROUP BY 1 '
+                           "ORDER BY 2 DESC, 1 LIMIT 60", [str(path)]).fetchall()
+        out[c] = [[v if v is None or isinstance(v, (int, float)) else str(v), n] for v, n in rows]
+    return out
+
+
+def set_center(path: Path, lon: float, lat: float, zoom: int) -> None:
+    """Rewrite the PMTiles v3 header's centre (bytes 118-126) in place."""
+    with open(path, "r+b") as f:
+        head = f.read(127)
+        if head[:7] != b"PMTiles" or head[7] != 3:
+            raise SystemExit(f"{path} is not a PMTiles v3 archive")
+        f.seek(118)
+        f.write(bytes([zoom]) + int(round(lon * 1e7)).to_bytes(4, "little", signed=True)
+                + int(round(lat * 1e7)).to_bytes(4, "little", signed=True))
+
+
+def pmtiles_meta(path: Path) -> dict:
+    with open(path, "rb") as f:
+        head = f.read(127)
+        if head[:7] != b"PMTiles" or head[7] != 3:
+            raise SystemExit(f"{path} is not a PMTiles v3 archive")
+        off = int.from_bytes(head[24:32], "little")
+        ln = int.from_bytes(head[32:40], "little")
+        f.seek(off)
+        raw = f.read(ln)
+    if head[97] == 2:
+        raw = gzip.decompress(raw)
+    meta = json.loads(raw)
+    return {"minzoom": head[100], "maxzoom": head[101],
+            "center_zoom": head[118],
+            "center": [int.from_bytes(head[119:123], "little", signed=True) / 1e7,
+                       int.from_bytes(head[123:127], "little", signed=True) / 1e7],
+            "layers": [v["id"] for v in meta.get("vector_layers", [])],
+            "fields": {v["id"]: sorted(v.get("fields", {})) for v in meta.get("vector_layers", [])}}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--raw", type=Path, required=True)
+    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--work", type=Path, help="scratch for extraction (default: OUT/../work)")
+    ap.add_argument("--collection", action="append", choices=spec.COLLECTION_IDS)
+    ap.add_argument("--snapshot", type=Path,
+                    help="upstream listing to build from (default: RAW/_snapshot.json, "
+                         "written by tools/download.py)")
+    a = ap.parse_args()
+    out = a.out.resolve()
+    work = (a.work or out.parent / "work").resolve()
+    work.mkdir(parents=True, exist_ok=True)
+    snap = a.snapshot or a.raw / "_snapshot.json"
+    listing = [upstream.UpstreamFile(**d) for d in json.loads(snap.read_text())]
+    groups = spec.group_files(upstream.current_files(listing))
+    REPORTS.mkdir(parents=True, exist_ok=True)
+    for cid in a.collection or spec.COLLECTION_IDS:
+        files = groups.get(cid)
+        if not files:
+            raise SystemExit(f"{cid}: no upstream files")
+        shutil.rmtree(out / cid, ignore_errors=True)
+        if cid.startswith("coverage-"):
+            rep = build_coverage(cid, files, a.raw, out, work)
+        else:
+            rep = build_points(cid, files, a.raw, out)
+        rep["built"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        (REPORTS / f"{cid}.json").write_text(json.dumps(rep, indent=1, ensure_ascii=False,
+                                                        default=str) + "\n")
+        print(f"{cid}: report written", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
