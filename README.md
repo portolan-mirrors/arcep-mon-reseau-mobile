@@ -1,97 +1,101 @@
-# Portolan Catalog Template
+# ARCEP Mon réseau mobile (France): Portolan mirror
 
-A starting point for a [Portolan](https://www.portolan-sdi.org/) catalog whose
-metadata lives in git. Click **Use this template**, work through
-[SETUP.md](SETUP.md), and you have a repository whose CI validates every change
-before it publishes.
+A [Portolan](https://www.portolan-sdi.org/) catalog of [ARCEP](https://www.arcep.fr/)'s
+[Mon Réseau Mobile](https://www.data.gouv.fr/datasets/mon-reseau-mobile) open data, the official
+record of France's mobile networks. ARCEP (Autorité de régulation des communications
+électroniques, des postes et de la distribution de la presse) is France's telecoms regulator. It
+describes Mon Réseau Mobile as "la plateforme cartographique regroupant l'ensemble des données
+géographiques en lien avec les réseaux dits « mobiles » (2G, 3G, 4G, 5G) régulés par l'Arcep".
+The point files are GeoParquet and the coverage maps are GeoParquet in each territory's CRS. Every
+collection also has PMTiles map tiles, data-driven styles, a thumbnail and documentation, and
+records the ARCEP vintage it holds.
 
-**`catalog/` is the published catalog.** Everything in it is published.
-Everything outside it never is. That boundary is the whole publish contract,
-and `tools/publish.py` has no flag or config key that widens it.
+- Catalog: <https://data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/catalog.json>
+- Hosting page: <https://source.coop/portolan-mirrors/arcep-mon-reseau-mobile>
+- Data browser: <https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/catalog.json>
+- Request: [portolan-data#211](https://github.com/portolan-sdi/portolan-data/issues/211)
+- Contact: nissim@radiant.earth
 
-## Three kinds of file
-
-| Kind | Where | Example |
+| Collection | ARCEP files | Layout |
 |---|---|---|
-| Tracked and published | inside `catalog/` | STAC JSON, `README.md`, `AGENTS.md`, thumbnails, logos |
-| Tracked, never published | outside `catalog/` | `tools/`, `tests/`, `docs/`, this README, `catalog.publish.yaml` |
-| Neither | gitignored | GeoParquet, COGs, PMTiles, credentials |
+| `coverage-2g-voice` | `couv_*_2G_voix` | theoretical 2G voice coverage, one item per territory |
+| `coverage-2g3g-voice` | `couv_*_2G3G_voix` | theoretical 2G/3G voice coverage, one item per territory |
+| `coverage-3g-data` | `couv_*_3G_data` | theoretical 3G data coverage, one item per territory |
+| `coverage-4g-data` | `couv_*_4G_data` | theoretical 4G data coverage, one item per territory |
+| `coverage-5g-data` | `couv_*_5G_data` | the overseas 5G maps ARCEP publishes (La Réunion, Mayotte) |
+| `mobile-sites` | `sites_Metropole`, `sites_Outremer`, `sites_5G_historique_comptage` | one GeoParquet of every site, plus the 5G count table |
+| `qos-measurements` | `QoS_*` | one GeoParquet of ARCEP's newest drive and walk test campaign |
+| `crowdsourcing-measurements` | `crowd_SpeedChecker` | one GeoParquet of crowdsourced throughput tests |
+| `targeted-coverage-zones` | `dcc_Metropole_POI` | New Deal mobile targeted coverage points |
+| `targeted-coverage-sites` | `dcc_Metropole_sites` | New Deal mobile targeted coverage sites |
+| `fixed-4g-sites` | `4GF_Metropole_sites` | New Deal mobile fixed 4G sites |
 
-The data lives in object storage next to the published metadata. The
-repository references it by URL and never stores it.
+How many 5G sites each operator has:
 
-## Layout
-
-| Path | What it is |
-|---|---|
-| `catalog/` | The published tree, synced 1:1 to object storage |
-| `catalog.publish.yaml` | Where it publishes, and under what public URL |
-| `tools/publish.py` | The sync. Dry run by default |
-| `tools/upload_data.py` | The data upload. Dry run by default |
-| `tests/` | The gates CI runs on every pull request |
-| `docs/conformance.md` | Any validator finding this catalog accepts, and why |
-| `SETUP.md` | The checklist. Delete it when you are done |
-
-## Publish
-
-```bash
-python3 tools/publish.py            # dry run: what would change
-python3 tools/publish.py --confirm  # upload; needs AWS credentials
+```sql
+SELECT nom_op, count(*) AS sites_5g
+FROM read_parquet('https://data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/mobile-sites/mobile-sites.parquet')
+WHERE site_5g = 1
+GROUP BY nom_op
+ORDER BY sites_5g DESC;
 ```
-
-It never deletes. Removing a file from `catalog/` does not unpublish it, so
-delete the object yourself if that is what you meant.
-
-## Upload the data
-
-The data is too large for git, so it lives outside `catalog/`.
-`tools/upload_data.py` carries it to the same bucket prefix. Set `data_dir` in
-`catalog.publish.yaml` to the directory that holds it.
-
-```bash
-python3 tools/upload_data.py            # dry run: what would change
-python3 tools/upload_data.py --confirm  # upload; needs AWS credentials
-```
-
-Both scripts share one set of rules. `upload_data.py` imports the sentinel
-guard, the content types, the change detection, and the upload pool from
-`publish.py`. It changes one thing, the directory it walks. Only the suffixes
-in its allow-list upload, so staged scratch files stay out of the bucket.
-
-## Test
-
-```bash
-python3 tests/run_all.py
-```
-
-| Gate | What it checks |
-|---|---|
-| `test_setup.py` | Template placeholders are all edited, or all untouched |
-| `test_links.py` | Every relative link and asset href resolves |
-| `test_publish.py` | Nothing outside `catalog/` can be uploaded |
-| `test_upload_data.py` | Only staged files with an allowed suffix upload |
-| `test_stac_valid.py` | Valid STAC 1.1.0 and declared extensions, via `stac-node-validator` |
-| `test_conformance.py` | Portolan conformance, via `rashid` |
-
-Both validator gates fail when their tools are absent. CI installs both.
-For local runs, install them first (Node.js 22.12.0 or newer is required):
-
-```bash
-python -m pip install 'rashid>=0.5.2,<0.6.0'
-npm install --global stac-node-validator@2.0.0
-```
-
-## What this template does not decide
-
-How a published catalog points back at the repository that maintains it. Three
-encodings are in use across real catalogs and none is standardized, so this
-template ships none of them rather than freezing one in by default. The
-tradeoffs are in
-[portolan-spec#145](https://github.com/portolan-sdi/portolan-spec/issues/145)
-and in the
-[git-backed catalogs guidance](https://github.com/portolan-sdi/portolan-spec/blob/main/specs/best-practices/git-backed-catalogs.md).
 
 ## License
 
-Apache-2.0, covering the tooling in this repository. The data you catalog
-carries its own license, which belongs in `catalog/README.md`.
+The [data.gouv.fr record](https://www.data.gouv.fr/datasets/mon-reseau-mobile) gives the licence
+as `fr-lo`, the [Licence Ouverte / Open Licence](https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf)
+(Etalab, version 1.0). It allows reuse, redistribution and commercial use on one condition:
+"Mentionner la paternité de « l'Information » : sa source (a minima le nom du « Producteur ») et la
+date de sa dernière mise à jour." Each collection's `attribution` field names ARCEP and the
+vintage, for example "Arcep, Mon réseau mobile (2026_T3)". ARCEP's own pages do not say which
+version of the Licence Ouverte applies.
+
+ARCEP also publishes crowdsourced measurements from Ookla. They are not in this mirror: ARCEP's
+documentation says "The contents of this Ookla, LLC report are proprietary and may not be copied,
+redistributed, or used for commercial purposes ... without express written permission."
+
+## How this mirror stays current
+
+ARCEP publishes on several cadences, on no fixed day: 4G coverage maps, sites and the New Deal
+files every quarter, 2G, 2G/3G and 3G maps every half year (T2 and T4), the quality of service
+campaign once a year, and crowdsourcing deliveries when they arrive. It also corrects files in
+place. The [Sync workflow](.github/workflows/sync.yml) runs every day with no person or agent
+involved:
+
+1. **Probe** (about ten requests, a few hundred kB, no data): read the
+   [data.gouv.fr record](https://www.data.gouv.fr/api/1/datasets/mon-reseau-mobile/) and list
+   ARCEP's object store, which every data.arcep.fr link redirects to. The listing gives each
+   file's size, MD5 ETag and last-modified time. [`tools/upstream.py`](tools/upstream.py) picks
+   the current file of each family, and the probe compares each collection's files with
+   [`tools/upstream.json`](tools/upstream.json). A new vintage, a corrected file or a withdrawn
+   file is a change. Most days the run stops here.
+2. **Rebuild**, only for the collections that changed: download their files (one worker, MD5
+   checked), convert them with [`tools/build.py`](tools/build.py), regenerate the metadata,
+   `items.parquet` and the thumbnails, and run the offline gates. Then upload the new data and
+   publish the metadata through the org-wide Source Cooperative OIDC role. No secret is stored.
+   `build.py` stops when ARCEP adds a technology, territory, operator code or column that
+   [`tools/spec.py`](tools/spec.py) and [`tools/columns.py`](tools/columns.py) do not know. This
+   is on purpose: such a change needs a person to document it.
+3. **Commit**: a separate job with no cloud credentials commits the new metadata, the build
+   reports and `tools/upstream.json`. When a run fails, the catalog is restored, the changed
+   collections are retried the next day, and the run opens an issue.
+
+`workflow_dispatch` takes collection ids to rebuild by hand and a dry-run switch that builds and
+regenerates without writing anything. A [Docs check](.github/workflows/docs-check.yml) runs every
+documented query against the bucket each week, runs rashid on the published catalog, and opens an
+issue when either fails.
+
+Only the newest vintage of each file family is mirrored. ARCEP keeps every vintage since 2017 on
+[data.arcep.fr](https://data.arcep.fr/mobile/).
+
+## Not mirrored
+
+- Earlier vintages (see above).
+- The Ookla crowdsourcing files (licence, above).
+- The quality of service "indicateurs globaux" spreadsheets. These are summary tables, not
+  geodata.
+
+## Working on it
+
+See [AGENTS.md](AGENTS.md) for the generators, the rebuild commands and the publish path, and
+[docs/conformance.md](docs/conformance.md) for the validator gate.

@@ -135,17 +135,23 @@ def main() -> int:
         action="store_true",
         help="re-upload everything; skip the remote listing",
     )
+    parser.add_argument(
+        "--data-dir",
+        help="walk this directory instead of data_dir (the sync job stages "
+             "only what it rebuilt)",
+    )
     args = parser.parse_args()
 
     config = load_config()
+    if args.data_dir:
+        config["data_dir"] = args.data_dir
     base = data_root(config)
-
     stale = unedited_sentinels(config)
     if stale:
         print("catalog.publish.yaml still carries template values:")
         for value in stale:
             print(f"  {value}")
-        print("\nEdit write_prefix and public_base, then see SETUP.md.")
+        print("\nEdit write_prefix and public_base, then see AGENTS.md.")
         return 1
 
     bucket, prefix = split_s3_uri(config["write_prefix"])
