@@ -458,8 +458,7 @@ def build_coverage(cid: str, files: list[upstream.UpstreamFile], raw: Path, out:
         if rows != sum(v["features"] for v in per_file.values()):
             raise SystemExit(f"{cid}/{item}: row count mismatch")
         seq = work / f"{cid}-{item}.geojsonseq"
-        export_seq(con, target, epsg, COVERAGE_TILE_ATTRS + ["dept"], seq)
-        seqs.append(seq)
+        seqs += export_seq_parts(con, target, epsg, COVERAGE_TILE_ATTRS + ["dept"], seq)
         items[item] = {
             "territory": terr, "territory_name": terr_name, "epsg": epsg,
             "sources": [src_entry(f) for f in ifiles],
@@ -487,14 +486,32 @@ def build_coverage(cid: str, files: list[upstream.UpstreamFile], raw: Path, out:
 # --------------------------------------------------------------------------- shared
 
 
-def export_seq(con, parquet: Path, epsg: int, attrs: list[str], seq: Path) -> None:
+def export_seq_parts(con, parquet: Path, epsg: int, attrs: list[str], seq: Path,
+                     parts: int = 16) -> list[Path]:
+    """export_seq split over several cursors and files (tippecanoe reads them
+    all): reprojecting a metropolitan coverage item on one thread takes
+    minutes. Each row goes to exactly one part."""
+    from concurrent.futures import ThreadPoolExecutor
+    out = [seq.with_name(f"{seq.stem}-{i:02d}{seq.suffix}") for i in range(parts)]
+
+    def one(i: int) -> None:
+        export_seq(con.cursor(), parquet, epsg, attrs, out[i], where=f"r % {parts} = {i}")
+    with ThreadPoolExecutor(parts) as ex:
+        list(ex.map(one, range(parts)))
+    return [p for p in out if p.exists()]
+
+
+def export_seq(con, parquet: Path, epsg: int, attrs: list[str], seq: Path,
+               where: str = "true") -> None:
     """GeoJSON text sequence in WGS 84 for tippecanoe."""
     cols = ", ".join(f'"{a}"' for a in attrs)
     geom = ("geometry" if epsg == 4326 else
             f"ST_Transform(geometry, 'EPSG:{epsg}', 'EPSG:4326', always_xy := true)")
+    src = (f"read_parquet('{parquet}')" if where == "true" else
+           f"(SELECT *, row_number() OVER () AS r FROM read_parquet('{parquet}'))")
     con.execute(f"""
-        COPY (SELECT {cols}, {geom} AS geometry FROM read_parquet('{parquet}')
-              WHERE geometry IS NOT NULL)
+        COPY (SELECT {cols}, {geom} AS geometry FROM {src}
+              WHERE geometry IS NOT NULL AND {where})
         TO '{seq}' (FORMAT gdal, DRIVER 'GeoJSONSeq', LAYER_CREATION_OPTIONS 'RS=NO')""")
 
 
