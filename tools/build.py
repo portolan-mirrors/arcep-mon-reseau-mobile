@@ -421,6 +421,18 @@ def build_coverage(cid: str, files: list[upstream.UpstreamFile], raw: Path, out:
     by_item: dict[str, list[upstream.UpstreamFile]] = {}
     for f in files:
         by_item.setdefault(spec.collection_of(f)[1], []).append(f)
+    # A resumed run keeps the finished items of this file set and nothing
+    # else: a territory no longer published, or an interrupted stage file,
+    # must not stay in the publish dir, which upload_data.py uploads whole.
+    for d in cdir.iterdir():
+        if d.is_dir() and d.name not in by_item:
+            shutil.rmtree(d)
+    for st in cdir.glob("*/*.stage.parquet"):
+        st.unlink()
+    # The conversion also reads tools/spec.py, so a change there redoes it.
+    spec_sig = hashlib.sha256(json.dumps(
+        [sorted(spec.OPERATORS.items()), sorted(spec.NIVEAUX.items()),
+         sorted(spec.TERRITORIES.items())], default=str).encode()).hexdigest()
     items = {}
     seqs = []
     for item, ifiles in sorted(by_item.items()):
@@ -431,7 +443,7 @@ def build_coverage(cid: str, files: list[upstream.UpstreamFile], raw: Path, out:
         stage = idir / f"{item}.stage.parquet"
         target = idir / f"{item}.parquet"
         done = work / f"{cid}-{item}.done.json"
-        sig = [[f.key, f.etag, f.size] for f in ifiles]
+        sig = [[f.key, f.etag, f.size] for f in ifiles] + [["spec", spec_sig, epsg]]
         prev = json.loads(done.read_text()) if resume and done.exists() else None
         if prev and prev["sources"] == sig and target.exists() \
                 and file_entry(target, out)["checksum"] == prev["checksum"]:
