@@ -160,8 +160,10 @@ def current_files(listing: list[UpstreamFile]) -> dict[str, UpstreamFile]:
     family. 2G, 2G3G and 3G maps are published in T2 and T4 only, while 4G maps
     are published every quarter, so the current set mixes two vintages. A
     family whose newest vintage is older than the newest vintage of its
-    territory and technology-usage group is a withdrawn map (ARCEP stopped the Metropole
-    Free Mobile 2G map in 2024 T4) and is dropped.
+    territory and technology-usage group is a map ARCEP no longer refreshes
+    and is dropped; ``withdrawn_files()`` lists them. ARCEP stopped the
+    Metropole Free Mobile 2G map in 2024 T4, and several overseas operators'
+    2G maps stop in 2024 or 2025 (the 2G networks are being switched off).
 
     Every other theme: all files in the theme's newest vintage folder. Older
     folders hold superseded editions or one-off deliveries (for example the
@@ -196,6 +198,21 @@ def current_files(listing: list[UpstreamFile]) -> dict[str, UpstreamFile]:
         if vintage_key(f.vintage) == group_latest[group_of(fam)]:
             out[fam] = f
     return dict(sorted(out.items()))
+
+
+def withdrawn_files(listing: list[UpstreamFile]) -> list[UpstreamFile]:
+    """The newest file of each coverage family that ``current_files`` drops
+    because its territory and technology have newer maps from other
+    operators."""
+    cur = current_files(listing)
+    newest: dict[str, UpstreamFile] = {}
+    for f in listing:
+        fam = family(f)
+        if fam is None or f.theme != "couvertures_theoriques":
+            continue
+        if fam not in newest or vintage_key(f.vintage) > vintage_key(newest[fam].vintage):
+            newest[fam] = f
+    return sorted((f for fam, f in newest.items() if fam not in cur), key=lambda f: f.key)
 
 
 def group_of(fam: str) -> str:

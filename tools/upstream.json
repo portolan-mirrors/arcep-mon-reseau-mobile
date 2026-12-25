@@ -570,6 +570,26 @@
   ],
   "coverage-5g-data": [
    [
+    "mobile/couvertures_theoriques/2025_T4/Metropole/00_Metropole/2025_T4_couv_Metropole_BOUY_5G_data.gpkg.7z",
+    "4701a99a4ee490131f9d935edbd9ea2d-12",
+    99982007
+   ],
+   [
+    "mobile/couvertures_theoriques/2025_T4/Metropole/00_Metropole/2025_T4_couv_Metropole_FREE_5G_data.gpkg.7z",
+    "830933cac82405e86fe417e9aee07633-9",
+    70353916
+   ],
+   [
+    "mobile/couvertures_theoriques/2025_T4/Metropole/00_Metropole/2025_T4_couv_Metropole_OF_5G_data.gpkg.7z",
+    "593a0e845039c12abb7a3a3668c67624-5",
+    37086744
+   ],
+   [
+    "mobile/couvertures_theoriques/2025_T4/Metropole/00_Metropole/2025_T4_couv_Metropole_SFR0_5G_data.gpkg.7z",
+    "9ee0f8bbc8249ebbec645d7eec6614b4-11",
+    90022719
+   ],
+   [
     "mobile/couvertures_theoriques/2026_T2/Outremer/974_LaReunion/2026_T2_couv_974_OF_5G_data.gpkg.7z",
     "5d763d537caa43cb7ab26263e6ebb08b",
     438039

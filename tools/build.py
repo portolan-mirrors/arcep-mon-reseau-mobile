@@ -585,6 +585,10 @@ def main() -> int:
             rep = build_coverage(cid, files, a.raw, out, work)
         else:
             rep = build_points(cid, files, a.raw, out)
+        if cid.startswith("coverage-"):
+            # Maps ARCEP stopped refreshing, which the mirror leaves out.
+            rep["withdrawn"] = [src_entry(f) for f in upstream.withdrawn_files(listing)
+                                if (spec.collection_of(f) or ("",))[0] == cid]
         rep["built"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         (REPORTS / f"{cid}.json").write_text(json.dumps(rep, indent=1, ensure_ascii=False,
                                                         default=str) + "\n")
