@@ -79,6 +79,7 @@ jobs:
       id-token: write
     outputs:
       changed: ${{ steps.sync.outputs.changed }}
+      upload_started: ${{ steps.sync.outputs.upload_started }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -242,11 +243,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           PUBLISHED: ${{ needs.rebuild.outputs.changed }}
+          UPLOAD_STARTED: ${{ needs.rebuild.outputs.upload_started }}
         run: |
           title="Sync failed"
           n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" --json number,title \
                 --jq "[.[] | select(.title == \"$title\")][0].number // empty")
-          if [ "$PUBLISHED" = "true" ]; then
+          if [ "$PUBLISHED" != "true" ] && [ "$UPLOAD_STARTED" = "true" ]; then
+            body="The sync run failed while uploading: $RUN. The bucket may be partly updated (new data under old metadata, or some metadata newer than main); git was not changed. Re-run the sync for the collections the log names to finish the publish. If publish.yml then reports the bucket ahead of main, the re-run's commit fixes it. See tools/sync.py."
+          elif [ "$PUBLISHED" = "true" ]; then
             body="The sync run failed after publishing: $RUN. The new data and metadata are live in the bucket. If the commit job failed, the bucket is ahead of main and publish.yml refuses to run: commit the run's synced-metadata artifact (catalog/, tools/reports/, tools/upstream.json) to main. If the documented queries failed, fix the docs the log names. See tools/sync.py."
           else
             body="The sync run failed before publishing: $RUN. The catalog was restored and the changed collections are retried on the next run; the log names them. A file ARCEP adds that tools/spec.py does not know (a new technology, territory, operator code or column) stops the build on purpose: update tools/spec.py or tools/columns.py. See tools/sync.py."

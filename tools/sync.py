@@ -177,6 +177,8 @@ def rebuild(changed: list[str], state: dict, work: Path, dry_run: bool) -> None:
         if dry_run:
             print("dry run: nothing uploaded or published")
             return
+        # From here the bucket may change even if the run then fails.
+        output(upload_started="true")
         run([PY, "tools/upload_data.py", "--confirm", "--data-dir", out])
         run([PY, "tools/publish.py", "--confirm"])
     except Exception:
