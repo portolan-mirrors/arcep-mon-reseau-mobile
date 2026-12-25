@@ -27,6 +27,8 @@ BUCKET_PREFIX = "mobile/"
 DATAGOUV_API = "https://www.data.gouv.fr/api/1/datasets/mon-reseau-mobile/"
 DATASET_PAGE = "https://www.data.gouv.fr/datasets/mon-reseau-mobile"
 NS = {"s3": "http://s3.amazonaws.com/doc/2006-03-01/"}
+# ARCEP's store is a public regulator's host: at most one request a second.
+PAUSE = 1.0
 UA = "portolan-mirror/1.0 (+https://github.com/portolan-mirrors/arcep-mon-reseau-mobile)"
 
 # Themes (data.arcep.fr folder names) this mirror reads.
@@ -114,7 +116,7 @@ def list_prefix(prefix: str) -> list[UpstreamFile]:
         if root.findtext("s3:IsTruncated", namespaces=NS) != "true":
             return out
         token = root.findtext("s3:NextContinuationToken", namespaces=NS)
-        time.sleep(0.5)
+        time.sleep(PAUSE)
 
 
 def vintage_key(v: str) -> tuple[int, int] | None:
@@ -158,7 +160,7 @@ def current_files(listing: list[UpstreamFile]) -> dict[str, UpstreamFile]:
     family. 2G, 2G3G and 3G maps are published in T2 and T4 only, while 4G maps
     are published every quarter, so the current set mixes two vintages. A
     family whose newest vintage is older than the newest vintage of its
-    technology-usage group is a withdrawn map (ARCEP stopped the Metropole
+    territory and technology-usage group is a withdrawn map (ARCEP stopped the Metropole
     Free Mobile 2G map in 2024 T4) and is dropped.
 
     Every other theme: all files in the theme's newest vintage folder. Older
@@ -197,16 +199,25 @@ def current_files(listing: list[UpstreamFile]) -> dict[str, UpstreamFile]:
 
 
 def group_of(fam: str) -> str:
-    """Technology-usage group of a coverage family, e.g. ``4G_data``."""
+    """Territory and technology-usage of a coverage family, e.g.
+    ``Metropole_4G_data`` for ``couv_Metropole_OF_4G_data``.
+
+    The territory is part of the key because ARCEP refreshes territories on
+    their own schedule: the newest metropolitan 5G maps are 2025 T4 while the
+    overseas ones are 2026 T2, and neither withdraws the other.
+    """
     rest = fam.split("/", 1)[1].removesuffix(".gpkg.7z")
-    return "_".join(rest.split("_")[-2:])
+    parts = rest.split("_")
+    if parts[0] != "couv" or len(parts) < 5:
+        raise ValueError(f"unexpected coverage family {fam}")
+    return "_".join([parts[1], *parts[-2:]])
 
 
 def snapshot() -> list[UpstreamFile]:
     out: list[UpstreamFile] = []
     for t in THEMES:
         out.extend(list_prefix(f"{BUCKET_PREFIX}{t}/"))
-        time.sleep(0.5)
+        time.sleep(PAUSE)
     return out
 
 

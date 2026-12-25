@@ -80,7 +80,7 @@ def main() -> None:
             continue
         fetch(f, dest)
         print(f"[{i + 1}/{len(todo)}] {f.key} {f.size / 1e6:.1f} MB", flush=True)
-        time.sleep(1)
+        time.sleep(upstream.PAUSE)
 
 
 if __name__ == "__main__":

@@ -112,7 +112,10 @@ def run(args, **kw) -> None:
     subprocess.run([str(a) for a in args], check=True, **kw)
 
 
-def duck(memory=os.environ.get("ARCEP_DUCKDB_MEMORY", "24GB")):
+def duck(default: str = "24GB"):
+    """A DuckDB connection with spatial loaded. ARCEP_DUCKDB_MEMORY, when set,
+    overrides the memory limit (the sync workflow sets it for a 16 GB runner)."""
+    memory = os.environ.get("ARCEP_DUCKDB_MEMORY", default)
     import duckdb
     con = duckdb.connect()
     con.execute(f"INSTALL spatial; LOAD spatial; SET memory_limit = '{memory}'; "
@@ -339,7 +342,8 @@ def extract_gpkg(archive: Path, tmp: Path) -> Path:
 
 def build_coverage(cid: str, files: list[upstream.UpstreamFile], raw: Path, out: Path,
                    work: Path) -> dict:
-    con = duck("40GB")
+    # Below the 40G cgroup the manual rebuild runs under (AGENTS.md).
+    con = duck("30GB")
     cdir = out / cid
     cdir.mkdir(parents=True, exist_ok=True)
     by_item: dict[str, list[upstream.UpstreamFile]] = {}
