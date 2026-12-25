@@ -486,12 +486,16 @@ def build_coverage(cid: str, files: list[upstream.UpstreamFile], raw: Path, out:
 # --------------------------------------------------------------------------- shared
 
 
-def export_seq_parts(con, parquet: Path, epsg: int, attrs: list[str], seq: Path,
-                     parts: int = 16) -> list[Path]:
+def export_seq_parts(con, parquet: Path, epsg: int, attrs: list[str], seq: Path) -> list[Path]:
     """export_seq split over several cursors and files (tippecanoe reads them
     all): reprojecting a metropolitan coverage item on one thread takes
-    minutes. Each row goes to exactly one part."""
+    minutes. Each row goes to exactly one part. The number of parts is bounded
+    by memory (parallel_workers)."""
     from concurrent.futures import ThreadPoolExecutor
+    parts = parallel_workers(con, str(parquet))
+    if parts == 1:
+        export_seq(con, parquet, epsg, attrs, seq)
+        return [seq]
     out = [seq.with_name(f"{seq.stem}-{i:02d}{seq.suffix}") for i in range(parts)]
 
     def one(i: int) -> None:
@@ -544,13 +548,28 @@ def tile_points(cid: str, parquet: Path, cdir: Path, out: Path) -> dict:
             "attributes": attrs}
 
 
-def count_invalid(con, p: str, workers: int = 16) -> int:
+def parallel_workers(con, p: str, cap: int = 16) -> int:
+    """How many cursors may each scan the file at once. A coverage item is one
+    row group, so every cursor decodes the whole geometry column before it
+    filters its rows: allow as many as fit three times over in DuckDB's
+    memory limit (the sync runner's 9 GB allows one for a metropolitan item)."""
+    limit = con.execute("SELECT current_setting('memory_limit')").fetchone()[0]
+    num, prefix, binary = re.match(r"([\d.]+)\s*([KMGT])(i?)B", limit).groups()
+    limit_bytes = float(num) * (1024 if binary else 1000) ** (" KMGT".index(prefix))
+    geom = con.execute("SELECT coalesce(sum(total_uncompressed_size), 0) FROM parquet_metadata(?) "
+                       "WHERE path_in_schema = 'geometry'", [p]).fetchone()[0]
+    fit = int(limit_bytes // max(3 * geom, 1))
+    return max(1, min(cap, os.cpu_count() or 1, fit))
+
+
+def count_invalid(con, p: str) -> int:
     """Rows whose geometry is not OGC-valid. A coverage item is one row group
     of a few hundred very large multipolygons, which DuckDB checks on one
-    thread, so split the rows over several cursors."""
+    thread, so split the rows over several cursors, as many as memory allows."""
     from concurrent.futures import ThreadPoolExecutor
     n = con.execute("SELECT count(*) FROM read_parquet(?)", [p]).fetchone()[0]
-    if n < 10_000:
+    workers = parallel_workers(con, p)
+    if n < 10_000 and workers > 1:
         def part(i: int) -> int:
             return con.cursor().execute(
                 "SELECT count(*) FROM (SELECT geometry, row_number() OVER () AS r "
