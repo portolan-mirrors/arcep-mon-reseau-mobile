@@ -486,13 +486,14 @@ def build_coverage(cid: str, files: list[upstream.UpstreamFile], raw: Path, out:
 # --------------------------------------------------------------------------- shared
 
 
-def export_seq_parts(con, parquet: Path, epsg: int, attrs: list[str], seq: Path) -> list[Path]:
+def export_seq_parts(con, parquet: Path, epsg: int, attrs: list[str], seq: Path,
+                     parts: int | None = None) -> list[Path]:
     """export_seq split over several cursors and files (tippecanoe reads them
     all): reprojecting a metropolitan coverage item on one thread takes
     minutes. Each row goes to exactly one part. The number of parts is bounded
     by memory (parallel_workers)."""
     from concurrent.futures import ThreadPoolExecutor
-    parts = parallel_workers(con, str(parquet))
+    parts = parts or parallel_workers(con, str(parquet))
     if parts == 1:
         export_seq(con, parquet, epsg, attrs, seq)
         return [seq]
