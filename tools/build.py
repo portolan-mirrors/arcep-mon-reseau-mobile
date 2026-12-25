@@ -120,7 +120,10 @@ def duck(default: str = "24GB"):
     con = duckdb.connect()
     con.execute(f"INSTALL spatial; LOAD spatial; SET memory_limit = '{memory}'; "
                 "SET preserve_insertion_order = true; SET enable_progress_bar = false; "
-                "SET geometry_always_xy = true")
+                "SET geometry_always_xy = true; "
+                # The metropolitan coverage features pass 2 GB of text in one
+                # Arrow buffer on their way to GeoJSONSeq.
+                "SET arrow_large_buffer_size = true")
     return con
 
 
@@ -340,8 +343,77 @@ def extract_gpkg(archive: Path, tmp: Path) -> Path:
     return found[0]
 
 
+def convert_item(con, cid: str, item: str, ifiles: list[upstream.UpstreamFile], epsg: int,
+                 raw: Path, stage: Path, target: Path, work: Path) -> dict:
+    """Unpack each operator's GeoPackage of one territory, check it, and write
+    the territory's GeoParquet. Returns the per-file feature counts."""
+    ops = " ".join(f"WHEN {k} THEN '{v}'" for k, v in spec.OPERATORS.items())
+    lv = " ".join(f"WHEN '{k}' THEN '{v}'" for k, v in spec.NIVEAUX.items())
+    parts_stage = []
+    per_file = {}
+    with tempfile.TemporaryDirectory(dir=work) as td:
+        for n, f in enumerate(ifiles):
+            ex = Path(td) / str(n)
+            ex.mkdir()
+            gpkg = extract_gpkg(raw / f.key.removeprefix(upstream.BUCKET_PREFIX), ex)
+            desc = con.execute("DESCRIBE SELECT * FROM ST_Read(?)", [str(gpkg)]).fetchall()
+            gcols = [c for c, t, *_ in desc if str(t).startswith("GEOMETRY")]
+            if len(gcols) != 1:
+                raise SystemExit(f"{gpkg.name}: geometry columns {gcols}")
+            g = f'"{gcols[0]}"'
+            attrs = [c for c, *_ in desc if c not in ("fid", gcols[0])]
+            expected = {"operateur", "date", "techno", "usage", "niveau", "dept"}
+            missing = expected - set(attrs)
+            if missing:
+                raise SystemExit(f"{gpkg.name}: missing columns {sorted(missing)}")
+            found = gpkg_epsg(gpkg)
+            if found != epsg:
+                raise SystemExit(f"{gpkg.name}: CRS EPSG:{found}, ARCEP documents EPSG:{epsg}")
+            src_rows, src_parts = con.execute(
+                f"SELECT count(*), sum(ST_NumGeometries({g})) FROM ST_Read(?)",
+                [str(gpkg)]).fetchone()
+            p = Path(td) / f"{n}.parquet"
+            # Text attributes keep their value; an empty string (ARCEP's
+            # 3G and overseas maps have no level) becomes NULL.
+            sel = ", ".join(
+                f'NULLIF(trim(CAST("{c}" AS VARCHAR)), \'\') AS "{c}"' if c != "operateur" else
+                'CAST("operateur" AS BIGINT) AS "operateur"' for c in attrs)
+            con.execute(f"""
+                COPY (
+                  SELECT {sel},
+                         CASE CAST(operateur AS BIGINT) {ops} END AS operateur_nom,
+                         CASE NULLIF(trim(niveau), '') {lv} END AS niveau_libelle,
+                         '{f.name}' AS source_file,
+                         ST_SetCRS({g}, 'EPSG:{epsg}') AS geometry
+                  FROM ST_Read(?)
+                ) TO '{p}' (FORMAT parquet)""", [str(gpkg)])
+            got = con.execute(f"SELECT count(*) FROM '{p}'").fetchone()[0]
+            unknown = con.execute(f"SELECT DISTINCT operateur FROM '{p}' "
+                                  "WHERE operateur_nom IS NULL").fetchall()
+            if unknown:
+                raise SystemExit(f"{gpkg.name}: operator codes {unknown} are not in "
+                                 "spec.OPERATORS; add them with their source")
+            if got != src_rows:
+                raise SystemExit(f"{gpkg.name}: {got} features written, {src_rows} in "
+                                 "the source")
+            per_file[f.name] = {"features": src_rows, "polygons": src_parts}
+            parts_stage.append(p)
+            gpkg.unlink()
+        files_sql = "[" + ", ".join(f"'{p}'" for p in parts_stage) + "]"
+        con.execute(f"COPY (SELECT * FROM read_parquet({files_sql}, union_by_name = true)) "
+                    f"TO '{stage}' (FORMAT parquet)")
+    gpio("convert", "geoparquet", stage, target, "--overwrite", "--no-repair-geometry")
+    stage.unlink()
+    return per_file
+
+
 def build_coverage(cid: str, files: list[upstream.UpstreamFile], raw: Path, out: Path,
-                   work: Path) -> dict:
+                   work: Path, resume: bool = False) -> dict:
+    """One GeoParquet per territory, then one PMTiles for the collection.
+
+    With ``resume``, an item whose GeoParquet was finished by an earlier run
+    from the same source files (recorded in ``WORK/<cid>-<item>.done.json``)
+    is not converted again."""
     # Below the 40G cgroup the manual rebuild runs under (AGENTS.md).
     con = duck("30GB")
     cdir = out / cid
@@ -349,8 +421,6 @@ def build_coverage(cid: str, files: list[upstream.UpstreamFile], raw: Path, out:
     by_item: dict[str, list[upstream.UpstreamFile]] = {}
     for f in files:
         by_item.setdefault(spec.collection_of(f)[1], []).append(f)
-    ops = " ".join(f"WHEN {k} THEN '{v}'" for k, v in spec.OPERATORS.items())
-    lv = " ".join(f"WHEN '{k}' THEN '{v}'" for k, v in spec.NIVEAUX.items())
     items = {}
     seqs = []
     for item, ifiles in sorted(by_item.items()):
@@ -359,62 +429,19 @@ def build_coverage(cid: str, files: list[upstream.UpstreamFile], raw: Path, out:
         idir = cdir / item
         idir.mkdir(parents=True, exist_ok=True)
         stage = idir / f"{item}.stage.parquet"
-        parts_stage = []
-        per_file = {}
-        with tempfile.TemporaryDirectory(dir=work) as td:
-            for n, f in enumerate(ifiles):
-                ex = Path(td) / str(n)
-                ex.mkdir()
-                gpkg = extract_gpkg(raw / f.key.removeprefix(upstream.BUCKET_PREFIX), ex)
-                desc = con.execute("DESCRIBE SELECT * FROM ST_Read(?)", [str(gpkg)]).fetchall()
-                gcols = [c for c, t, *_ in desc if str(t).startswith("GEOMETRY")]
-                if len(gcols) != 1:
-                    raise SystemExit(f"{gpkg.name}: geometry columns {gcols}")
-                g = f'"{gcols[0]}"'
-                attrs = [c for c, *_ in desc if c not in ("fid", gcols[0])]
-                expected = {"operateur", "date", "techno", "usage", "niveau", "dept"}
-                missing = expected - set(attrs)
-                if missing:
-                    raise SystemExit(f"{gpkg.name}: missing columns {sorted(missing)}")
-                found = gpkg_epsg(gpkg)
-                if found != epsg:
-                    raise SystemExit(f"{gpkg.name}: CRS EPSG:{found}, ARCEP documents EPSG:{epsg}")
-                src_rows, src_parts = con.execute(
-                    f"SELECT count(*), sum(ST_NumGeometries({g})) FROM ST_Read(?)",
-                    [str(gpkg)]).fetchone()
-                p = Path(td) / f"{n}.parquet"
-                # Text attributes keep their value; an empty string (ARCEP's
-                # 3G and overseas maps have no level) becomes NULL.
-                sel = ", ".join(
-                    f'NULLIF(trim(CAST("{c}" AS VARCHAR)), \'\') AS "{c}"' if c != "operateur" else
-                    'CAST("operateur" AS BIGINT) AS "operateur"' for c in attrs)
-                con.execute(f"""
-                    COPY (
-                      SELECT {sel},
-                             CASE CAST(operateur AS BIGINT) {ops} END AS operateur_nom,
-                             CASE NULLIF(trim(niveau), '') {lv} END AS niveau_libelle,
-                             '{f.name}' AS source_file,
-                             ST_SetCRS({g}, 'EPSG:{epsg}') AS geometry
-                      FROM ST_Read(?)
-                    ) TO '{p}' (FORMAT parquet)""", [str(gpkg)])
-                got = con.execute(f"SELECT count(*) FROM '{p}'").fetchone()[0]
-                unknown = con.execute(f"SELECT DISTINCT operateur FROM '{p}' "
-                                      "WHERE operateur_nom IS NULL").fetchall()
-                if unknown:
-                    raise SystemExit(f"{gpkg.name}: operator codes {unknown} are not in "
-                                     "spec.OPERATORS; add them with their source")
-                if got != src_rows:
-                    raise SystemExit(f"{gpkg.name}: {got} features written, {src_rows} in "
-                                     "the source")
-                per_file[f.name] = {"features": src_rows, "polygons": src_parts}
-                parts_stage.append(p)
-                gpkg.unlink()
-            files_sql = "[" + ", ".join(f"'{p}'" for p in parts_stage) + "]"
-            con.execute(f"COPY (SELECT * FROM read_parquet({files_sql}, union_by_name = true)) "
-                        f"TO '{stage}' (FORMAT parquet)")
         target = idir / f"{item}.parquet"
-        gpio("convert", "geoparquet", stage, target, "--overwrite", "--no-repair-geometry")
-        stage.unlink()
+        done = work / f"{cid}-{item}.done.json"
+        sig = [[f.key, f.etag, f.size] for f in ifiles]
+        prev = json.loads(done.read_text()) if resume and done.exists() else None
+        if prev and prev["sources"] == sig and target.exists() \
+                and file_entry(target, out)["checksum"] == prev["checksum"]:
+            per_file = prev["per_file"]
+            print(f"{cid}/{item}: reusing {target.name} from an earlier run", flush=True)
+        else:
+            done.unlink(missing_ok=True)
+            per_file = convert_item(con, cid, item, ifiles, epsg, raw, stage, target, work)
+            done.write_text(json.dumps({"sources": sig, "per_file": per_file,
+                                        "checksum": file_entry(target, out)["checksum"]}))
         rows = con.execute("SELECT count(*) FROM read_parquet(?)", [str(target)]).fetchone()[0]
         if rows != sum(v["features"] for v in per_file.values()):
             raise SystemExit(f"{cid}/{item}: row count mismatch")
@@ -565,6 +592,8 @@ def main() -> int:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--work", type=Path, help="scratch for extraction (default: OUT/../work)")
     ap.add_argument("--collection", action="append", choices=spec.COLLECTION_IDS)
+    ap.add_argument("--resume", action="store_true",
+                    help="keep coverage items an earlier run finished from the same files")
     ap.add_argument("--snapshot", type=Path,
                     help="upstream listing to build from (default: RAW/_snapshot.json, "
                          "written by tools/download.py)")
@@ -580,9 +609,10 @@ def main() -> int:
         files = groups.get(cid)
         if not files:
             raise SystemExit(f"{cid}: no upstream files")
-        shutil.rmtree(out / cid, ignore_errors=True)
+        if not a.resume:
+            shutil.rmtree(out / cid, ignore_errors=True)
         if cid.startswith("coverage-"):
-            rep = build_coverage(cid, files, a.raw, out, work)
+            rep = build_coverage(cid, files, a.raw, out, work, a.resume)
         else:
             rep = build_points(cid, files, a.raw, out)
         if cid.startswith("coverage-"):
