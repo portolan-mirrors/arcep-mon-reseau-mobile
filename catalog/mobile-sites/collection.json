@@ -417,7 +417,7 @@
     {
       "name": "date_ouverturecommerciale_5g",
       "type": "string",
-      "description": "Date 5G first opened commercially on the site (YYYY-MM-DD, text). ARCEP: \"Date de la première ouverture commerciale de la 5G sur le site\"."
+      "description": "Date 5G first opened commercially on the site (text: an ISO timestamp such as 2025-02-10T00:00:00Z in the metropolitan file, YYYY-MM-DD in the overseas file; `left(date_ouverturecommerciale_5g, 10)::DATE` reads both). ARCEP: \"Date de la première ouverture commerciale de la 5G sur le site\"."
     },
     {
       "name": "site_5g_700_m_hz",

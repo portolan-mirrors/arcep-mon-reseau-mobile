@@ -2,7 +2,7 @@
   "version": 8,
   "name": "Free Mobile: Theoretical 5G data coverage",
   "metadata": {
-    "portolan:description": "Free Mobile (20815) theoretical 5G data coverage in metropolitan France. ARCEP's maps for this technology have no coverage level."
+    "portolan:description": "Free Mobile (20815) theoretical 5G data coverage in metropolitan France on its own network, in #6a3d9a. ARCEP's maps for this technology have no coverage level. Overseas maps are drawn by the all-operators style."
   },
   "sources": {
     "coverage-5g-data": {
@@ -20,21 +20,32 @@
       "source": "coverage-5g-data",
       "source-layer": "coverage",
       "filter": [
-        "==",
+        "all",
         [
-          "get",
-          "operateur"
+          "==",
+          [
+            "get",
+            "operateur_commercial"
+          ],
+          "FREE"
         ],
-        20815
+        [
+          "==",
+          [
+            "get",
+            "operateur_infra"
+          ],
+          "FREE"
+        ]
       ],
       "paint": {
         "fill-color": [
           "match",
           [
             "get",
-            "operateur_nom"
+            "operateur_infra"
           ],
-          "Free Mobile",
+          "FREE",
           "#6a3d9a",
           "#bdbdbd"
         ],

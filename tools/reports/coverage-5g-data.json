@@ -839,12 +839,14 @@
    "coverage": [
     "date",
     "operateur",
+    "operateur_commercial",
+    "operateur_infra",
     "operateur_nom"
    ]
   },
   "path": "coverage-5g-data/coverage-5g-data.pmtiles",
-  "size": 63229276,
-  "checksum": "1220decc5d7d5696c8a084831e9de03f91c00f6205002b6d2e691543621d8db0a2f9",
+  "size": 63522605,
+  "checksum": "1220b4d0de5ad64b1d5ab0802498e47e1070fff545effe25d5ec27b92b3e3ac55061",
   "tippecanoe": {
    "low": [
     "-Z0",
@@ -866,5 +868,5 @@
   }
  },
  "withdrawn": [],
- "built": "2026-12-26T02:30:49Z"
+ "built": "2026-12-26T03:31:37Z"
 }

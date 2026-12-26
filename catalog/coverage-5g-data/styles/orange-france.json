@@ -2,7 +2,7 @@
   "version": 8,
   "name": "Orange France: Theoretical 5G data coverage",
   "metadata": {
-    "portolan:description": "Orange France (20801) theoretical 5G data coverage in metropolitan France. ARCEP's maps for this technology have no coverage level."
+    "portolan:description": "Orange France (20801) theoretical 5G data coverage in metropolitan France on its own network, in #ff7900. ARCEP's maps for this technology have no coverage level. Overseas maps are drawn by the all-operators style."
   },
   "sources": {
     "coverage-5g-data": {
@@ -20,21 +20,32 @@
       "source": "coverage-5g-data",
       "source-layer": "coverage",
       "filter": [
-        "==",
+        "all",
         [
-          "get",
-          "operateur"
+          "==",
+          [
+            "get",
+            "operateur_commercial"
+          ],
+          "OF"
         ],
-        20801
+        [
+          "==",
+          [
+            "get",
+            "operateur_infra"
+          ],
+          "OF"
+        ]
       ],
       "paint": {
         "fill-color": [
           "match",
           [
             "get",
-            "operateur_nom"
+            "operateur_infra"
           ],
-          "Orange France",
+          "OF",
           "#ff7900",
           "#bdbdbd"
         ],

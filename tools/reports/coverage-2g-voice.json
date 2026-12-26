@@ -1864,12 +1864,14 @@
     "niveau",
     "niveau_libelle",
     "operateur",
+    "operateur_commercial",
+    "operateur_infra",
     "operateur_nom"
    ]
   },
   "path": "coverage-2g-voice/coverage-2g-voice.pmtiles",
-  "size": 329767099,
-  "checksum": "1220cbf5f64f1673a56d17141ccfb48c797ff0aa09e06a4e4e13ba3b3578565be18b",
+  "size": 332073848,
+  "checksum": "1220e4420cc6ae0620822b42011e2c6663cc7fe0248966f5016dca48d78274649fbd",
   "tippecanoe": {
    "low": [
     "-Z0",
@@ -1964,5 +1966,5 @@
    "vintage": "2025_T2"
   }
  ],
- "built": "2026-12-26T01:10:04Z"
+ "built": "2026-12-26T02:54:47Z"
 }

@@ -112,7 +112,7 @@
       ]
     }
   },
-  "updated": "2026-12-26T01:41:03Z",
+  "updated": "2026-12-26T03:09:54Z",
   "arcep:vintages": [
     "2026_T2"
   ],
@@ -134,20 +134,20 @@
       "roles": [
         "collection-mirror"
       ],
-      "file:size": 17196,
-      "file:checksum": "12208a082f3dd360ef42b868487f404c43301bb36946970ef363c3dd75c0fb29eb94"
+      "file:size": 17234,
+      "file:checksum": "1220ecf6097b28c7835db3f286047c9b36df348ef504bb67b15f679b597726ecbe56"
     },
     "pmtiles": {
       "href": "./coverage-2g3g-voice.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Theoretical 2G/3G voice coverage, PMTiles (zoom 0-10)",
-      "description": "Vector tiles for the styles, in Web Mercator. Layer `coverage` with `date`, `niveau`, `niveau_libelle`, `operateur`, `operateur_nom`. Query the GeoParquet for every column. It holds every territory, so it is also the collection's overview.",
+      "description": "Vector tiles for the styles, in Web Mercator. Layer `coverage` with `date`, `niveau`, `niveau_libelle`, `operateur`, `operateur_commercial`, `operateur_infra`, `operateur_nom`. Query the GeoParquet for every column. It holds every territory, so it is also the collection's overview.",
       "roles": [
         "visual",
         "overview"
       ],
-      "file:size": 351829940,
-      "file:checksum": "1220552a6f77613e07f68b066235688915b01ee6ce8867b54f59d14f5454a40bb0e9",
+      "file:size": 358675826,
+      "file:checksum": "12208d2f711a7e3afa699f02ccc90e731ec1721d332e52d6cb68ae734bc102c0b3a9",
       "pmtiles:layers": [
         "coverage"
       ]
@@ -156,57 +156,57 @@
       "href": "./styles/orange-france.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Orange France: theoretical 2G/3G voice coverage",
-      "description": "Orange France (20801) theoretical 2G/3G voice coverage in metropolitan France, coloured by ARCEP's coverage level (niveau): Très bonne couverture (TBC), Bonne couverture (BC), Couverture limitée (CL). Overseas maps are drawn by the all-operators style.",
+      "description": "Orange France (20801) theoretical 2G/3G voice coverage in metropolitan France on its own network, coloured by ARCEP's coverage level (niveau): Très bonne couverture (TBC), Bonne couverture (BC), Couverture limitée (CL). Overseas maps are drawn by the all-operators style.",
       "roles": [
         "style",
         "default"
       ],
-      "file:size": 1250,
-      "file:checksum": "122011ee81e2aa3074861997c5e8afe73f7d4556714245427fff125e91a4a1dcbd7f"
+      "file:size": 1452,
+      "file:checksum": "122084313816e4873d576dfdc0cba7a96971709fa24f0b17d016871481b7185f8a6e"
     },
     "style-sfr": {
       "href": "./styles/sfr.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "SFR: theoretical 2G/3G voice coverage",
-      "description": "SFR (20810) theoretical 2G/3G voice coverage in metropolitan France, coloured by ARCEP's coverage level (niveau): Très bonne couverture (TBC), Bonne couverture (BC), Couverture limitée (CL). Overseas maps are drawn by the all-operators style.",
+      "description": "SFR (20810) theoretical 2G/3G voice coverage in metropolitan France on its own network, coloured by ARCEP's coverage level (niveau): Très bonne couverture (TBC), Bonne couverture (BC), Couverture limitée (CL). Overseas maps are drawn by the all-operators style.",
       "roles": [
         "style"
       ],
-      "file:size": 1230,
-      "file:checksum": "1220cdd2b14f9387ea043b449ac458f9a8871de7c07265a61f675e0f62a8299b4707"
+      "file:size": 1436,
+      "file:checksum": "1220ca2e1619979389c3b26234a99e631874423f995a8d2d2d32f724a9c3fcac2d58"
     },
     "style-bouygues-telecom": {
       "href": "./styles/bouygues-telecom.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Bouygues Telecom: theoretical 2G/3G voice coverage",
-      "description": "Bouygues Telecom (20820) theoretical 2G/3G voice coverage in metropolitan France, coloured by ARCEP's coverage level (niveau): Très bonne couverture (TBC), Bonne couverture (BC), Couverture limitée (CL). Overseas maps are drawn by the all-operators style.",
+      "description": "Bouygues Telecom (20820) theoretical 2G/3G voice coverage in metropolitan France on its own network, coloured by ARCEP's coverage level (niveau): Très bonne couverture (TBC), Bonne couverture (BC), Couverture limitée (CL). Overseas maps are drawn by the all-operators style.",
       "roles": [
         "style"
       ],
-      "file:size": 1256,
-      "file:checksum": "1220f6846902695c724d8430a64518c10971d1512f86a950ec75bd2ac02a9a276ecd"
+      "file:size": 1462,
+      "file:checksum": "122004b87523d901f4116aea2942012f33e5f4d74b0e9ad21d15f0d8c935ce067515"
     },
     "style-free-mobile": {
       "href": "./styles/free-mobile.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Free Mobile: theoretical 2G/3G voice coverage",
-      "description": "Free Mobile (20815) theoretical 2G/3G voice coverage in metropolitan France, coloured by ARCEP's coverage level (niveau): Très bonne couverture (TBC), Bonne couverture (BC), Couverture limitée (CL). Overseas maps are drawn by the all-operators style.",
+      "description": "Free Mobile (20815) theoretical 2G/3G voice coverage in metropolitan France on its own network, coloured by ARCEP's coverage level (niveau): Très bonne couverture (TBC), Bonne couverture (BC), Couverture limitée (CL). Coverage Free Mobile offers through roaming on another operator's network (operateur_commercial FREE, a different operateur_infra) is drawn in grey (#737373) beneath it. Overseas maps are drawn by the all-operators style.",
       "roles": [
         "style"
       ],
-      "file:size": 1246,
-      "file:checksum": "1220bc00c8aced1309d7499cc4b9f134daee6d85e28b14547f0882694924ffb68909"
+      "file:size": 2141,
+      "file:checksum": "1220cdace6004d5181082f855b08e4f0454d320ff718c66dcba539513f9ab8f4b220"
     },
     "style-all-operators": {
       "href": "./styles/all-operators.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "All operators: theoretical 2G/3G voice coverage",
-      "description": "Every operator's map drawn on top of the others, each in its own colour at low opacity, in metropolitan France and the overseas territories. Darker areas are covered by more operators. Operators: Orange France, SFR, Bouygues Telecom, Free Mobile, Dauphin Telecom, Digicel AFG, Free Caraïbe, Orange Caraïbe, Outremer Telecom, SRR, Telco-OI, UTS, Zeop Mobile.",
+      "description": "Every network operator's map (operateur) drawn on top of the others, each in its own colour at low opacity, in metropolitan France and the overseas territories. Darker areas are covered by more networks. Where an operator's customers roam on another network, ARCEP files that coverage under the host network's code, so it shows in the host's colour. Operators: Orange France, SFR, Bouygues Telecom, Free Mobile, Dauphin Telecom, Digicel AFG, Free Caraïbe, Orange Caraïbe, Outremer Telecom, SRR, Telco-OI, UTS, Zeop Mobile.",
       "roles": [
         "style"
       ],
-      "file:size": 1669,
-      "file:checksum": "12205cca4c5dd98342a7a9d5bc1e0197dc073421ff494ac5a2e7670083158d3aa929"
+      "file:size": 1834,
+      "file:checksum": "1220ab7d8c6677f0367f449e228c809009c0629a1211afcce6551c00e04324fc3b58"
     },
     "thumbnail": {
       "href": "./thumbnail.png",
@@ -216,8 +216,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 474586,
-      "file:checksum": "12203e03fefe5fcea53ad93f7edb3d14e065a7dcbce2acd85a629168edc80688faca"
+      "file:size": 452173,
+      "file:checksum": "1220c4ecb80a67903d9b1b2bfa68b85f87ffa21d5ef52f2b1f8ffb043c10504cc827"
     }
   },
   "links": [
@@ -361,7 +361,7 @@
     {
       "name": "operateur",
       "type": "int64",
-      "description": "Operator code: MCC and MNC concatenated (5 digits). ARCEP: \"Concaténation des code MCC et MNC de l'opérateur\"."
+      "description": "Operator code: MCC and MNC concatenated (5 digits). In the 2026 maps it is the network operator (`operateur_infra`), also on roaming rows. ARCEP: \"Concaténation des code MCC et MNC de l'opérateur\"."
     },
     {
       "name": "operateur_commercial",
@@ -391,7 +391,7 @@
     {
       "name": "niveau",
       "type": "string",
-      "description": "Coverage level: TBC (très bonne couverture, very good), BC (bonne couverture, good), CL (couverture limitée, limited). NULL where the map has no levels: 3G data, the overseas 4G maps, the 5G maps. ARCEP: \"Niveau de qualité de la couverture : couverture limitée, bonne couverture, très bonne couverture\"."
+      "description": "Coverage level: TBC (très bonne couverture, very good), BC (bonne couverture, good), CL (couverture limitée, limited). NULL where the map has no levels: 3G data and the 5G maps. ARCEP: \"Niveau de qualité de la couverture : couverture limitée, bonne couverture, très bonne couverture\"."
     },
     {
       "name": "dept",

@@ -112,7 +112,7 @@
       ]
     }
   },
-  "updated": "2026-12-26T01:45:43Z",
+  "updated": "2026-12-26T03:12:07Z",
   "arcep:vintages": [
     "2026_T2"
   ],
@@ -134,20 +134,20 @@
       "roles": [
         "collection-mirror"
       ],
-      "file:size": 17064,
-      "file:checksum": "122057154dafafe2d1d3b7b030b1f4cc3732936086b914659ea6a14bcf2dbec01e3c"
+      "file:size": 17102,
+      "file:checksum": "12207e14337e9228929b1d85331f193e24bbf305f08d76664c30900290ebf8848a6b"
     },
     "pmtiles": {
       "href": "./coverage-3g-data.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Theoretical 3G data coverage, PMTiles (zoom 0-10)",
-      "description": "Vector tiles for the styles, in Web Mercator. Layer `coverage` with `date`, `operateur`, `operateur_nom`. Query the GeoParquet for every column. It holds every territory, so it is also the collection's overview.",
+      "description": "Vector tiles for the styles, in Web Mercator. Layer `coverage` with `date`, `operateur`, `operateur_commercial`, `operateur_infra`, `operateur_nom`. Query the GeoParquet for every column. It holds every territory, so it is also the collection's overview.",
       "roles": [
         "visual",
         "overview"
       ],
-      "file:size": 33564452,
-      "file:checksum": "1220860b9bcd6ddcc4e17f89f01eb86dee75684b5497bb9e01f2711260656b3fa7e3",
+      "file:size": 33910778,
+      "file:checksum": "1220307ead73dd9bb3d65f3d7847cfa1d73444563f53906a39c07a0f8d0b8279d64c",
       "pmtiles:layers": [
         "coverage"
       ]
@@ -156,57 +156,57 @@
       "href": "./styles/orange-france.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Orange France: theoretical 3G data coverage",
-      "description": "Orange France (20801) theoretical 3G data coverage in metropolitan France. ARCEP's maps for this technology have no coverage level.",
+      "description": "Orange France (20801) theoretical 3G data coverage in metropolitan France on its own network, in #ff7900. ARCEP's maps for this technology have no coverage level. Overseas maps are drawn by the all-operators style.",
       "roles": [
         "style",
         "default"
       ],
-      "file:size": 999,
-      "file:checksum": "1220cf4de96284dbd0d5ffa57aaf5a74fe5b6ba134c35db0f4579224a2e1e56c98eb"
+      "file:size": 1256,
+      "file:checksum": "1220e91e3b256db0e3000544ffa8f9f45b98e42840f6ea3b8bfdf475bcd6e850e592"
     },
     "style-sfr": {
       "href": "./styles/sfr.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "SFR: theoretical 3G data coverage",
-      "description": "SFR (20810) theoretical 3G data coverage in metropolitan France. ARCEP's maps for this technology have no coverage level.",
+      "description": "SFR (20810) theoretical 3G data coverage in metropolitan France on its own network, in #d7191c. ARCEP's maps for this technology have no coverage level. Overseas maps are drawn by the all-operators style.",
       "roles": [
         "style"
       ],
-      "file:size": 969,
-      "file:checksum": "1220fbd4d293c21c9137fdb8df08a39ce07179fa26a27db9d3d9a08200f9c7521e4b"
+      "file:size": 1242,
+      "file:checksum": "1220e266e5a8eae89c737b5473c3d12ada3ad9ff421103fc4dac7c98f4a52db29bca"
     },
     "style-bouygues-telecom": {
       "href": "./styles/bouygues-telecom.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Bouygues Telecom: theoretical 3G data coverage",
-      "description": "Bouygues Telecom (20820) theoretical 3G data coverage in metropolitan France. ARCEP's maps for this technology have no coverage level.",
+      "description": "Bouygues Telecom (20820) theoretical 3G data coverage in metropolitan France on its own network, in #1f78b4. ARCEP's maps for this technology have no coverage level. Overseas maps are drawn by the all-operators style.",
       "roles": [
         "style"
       ],
-      "file:size": 1008,
-      "file:checksum": "122070ad9433479659691b769b075242d4aca9318377b0de1495eec13de0a757ebb0"
+      "file:size": 1268,
+      "file:checksum": "12205ccb3ab010d7bdcc00fb2971de131f345738c72bc04849d096d88d9ee1f6ba6a"
     },
     "style-free-mobile": {
       "href": "./styles/free-mobile.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Free Mobile: theoretical 3G data coverage",
-      "description": "Free Mobile (20815) theoretical 3G data coverage in metropolitan France. ARCEP's maps for this technology have no coverage level.",
+      "description": "Free Mobile (20815) theoretical 3G data coverage in metropolitan France on its own network, in #6a3d9a. ARCEP's maps for this technology have no coverage level. Coverage Free Mobile offers through roaming on another operator's network (operateur_commercial FREE, a different operateur_infra) is drawn in grey (#737373) beneath it. Overseas maps are drawn by the all-operators style.",
       "roles": [
         "style"
       ],
-      "file:size": 993,
-      "file:checksum": "122025b0547275b1fcaa47e6a5795c799f6982d4ce0d9c3a29d222e6dd4632d9a0b8"
+      "file:size": 1944,
+      "file:checksum": "1220305ab25c643b0ae2ce72280cce1059ff9289bc2237963270ef4a301dc4da4ba9"
     },
     "style-all-operators": {
       "href": "./styles/all-operators.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "All operators: theoretical 3G data coverage",
-      "description": "Every operator's map drawn on top of the others, each in its own colour at low opacity, in metropolitan France and the overseas territories. Darker areas are covered by more operators. Operators: Orange France, SFR, Bouygues Telecom, Free Mobile, Dauphin Telecom, Digicel AFG, Free Caraïbe, Orange Caraïbe, Outremer Telecom, SRR, Telco-OI, UTS, Zeop Mobile.",
+      "description": "Every network operator's map (operateur) drawn on top of the others, each in its own colour at low opacity, in metropolitan France and the overseas territories. Darker areas are covered by more networks. Where an operator's customers roam on another network, ARCEP files that coverage under the host network's code, so it shows in the host's colour. Operators: Orange France, SFR, Bouygues Telecom, Free Mobile, Dauphin Telecom, Digicel AFG, Free Caraïbe, Orange Caraïbe, Outremer Telecom, SRR, Telco-OI, UTS, Zeop Mobile.",
       "roles": [
         "style"
       ],
-      "file:size": 1656,
-      "file:checksum": "1220c4e4f83bbdd29e58b3f07b74e17100a843623292fb4451c3d4e8f6713b5b8ab0"
+      "file:size": 1821,
+      "file:checksum": "12208d53da84945df1b9c7e10ec6af384d4c8966f49bf7354106c69ac8b8c4b793f2"
     },
     "thumbnail": {
       "href": "./thumbnail.png",
@@ -216,8 +216,8 @@
       "roles": [
         "thumbnail"
       ],
-      "file:size": 312687,
-      "file:checksum": "1220a3147b68a71fa2751e1c504fd713061cd02e591837980e327de708d11b1ed2ab"
+      "file:size": 238772,
+      "file:checksum": "12204cc1f5478730f261913e0d129fedf33a3f28a57351cb830ab7ed23f0511ed477"
     }
   },
   "links": [
@@ -361,7 +361,7 @@
     {
       "name": "operateur",
       "type": "int64",
-      "description": "Operator code: MCC and MNC concatenated (5 digits). ARCEP: \"Concaténation des code MCC et MNC de l'opérateur\"."
+      "description": "Operator code: MCC and MNC concatenated (5 digits). In the 2026 maps it is the network operator (`operateur_infra`), also on roaming rows. ARCEP: \"Concaténation des code MCC et MNC de l'opérateur\"."
     },
     {
       "name": "operateur_commercial",
@@ -391,7 +391,7 @@
     {
       "name": "niveau",
       "type": "string",
-      "description": "Coverage level: TBC (très bonne couverture, very good), BC (bonne couverture, good), CL (couverture limitée, limited). NULL where the map has no levels: 3G data, the overseas 4G maps, the 5G maps. ARCEP: \"Niveau de qualité de la couverture : couverture limitée, bonne couverture, très bonne couverture\"."
+      "description": "Coverage level: TBC (très bonne couverture, very good), BC (bonne couverture, good), CL (couverture limitée, limited). NULL where the map has no levels: 3G data and the 5G maps. ARCEP: \"Niveau de qualité de la couverture : couverture limitée, bonne couverture, très bonne couverture\"."
     },
     {
       "name": "dept",

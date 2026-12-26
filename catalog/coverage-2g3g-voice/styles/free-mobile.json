@@ -2,7 +2,7 @@
   "version": 8,
   "name": "Free Mobile: Theoretical 2G/3G voice coverage",
   "metadata": {
-    "portolan:description": "Free Mobile (20815) theoretical 2G/3G voice coverage in metropolitan France, coloured by ARCEP's coverage level (niveau): Très bonne couverture (TBC), Bonne couverture (BC), Couverture limitée (CL). Overseas maps are drawn by the all-operators style."
+    "portolan:description": "Free Mobile (20815) theoretical 2G/3G voice coverage in metropolitan France on its own network, coloured by ARCEP's coverage level (niveau): Très bonne couverture (TBC), Bonne couverture (BC), Couverture limitée (CL). Coverage Free Mobile offers through roaming on another operator's network (operateur_commercial FREE, a different operateur_infra) is drawn in grey (#737373) beneath it. Overseas maps are drawn by the all-operators style."
   },
   "sources": {
     "coverage-2g3g-voice": {
@@ -15,17 +15,57 @@
   },
   "layers": [
     {
+      "id": "roaming",
+      "type": "fill",
+      "source": "coverage-2g3g-voice",
+      "source-layer": "coverage",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "operateur_commercial"
+          ],
+          "FREE"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "operateur_infra"
+          ],
+          "FREE"
+        ]
+      ],
+      "paint": {
+        "fill-color": "#737373",
+        "fill-opacity": 0.5
+      }
+    },
+    {
       "id": "coverage",
       "type": "fill",
       "source": "coverage-2g3g-voice",
       "source-layer": "coverage",
       "filter": [
-        "==",
+        "all",
         [
-          "get",
-          "operateur"
+          "==",
+          [
+            "get",
+            "operateur_commercial"
+          ],
+          "FREE"
         ],
-        20815
+        [
+          "==",
+          [
+            "get",
+            "operateur_infra"
+          ],
+          "FREE"
+        ]
       ],
       "paint": {
         "fill-color": [

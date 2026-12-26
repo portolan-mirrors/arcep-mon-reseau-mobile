@@ -17,19 +17,19 @@ Each item is in its territory's CRS, as ARCEP documents it: EPSG:2154 (Lambert-9
 ```sql
 INSTALL spatial; LOAD spatial;
 -- Features and polygon parts per operator, metropolitan France
-SELECT operateur, operateur_nom, niveau, count(*) AS features,
+SELECT operateur_commercial, operateur_infra, niveau, count(*) AS features,
        sum(ST_NumGeometries(geometry)) AS polygons
 FROM read_parquet('https://data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/coverage-3g-data/metropole/metropole.parquet')
-GROUP BY ALL ORDER BY 1, 3;
+GROUP BY ALL ORDER BY 1, 2, 3;
 ```
 
 ```sql
 INSTALL spatial; LOAD spatial;
 -- Covered area per operator in one department (48), km², in Lambert-93
-SELECT operateur_nom, niveau, round(sum(ST_Area(geometry)) / 1e6) AS km2
+SELECT operateur_commercial, operateur_infra, niveau, round(sum(ST_Area(geometry)) / 1e6) AS km2
 FROM read_parquet('https://data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/coverage-3g-data/metropole/metropole.parquet')
 WHERE dept = '48'
-GROUP BY ALL ORDER BY 1, 2;
+GROUP BY ALL ORDER BY 1, 2, 3;
 ```
 
 Read `items.parquet` for the list of territories and their files:
@@ -46,4 +46,5 @@ ORDER BY id;
 - `operateur_nom` is added by this mirror from ARCEP's operator table in documentation_couverture.md.
 - Code 64704 (Zeop Mobile, La Réunion) is not in ARCEP's coverage operator table; its name comes from `nom_op` in ARCEP's overseas sites file, which gives the same code.
 - Code 34003 (UTS, Saint-Martin) is as the maps give it; ARCEP's coverage operator table lists UTS as 34012, its QoS table as 34003.
+- `operateur` is the network the coverage is on. In metropolitan France, the roaming coverage of `operateur_commercial` FREE (96 rows) is filed under the host network: those rows have the host's `operateur` and `operateur_infra` and the roaming operator's `operateur_commercial`. The recipes group by `operateur_commercial` and `operateur_infra`, so roaming rows stand apart.
 - `date` is the quarter end the map describes, as text.

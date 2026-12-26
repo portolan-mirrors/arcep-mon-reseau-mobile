@@ -10,7 +10,7 @@
   ],
   "id": "coverage-4g-data",
   "title": "Theoretical 4G data coverage (couverture théorique 4G data)",
-  "description": "[ARCEP](https://www.arcep.fr/) Mon réseau mobile, vintage 2026_T3: where a 4G network should carry mobile data, by operator and, in metropolitan France, level. Mirrored from [data.gouv.fr](https://www.data.gouv.fr/datasets/mon-reseau-mobile) as one GeoParquet item per territory, with PMTiles, with ARCEP's column names and values, under the [Licence Ouverte / Open Licence (Etalab, version 1.0)](https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf). Read the [agent guide](AGENTS.md) before you query.",
+  "description": "[ARCEP](https://www.arcep.fr/) Mon réseau mobile, vintage 2026_T3: where a 4G network should carry mobile data, by operator and level. Mirrored from [data.gouv.fr](https://www.data.gouv.fr/datasets/mon-reseau-mobile) as one GeoParquet item per territory, with PMTiles, with ARCEP's column names and values, under the [Licence Ouverte / Open Licence (Etalab, version 1.0)](https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf). Read the [agent guide](AGENTS.md) before you query.",
   "license": "other",
   "keywords": [
     "ARCEP",
@@ -112,7 +112,7 @@
       ]
     }
   },
-  "updated": "2026-12-26T02:23:39Z",
+  "updated": "2026-12-26T03:28:33Z",
   "arcep:vintages": [
     "2026_T3"
   ],
@@ -134,20 +134,20 @@
       "roles": [
         "collection-mirror"
       ],
-      "file:size": 17077,
-      "file:checksum": "1220d8b297d88e2151c5fe6b9748d1a33454a63855adf59c89e3a63a61c9c2fd611f"
+      "file:size": 17115,
+      "file:checksum": "12207d5a6028ef4326ec772e63291d583bf5c8da984401a46cf3c882dcc14cf63d04"
     },
     "pmtiles": {
       "href": "./coverage-4g-data.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Theoretical 4G data coverage, PMTiles (zoom 0-10)",
-      "description": "Vector tiles for the styles, in Web Mercator. Layer `coverage` with `date`, `niveau`, `niveau_libelle`, `operateur`, `operateur_nom`. Query the GeoParquet for every column. It holds every territory, so it is also the collection's overview.",
+      "description": "Vector tiles for the styles, in Web Mercator. Layer `coverage` with `date`, `niveau`, `niveau_libelle`, `operateur`, `operateur_commercial`, `operateur_infra`, `operateur_nom`. Query the GeoParquet for every column. It holds every territory, so it is also the collection's overview.",
       "roles": [
         "visual",
         "overview"
       ],
-      "file:size": 371464328,
-      "file:checksum": "1220b9f115780e8ba60fe07e78b317b9b4be533d5d1ccae86ca1c4c54fa6651fc85c",
+      "file:size": 373947440,
+      "file:checksum": "1220be561b99e312e37f9571aab2fa1edfef63b615c499308a0ae00011cc21f7c6f7",
       "pmtiles:layers": [
         "coverage"
       ]
@@ -156,57 +156,57 @@
       "href": "./styles/orange-france.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Orange France: theoretical 4G data coverage",
-      "description": "Orange France (20801) theoretical 4G data coverage in metropolitan France, coloured by ARCEP's coverage level (niveau): Très bonne couverture (TBC), Bonne couverture (BC), Couverture limitée (CL). Overseas maps are drawn by the all-operators style.",
+      "description": "Orange France (20801) theoretical 4G data coverage in metropolitan France on its own network, coloured by ARCEP's coverage level (niveau): Très bonne couverture (TBC), Bonne couverture (BC), Couverture limitée (CL). Overseas maps are drawn by the all-operators style.",
       "roles": [
         "style",
         "default"
       ],
-      "file:size": 1233,
-      "file:checksum": "1220b0b6e0accc18f4517718523f66d003f09e31263e8e8d0c43d055e3d8b0a794e4"
+      "file:size": 1435,
+      "file:checksum": "1220c0d5ff1305d606c5be1615498212a0020da7be45aa2e910c663779727e6c653c"
     },
     "style-sfr": {
       "href": "./styles/sfr.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "SFR: theoretical 4G data coverage",
-      "description": "SFR (20810) theoretical 4G data coverage in metropolitan France, coloured by ARCEP's coverage level (niveau): Très bonne couverture (TBC), Bonne couverture (BC), Couverture limitée (CL). Overseas maps are drawn by the all-operators style.",
+      "description": "SFR (20810) theoretical 4G data coverage in metropolitan France on its own network, coloured by ARCEP's coverage level (niveau): Très bonne couverture (TBC), Bonne couverture (BC), Couverture limitée (CL). Overseas maps are drawn by the all-operators style.",
       "roles": [
         "style"
       ],
-      "file:size": 1213,
-      "file:checksum": "1220e70fe18c4ce45ff32931eebf18d9829986407722a60ba52fdd49ee1910eafbf3"
+      "file:size": 1419,
+      "file:checksum": "1220b78d75566edf78c2ba538156b0a376baf358fc53038bdac2ab97ea2af6d66287"
     },
     "style-bouygues-telecom": {
       "href": "./styles/bouygues-telecom.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Bouygues Telecom: theoretical 4G data coverage",
-      "description": "Bouygues Telecom (20820) theoretical 4G data coverage in metropolitan France, coloured by ARCEP's coverage level (niveau): Très bonne couverture (TBC), Bonne couverture (BC), Couverture limitée (CL). Overseas maps are drawn by the all-operators style.",
+      "description": "Bouygues Telecom (20820) theoretical 4G data coverage in metropolitan France on its own network, coloured by ARCEP's coverage level (niveau): Très bonne couverture (TBC), Bonne couverture (BC), Couverture limitée (CL). Overseas maps are drawn by the all-operators style.",
       "roles": [
         "style"
       ],
-      "file:size": 1239,
-      "file:checksum": "122060bac52f624ede5882d27918a3e82fe23301382afaf9ec4d02ee745e8c160847"
+      "file:size": 1445,
+      "file:checksum": "1220f54b17eae400fb5b01ca696e2f1f599e74dca0e0a58a1295faa6ae5669dfd053"
     },
     "style-free-mobile": {
       "href": "./styles/free-mobile.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Free Mobile: theoretical 4G data coverage",
-      "description": "Free Mobile (20815) theoretical 4G data coverage in metropolitan France, coloured by ARCEP's coverage level (niveau): Très bonne couverture (TBC), Bonne couverture (BC), Couverture limitée (CL). Overseas maps are drawn by the all-operators style.",
+      "description": "Free Mobile (20815) theoretical 4G data coverage in metropolitan France on its own network, coloured by ARCEP's coverage level (niveau): Très bonne couverture (TBC), Bonne couverture (BC), Couverture limitée (CL). Overseas maps are drawn by the all-operators style.",
       "roles": [
         "style"
       ],
-      "file:size": 1229,
-      "file:checksum": "1220216a18aedad9e191fee2eb3b25b259e9bf056f9aa4892f622314bdd1fccdb1e8"
+      "file:size": 1435,
+      "file:checksum": "122089c0830fd851c7ea8f4b2ad692a9ec3925c8b976b68aa187d5f926988fc56f76"
     },
     "style-all-operators": {
       "href": "./styles/all-operators.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "All operators: theoretical 4G data coverage",
-      "description": "Every operator's map drawn on top of the others, each in its own colour at low opacity, in metropolitan France and the overseas territories. Darker areas are covered by more operators. Operators: Orange France, SFR, Bouygues Telecom, Free Mobile, Dauphin Telecom, Digicel AFG, Free Caraïbe, Orange Caraïbe, Outremer Telecom, SRR, Telco-OI, UTS, Zeop Mobile.",
+      "description": "Every network operator's map (operateur) drawn on top of the others, each in its own colour at low opacity, in metropolitan France and the overseas territories. Darker areas are covered by more networks. Where an operator's customers roam on another network, ARCEP files that coverage under the host network's code, so it shows in the host's colour. Operators: Orange France, SFR, Bouygues Telecom, Free Mobile, Dauphin Telecom, Digicel AFG, Free Caraïbe, Orange Caraïbe, Outremer Telecom, SRR, Telco-OI, UTS, Zeop Mobile.",
       "roles": [
         "style"
       ],
-      "file:size": 1656,
-      "file:checksum": "1220b63503270b536d7fcafd0bfc97c6d24d562b38de1b186e68a0d346b154a47b55"
+      "file:size": 1821,
+      "file:checksum": "1220c7e973571593692f6788e02d870c8342b207606ba6c6567445b82b3d90b29a3b"
     },
     "thumbnail": {
       "href": "./thumbnail.png",
@@ -361,7 +361,7 @@
     {
       "name": "operateur",
       "type": "int64",
-      "description": "Operator code: MCC and MNC concatenated (5 digits). ARCEP: \"Concaténation des code MCC et MNC de l'opérateur\"."
+      "description": "Operator code: MCC and MNC concatenated (5 digits). In the 2026 maps it is the network operator (`operateur_infra`), also on roaming rows. ARCEP: \"Concaténation des code MCC et MNC de l'opérateur\"."
     },
     {
       "name": "operateur_commercial",
@@ -391,7 +391,7 @@
     {
       "name": "niveau",
       "type": "string",
-      "description": "Coverage level: TBC (très bonne couverture, very good), BC (bonne couverture, good), CL (couverture limitée, limited). NULL where the map has no levels: 3G data, the overseas 4G maps, the 5G maps. ARCEP: \"Niveau de qualité de la couverture : couverture limitée, bonne couverture, très bonne couverture\"."
+      "description": "Coverage level: TBC (très bonne couverture, very good), BC (bonne couverture, good), CL (couverture limitée, limited). NULL where the map has no levels: 3G data and the 5G maps. ARCEP: \"Niveau de qualité de la couverture : couverture limitée, bonne couverture, très bonne couverture\"."
     },
     {
       "name": "dept",

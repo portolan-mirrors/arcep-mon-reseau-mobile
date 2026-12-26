@@ -2,7 +2,7 @@
   "version": 8,
   "name": "Bouygues Telecom: Theoretical 2G voice coverage",
   "metadata": {
-    "portolan:description": "Bouygues Telecom (20820) theoretical 2G voice coverage in metropolitan France, coloured by ARCEP's coverage level (niveau): Très bonne couverture (TBC), Bonne couverture (BC), Couverture limitée (CL). Overseas maps are drawn by the all-operators style."
+    "portolan:description": "Bouygues Telecom (20820) theoretical 2G voice coverage in metropolitan France on its own network, coloured by ARCEP's coverage level (niveau): Très bonne couverture (TBC), Bonne couverture (BC), Couverture limitée (CL). Overseas maps are drawn by the all-operators style."
   },
   "sources": {
     "coverage-2g-voice": {
@@ -20,12 +20,23 @@
       "source": "coverage-2g-voice",
       "source-layer": "coverage",
       "filter": [
-        "==",
+        "all",
         [
-          "get",
-          "operateur"
+          "==",
+          [
+            "get",
+            "operateur_commercial"
+          ],
+          "BOUY"
         ],
-        20820
+        [
+          "==",
+          [
+            "get",
+            "operateur_infra"
+          ],
+          "BOUY"
+        ]
       ],
       "paint": {
         "fill-color": [

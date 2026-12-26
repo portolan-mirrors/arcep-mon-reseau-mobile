@@ -82,7 +82,7 @@
       ]
     }
   },
-  "updated": "2026-12-26T02:30:49Z",
+  "updated": "2026-12-26T03:31:37Z",
   "arcep:vintages": [
     "2025_T4",
     "2026_T2"
@@ -105,20 +105,20 @@
       "roles": [
         "collection-mirror"
       ],
-      "file:size": 13700,
-      "file:checksum": "1220d16ec5948035a80a437bf218610b3e8f787925c03dcf2e93d15a4bde4d72333b"
+      "file:size": 13737,
+      "file:checksum": "122025e515a4242108700216d734a1f7cd5d6588e23752b1eff4cda53f9cb40ab071"
     },
     "pmtiles": {
       "href": "./coverage-5g-data.pmtiles",
       "type": "application/vnd.pmtiles",
       "title": "Theoretical 5G data coverage, PMTiles (zoom 0-10)",
-      "description": "Vector tiles for the styles, in Web Mercator. Layer `coverage` with `date`, `operateur`, `operateur_nom`. Query the GeoParquet for every column. It holds every territory, so it is also the collection's overview.",
+      "description": "Vector tiles for the styles, in Web Mercator. Layer `coverage` with `date`, `operateur`, `operateur_commercial`, `operateur_infra`, `operateur_nom`. Query the GeoParquet for every column. It holds every territory, so it is also the collection's overview.",
       "roles": [
         "visual",
         "overview"
       ],
-      "file:size": 63229276,
-      "file:checksum": "1220decc5d7d5696c8a084831e9de03f91c00f6205002b6d2e691543621d8db0a2f9",
+      "file:size": 63522605,
+      "file:checksum": "1220b4d0de5ad64b1d5ab0802498e47e1070fff545effe25d5ec27b92b3e3ac55061",
       "pmtiles:layers": [
         "coverage"
       ]
@@ -127,57 +127,57 @@
       "href": "./styles/orange-france.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Orange France: theoretical 5G data coverage",
-      "description": "Orange France (20801) theoretical 5G data coverage in metropolitan France. ARCEP's maps for this technology have no coverage level.",
+      "description": "Orange France (20801) theoretical 5G data coverage in metropolitan France on its own network, in #ff7900. ARCEP's maps for this technology have no coverage level. Overseas maps are drawn by the all-operators style.",
       "roles": [
         "style",
         "default"
       ],
-      "file:size": 1008,
-      "file:checksum": "12201492910ba9e5eb614620b1617dad28fe98be1239911c17b415a696b1515589c9"
+      "file:size": 1265,
+      "file:checksum": "1220b793c355e6ae26861c9dfc3d887a6ebaddc650fb9d1da5fd779e18e6f3dd4b5e"
     },
     "style-sfr": {
       "href": "./styles/sfr.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "SFR: theoretical 5G data coverage",
-      "description": "SFR (20810) theoretical 5G data coverage in metropolitan France. ARCEP's maps for this technology have no coverage level.",
+      "description": "SFR (20810) theoretical 5G data coverage in metropolitan France on its own network, in #d7191c. ARCEP's maps for this technology have no coverage level. Overseas maps are drawn by the all-operators style.",
       "roles": [
         "style"
       ],
-      "file:size": 978,
-      "file:checksum": "1220b87b585136bd4e76e3c466450c3b3c47cd9996fc2890d0bcaab8409d23ac4686"
+      "file:size": 1251,
+      "file:checksum": "1220ee55fa4f1a911acbfc0b7b056e806ab867527cc64593f2b6064e5e87b585d88f"
     },
     "style-bouygues-telecom": {
       "href": "./styles/bouygues-telecom.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Bouygues Telecom: theoretical 5G data coverage",
-      "description": "Bouygues Telecom (20820) theoretical 5G data coverage in metropolitan France. ARCEP's maps for this technology have no coverage level.",
+      "description": "Bouygues Telecom (20820) theoretical 5G data coverage in metropolitan France on its own network, in #1f78b4. ARCEP's maps for this technology have no coverage level. Overseas maps are drawn by the all-operators style.",
       "roles": [
         "style"
       ],
-      "file:size": 1017,
-      "file:checksum": "12205de8fafa0b046bea991f3dd9c40f33125e2e908ed21d978358278d2cc2105ea9"
+      "file:size": 1277,
+      "file:checksum": "1220c02a26f9417f4c5a0c722e9df78505d9ba901d3b5c1bdcaa2c08a1ddcb18b519"
     },
     "style-free-mobile": {
       "href": "./styles/free-mobile.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Free Mobile: theoretical 5G data coverage",
-      "description": "Free Mobile (20815) theoretical 5G data coverage in metropolitan France. ARCEP's maps for this technology have no coverage level.",
+      "description": "Free Mobile (20815) theoretical 5G data coverage in metropolitan France on its own network, in #6a3d9a. ARCEP's maps for this technology have no coverage level. Overseas maps are drawn by the all-operators style.",
       "roles": [
         "style"
       ],
-      "file:size": 1002,
-      "file:checksum": "1220ced57431d08fbf620466cbe23523f2f231adf50aa91101fb19941c72c85272d8"
+      "file:size": 1267,
+      "file:checksum": "12207bf9e7c082560cd4d4e80b7363d9b6306ed710b2da9130e7beeed35beceec33a"
     },
     "style-all-operators": {
       "href": "./styles/all-operators.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "All operators: theoretical 5G data coverage",
-      "description": "Every operator's map drawn on top of the others, each in its own colour at low opacity, in metropolitan France and the overseas territories. Darker areas are covered by more operators. Operators: Orange France, SFR, Bouygues Telecom, Free Mobile, Zeop Mobile.",
+      "description": "Every network operator's map (operateur) drawn on top of the others, each in its own colour at low opacity, in metropolitan France and the overseas territories. Darker areas are covered by more networks. Where an operator's customers roam on another network, ARCEP files that coverage under the host network's code, so it shows in the host's colour. Operators: Orange France, SFR, Bouygues Telecom, Free Mobile, Zeop Mobile.",
       "roles": [
         "style"
       ],
-      "file:size": 1201,
-      "file:checksum": "12207f1e3521ba12b97ae530d5fceb5cd72f1a46934f0ab00509dc11d410937f6e1e"
+      "file:size": 1366,
+      "file:checksum": "122031d1fc70899a56dab26f8611040e6b1db229845358431be7552c9c695ead4f6a"
     },
     "thumbnail": {
       "href": "./thumbnail.png",
@@ -302,7 +302,7 @@
     {
       "name": "operateur",
       "type": "int64",
-      "description": "Operator code: MCC and MNC concatenated (5 digits). ARCEP: \"Concaténation des code MCC et MNC de l'opérateur\"."
+      "description": "Operator code: MCC and MNC concatenated (5 digits). In the 2026 maps it is the network operator (`operateur_infra`), also on roaming rows. ARCEP: \"Concaténation des code MCC et MNC de l'opérateur\"."
     },
     {
       "name": "operateur_commercial",
@@ -332,7 +332,7 @@
     {
       "name": "niveau",
       "type": "string",
-      "description": "Coverage level: TBC (très bonne couverture, very good), BC (bonne couverture, good), CL (couverture limitée, limited). NULL where the map has no levels: 3G data, the overseas 4G maps, the 5G maps. ARCEP: \"Niveau de qualité de la couverture : couverture limitée, bonne couverture, très bonne couverture\"."
+      "description": "Coverage level: TBC (très bonne couverture, very good), BC (bonne couverture, good), CL (couverture limitée, limited). NULL where the map has no levels: 3G data and the 5G maps. ARCEP: \"Niveau de qualité de la couverture : couverture limitée, bonne couverture, très bonne couverture\"."
     },
     {
       "name": "dept",

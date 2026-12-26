@@ -2199,12 +2199,14 @@
    "coverage": [
     "date",
     "operateur",
+    "operateur_commercial",
+    "operateur_infra",
     "operateur_nom"
    ]
   },
   "path": "coverage-3g-data/coverage-3g-data.pmtiles",
-  "size": 33564452,
-  "checksum": "1220860b9bcd6ddcc4e17f89f01eb86dee75684b5497bb9e01f2711260656b3fa7e3",
+  "size": 33910778,
+  "checksum": "1220307ead73dd9bb3d65f3d7847cfa1d73444563f53906a39c07a0f8d0b8279d64c",
   "tippecanoe": {
    "low": [
     "-Z0",
@@ -2226,5 +2228,5 @@
   }
  },
  "withdrawn": [],
- "built": "2026-12-26T01:45:43Z"
+ "built": "2026-12-26T03:12:07Z"
 }

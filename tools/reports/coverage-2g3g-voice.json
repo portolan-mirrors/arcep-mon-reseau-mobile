@@ -2329,12 +2329,14 @@
     "niveau",
     "niveau_libelle",
     "operateur",
+    "operateur_commercial",
+    "operateur_infra",
     "operateur_nom"
    ]
   },
   "path": "coverage-2g3g-voice/coverage-2g3g-voice.pmtiles",
-  "size": 351829940,
-  "checksum": "1220552a6f77613e07f68b066235688915b01ee6ce8867b54f59d14f5454a40bb0e9",
+  "size": 358675826,
+  "checksum": "12208d2f711a7e3afa699f02ccc90e731ec1721d332e52d6cb68ae734bc102c0b3a9",
   "tippecanoe": {
    "low": [
     "-Z0",
@@ -2356,5 +2358,5 @@
   }
  },
  "withdrawn": [],
- "built": "2026-12-26T01:41:03Z"
+ "built": "2026-12-26T03:09:54Z"
 }

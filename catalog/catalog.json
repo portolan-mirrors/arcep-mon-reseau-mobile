@@ -7,7 +7,7 @@
   "id": "arcep-mon-reseau-mobile",
   "title": "ARCEP Mon réseau mobile: France mobile coverage, sites and measurements",
   "description": "Mirror of [ARCEP](https://www.arcep.fr/)'s [Mon Réseau Mobile](https://www.data.gouv.fr/datasets/mon-reseau-mobile) open data, the official record of France's mobile networks: the operators' theoretical coverage maps per technology (2G and 2G/3G voice, 3G, 4G and 5G data), the mobile sites, ARCEP's quality of service campaign, crowdsourced measurements, and the New Deal mobile coverage obligations, for metropolitan France and the overseas territories. Converted from ARCEP's CSV and GeoPackage files to GeoParquet and PMTiles with ARCEP's column names and values, under the [Licence Ouverte / Open Licence (Etalab, version 1.0)](https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf). Each collection records the vintage it holds and is refreshed when ARCEP publishes a new one. Start with the [agent guide](AGENTS.md).",
-  "updated": "2026-12-26T02:30:49Z",
+  "updated": "2026-12-26T03:31:37Z",
   "links": [
     {
       "rel": "root",

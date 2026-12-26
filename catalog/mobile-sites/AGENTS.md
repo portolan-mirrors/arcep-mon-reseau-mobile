@@ -49,5 +49,5 @@ Join sites to coverage on the operator code: `code_op` = `operateur` in the `cov
 
 - `nom_op` is `Orange` here and `Orange France` in the coverage maps; join on `code_op`.
 - The flags (`site_2g` ... `site_5g_3500_m_hz`) are integers 0 or 1, as ARCEP writes them.
-- `date_ouverturecommerciale_5g` is text, `YYYY-MM-DD`.
+- `date_ouverturecommerciale_5g` is text: an ISO timestamp (`2025-02-10T00:00:00Z`) in the metropolitan rows, `YYYY-MM-DD` in the overseas rows. `left(date_ouverturecommerciale_5g, 10)::DATE` reads both.
 - The count table's band columns changed in 2026 T1 (ARCEP: "Jusqu'au 2025 T4, les colonnes nb_sites5G_* étaient les suivantes"); the file now has `nb_sites5G_freq_700_MHz`, `nb_sites5G_freq_2100_MHz` and `nb_sites5G_freq_3500_MHz`.

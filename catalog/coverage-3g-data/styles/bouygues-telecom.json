@@ -2,7 +2,7 @@
   "version": 8,
   "name": "Bouygues Telecom: Theoretical 3G data coverage",
   "metadata": {
-    "portolan:description": "Bouygues Telecom (20820) theoretical 3G data coverage in metropolitan France. ARCEP's maps for this technology have no coverage level."
+    "portolan:description": "Bouygues Telecom (20820) theoretical 3G data coverage in metropolitan France on its own network, in #1f78b4. ARCEP's maps for this technology have no coverage level. Overseas maps are drawn by the all-operators style."
   },
   "sources": {
     "coverage-3g-data": {
@@ -20,21 +20,32 @@
       "source": "coverage-3g-data",
       "source-layer": "coverage",
       "filter": [
-        "==",
+        "all",
         [
-          "get",
-          "operateur"
+          "==",
+          [
+            "get",
+            "operateur_commercial"
+          ],
+          "BOUY"
         ],
-        20820
+        [
+          "==",
+          [
+            "get",
+            "operateur_infra"
+          ],
+          "BOUY"
+        ]
       ],
       "paint": {
         "fill-color": [
           "match",
           [
             "get",
-            "operateur_nom"
+            "operateur_infra"
           ],
-          "Bouygues Telecom",
+          "BOUY",
           "#1f78b4",
           "#bdbdbd"
         ],

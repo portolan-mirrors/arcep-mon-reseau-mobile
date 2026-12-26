@@ -2328,12 +2328,14 @@
     "niveau",
     "niveau_libelle",
     "operateur",
+    "operateur_commercial",
+    "operateur_infra",
     "operateur_nom"
    ]
   },
   "path": "coverage-4g-data/coverage-4g-data.pmtiles",
-  "size": 371464328,
-  "checksum": "1220b9f115780e8ba60fe07e78b317b9b4be533d5d1ccae86ca1c4c54fa6651fc85c",
+  "size": 373947440,
+  "checksum": "1220be561b99e312e37f9571aab2fa1edfef63b615c499308a0ae00011cc21f7c6f7",
   "tippecanoe": {
    "low": [
     "-Z0",
@@ -2355,5 +2357,5 @@
   }
  },
  "withdrawn": [],
- "built": "2026-12-26T02:23:39Z"
+ "built": "2026-12-26T03:28:33Z"
 }

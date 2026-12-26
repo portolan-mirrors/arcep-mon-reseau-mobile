@@ -17,19 +17,19 @@ Each item is in its territory's CRS, as ARCEP documents it: EPSG:2154 (Lambert-9
 ```sql
 INSTALL spatial; LOAD spatial;
 -- Features and polygon parts per operator, metropolitan France
-SELECT operateur, operateur_nom, niveau, count(*) AS features,
+SELECT operateur_commercial, operateur_infra, niveau, count(*) AS features,
        sum(ST_NumGeometries(geometry)) AS polygons
 FROM read_parquet('https://data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/coverage-5g-data/metropole/metropole.parquet')
-GROUP BY ALL ORDER BY 1, 3;
+GROUP BY ALL ORDER BY 1, 2, 3;
 ```
 
 ```sql
 INSTALL spatial; LOAD spatial;
 -- Covered area per operator in one department (48), km², in Lambert-93
-SELECT operateur_nom, niveau, round(sum(ST_Area(geometry)) / 1e6) AS km2
+SELECT operateur_commercial, operateur_infra, niveau, round(sum(ST_Area(geometry)) / 1e6) AS km2
 FROM read_parquet('https://data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/coverage-5g-data/metropole/metropole.parquet')
 WHERE dept = '48'
-GROUP BY ALL ORDER BY 1, 2;
+GROUP BY ALL ORDER BY 1, 2, 3;
 ```
 
 Read `items.parquet` for the list of territories and their files:
@@ -44,6 +44,6 @@ ORDER BY id;
 
 - Features of different operators overlap. A union across operators answers "covered by at least one operator", not a coverage share.
 - `operateur_nom` is added by this mirror from ARCEP's operator table in documentation_couverture.md.
-- Code 64740 is as the Zeop 5G map gives it; every other Zeop map gives 64704. The name Zeop Mobile follows the map's `operateur_commercial`.
+- Code 64740 is as the Zeop 5G map gives it, in `operateur` and in `operateur_infra` (where other maps give a short code); every other Zeop map gives 64704. The name Zeop Mobile follows the map's `operateur_commercial` ZEOP.
 - `date` is the quarter end the map describes, as text.
 - ARCEP's documentation says the 5G maps are not published ("Les cartes 5G ne sont actuellement pas mises à disposition"), but ARCEP's store holds them. The newest metropolitan maps are 2025 T4; La Réunion and Mayotte have 2026 T2 maps; the other overseas territories have none. Each item's `date` column gives its quarter.
