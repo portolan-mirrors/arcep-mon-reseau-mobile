@@ -1,0 +1,194 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "metropole",
+  "collection": "coverage-5g-data",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -5.17311,
+          41.327148
+        ],
+        [
+          9.655512,
+          41.327148
+        ],
+        [
+          9.655512,
+          51.089972
+        ],
+        [
+          -5.17311,
+          51.089972
+        ],
+        [
+          -5.17311,
+          41.327148
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -5.17311,
+    41.327148,
+    9.655512,
+    51.089972
+  ],
+  "properties": {
+    "title": "Theoretical 5G data coverage: France métropolitaine",
+    "description": "ARCEP's 2025_T4 theoretical 5G data coverage maps for France métropolitaine, 4 operator maps (Bouygues Telecom, Free Mobile, Orange France, SFR), in EPSG:2154.",
+    "datetime": "2025-12-31T00:00:00Z",
+    "arcep:territory": "Metropole",
+    "arcep:vintages": [
+      "2025_T4"
+    ],
+    "arcep:sources": [
+      {
+        "url": "https://data.arcep.fr/mobile/couvertures_theoriques/2025_T4/Metropole/00_Metropole/2025_T4_couv_Metropole_BOUY_5G_data.gpkg.7z",
+        "key": "mobile/couvertures_theoriques/2025_T4/Metropole/00_Metropole/2025_T4_couv_Metropole_BOUY_5G_data.gpkg.7z",
+        "vintage": "2025_T4",
+        "size": 99982007,
+        "etag": "4701a99a4ee490131f9d935edbd9ea2d-12",
+        "last_modified": "2026-05-26T18:04:00.000Z"
+      },
+      {
+        "url": "https://data.arcep.fr/mobile/couvertures_theoriques/2025_T4/Metropole/00_Metropole/2025_T4_couv_Metropole_FREE_5G_data.gpkg.7z",
+        "key": "mobile/couvertures_theoriques/2025_T4/Metropole/00_Metropole/2025_T4_couv_Metropole_FREE_5G_data.gpkg.7z",
+        "vintage": "2025_T4",
+        "size": 70353916,
+        "etag": "830933cac82405e86fe417e9aee07633-9",
+        "last_modified": "2026-05-26T18:04:05.000Z"
+      },
+      {
+        "url": "https://data.arcep.fr/mobile/couvertures_theoriques/2025_T4/Metropole/00_Metropole/2025_T4_couv_Metropole_OF_5G_data.gpkg.7z",
+        "key": "mobile/couvertures_theoriques/2025_T4/Metropole/00_Metropole/2025_T4_couv_Metropole_OF_5G_data.gpkg.7z",
+        "vintage": "2025_T4",
+        "size": 37086744,
+        "etag": "593a0e845039c12abb7a3a3668c67624-5",
+        "last_modified": "2026-05-26T18:04:07.000Z"
+      },
+      {
+        "url": "https://data.arcep.fr/mobile/couvertures_theoriques/2025_T4/Metropole/00_Metropole/2025_T4_couv_Metropole_SFR0_5G_data.gpkg.7z",
+        "key": "mobile/couvertures_theoriques/2025_T4/Metropole/00_Metropole/2025_T4_couv_Metropole_SFR0_5G_data.gpkg.7z",
+        "vintage": "2025_T4",
+        "size": 90022719,
+        "etag": "9ee0f8bbc8249ebbec645d7eec6614b4-11",
+        "last_modified": "2026-05-26T18:04:09.000Z"
+      }
+    ],
+    "proj:code": "EPSG:2154",
+    "proj:bbox": [
+      99041.5,
+      6046546.7,
+      1242423.8,
+      7110497.0
+    ],
+    "table:primary_geometry": "geometry",
+    "table:row_count": 384,
+    "table:columns": [
+      {
+        "name": "operateur",
+        "type": "int64",
+        "description": "Operator code: MCC and MNC concatenated (5 digits). ARCEP: \"Concaténation des code MCC et MNC de l'opérateur\"."
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "description": "Quarter end date the map describes (YYYY-MM-DD, text). ARCEP: \"Date butoir du trimestre\"."
+      },
+      {
+        "name": "techno",
+        "type": "string",
+        "description": "Technology of the coverage map: 2G, 2G3G, 3G, 4G (and 5G in the overseas 5G maps). ARCEP: \"Technologie de la couverture\"."
+      },
+      {
+        "name": "usage",
+        "type": "string",
+        "description": "Usage: voix (voice and SMS) or data. ARCEP: \"Usage de la couverture\"."
+      },
+      {
+        "name": "niveau",
+        "type": "string",
+        "description": "Coverage level: TBC (très bonne couverture, very good), BC (bonne couverture, good), CL (couverture limitée, limited). NULL where the map has no levels: 3G data, the overseas 4G maps, the 5G maps. ARCEP: \"Niveau de qualité de la couverture : couverture limitée, bonne couverture, très bonne couverture\"."
+      },
+      {
+        "name": "dept",
+        "type": "string",
+        "description": "INSEE department code (text). In metropolitan France each feature is one department. ARCEP: \"Code INSEE du département\"."
+      },
+      {
+        "name": "operateur_infra",
+        "type": "string",
+        "description": "Short code of the infrastructure operator (own coverage). ARCEP: \"Abbréviation du nom de l'opérateur d'infrastructure (couverture propre)\"."
+      },
+      {
+        "name": "operateur_commercial",
+        "type": "string",
+        "description": "Short code of the commercial operator (coverage through roaming). ARCEP: \"Abbréviation du nom de l'opérateur commercial (couverture en itinérance)\"."
+      },
+      {
+        "name": "operateur_nom",
+        "type": "string",
+        "description": "MIRROR: commercial name of `operateur`, from ARCEP's operator table in documentation_couverture.md; any code the table lists differently or not at all is explained under Known limitations."
+      },
+      {
+        "name": "niveau_libelle",
+        "type": "string",
+        "description": "MIRROR: ARCEP's label for `niveau` (Très bonne couverture, Bonne couverture, Couverture limitée), from documentation_couverture.md; NULL where `niveau` is NULL."
+      },
+      {
+        "name": "source_file",
+        "type": "string",
+        "description": "MIRROR: the ARCEP archive this row was read from."
+      },
+      {
+        "name": "geometry",
+        "type": "geometry",
+        "description": "Coverage multipolygon in the territory's source CRS (proj:code on the item), as ARCEP ships it."
+      }
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "./metropole.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "France métropolitaine, GeoParquet (EPSG:2154)",
+      "description": "Every feature of the territory's operator maps, one row per operator, level and department, Hilbert-sorted, with a bbox covering column.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 400856191,
+      "file:checksum": "12201521beb85fbb304abb2990e1ef301c640a0bb1dc4f6e3e8d4d07d39726acc571",
+      "table:row_count": 384
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/coverage-5g-data/metropole/metropole.json",
+      "type": "application/geo+json"
+    }
+  ]
+}

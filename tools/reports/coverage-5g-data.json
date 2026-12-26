@@ -102,10 +102,10 @@
     7691259.0
    ],
    "bbox": [
-    55.21655,
-    -21.389631,
-    55.836654,
-    -20.871841
+    55.212383,
+    -21.391047,
+    55.839042,
+    -20.869585
    ],
    "invalid_geometries": 0,
    "profiles": {
@@ -274,10 +274,10 @@
     8601300.0
    ],
    "bbox": [
-    45.04007,
-    -13.004162,
-    45.299692,
-    -12.652411
+    45.040059,
+    -13.004195,
+    45.299953,
+    -12.652264
    ],
    "invalid_geometries": 0,
    "profiles": {
@@ -342,15 +342,495 @@
      ]
     ]
    }
+  },
+  "metropole": {
+   "territory": "Metropole",
+   "territory_name": "France métropolitaine",
+   "epsg": 2154,
+   "sources": [
+    {
+     "key": "mobile/couvertures_theoriques/2025_T4/Metropole/00_Metropole/2025_T4_couv_Metropole_BOUY_5G_data.gpkg.7z",
+     "size": 99982007,
+     "etag": "4701a99a4ee490131f9d935edbd9ea2d-12",
+     "last_modified": "2026-05-26T18:04:00.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2025_T4/Metropole/00_Metropole/2025_T4_couv_Metropole_BOUY_5G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2025_T4/Metropole/00_Metropole/2025_T4_couv_Metropole_BOUY_5G_data.gpkg.7z",
+     "vintage": "2025_T4"
+    },
+    {
+     "key": "mobile/couvertures_theoriques/2025_T4/Metropole/00_Metropole/2025_T4_couv_Metropole_FREE_5G_data.gpkg.7z",
+     "size": 70353916,
+     "etag": "830933cac82405e86fe417e9aee07633-9",
+     "last_modified": "2026-05-26T18:04:05.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2025_T4/Metropole/00_Metropole/2025_T4_couv_Metropole_FREE_5G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2025_T4/Metropole/00_Metropole/2025_T4_couv_Metropole_FREE_5G_data.gpkg.7z",
+     "vintage": "2025_T4"
+    },
+    {
+     "key": "mobile/couvertures_theoriques/2025_T4/Metropole/00_Metropole/2025_T4_couv_Metropole_OF_5G_data.gpkg.7z",
+     "size": 37086744,
+     "etag": "593a0e845039c12abb7a3a3668c67624-5",
+     "last_modified": "2026-05-26T18:04:07.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2025_T4/Metropole/00_Metropole/2025_T4_couv_Metropole_OF_5G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2025_T4/Metropole/00_Metropole/2025_T4_couv_Metropole_OF_5G_data.gpkg.7z",
+     "vintage": "2025_T4"
+    },
+    {
+     "key": "mobile/couvertures_theoriques/2025_T4/Metropole/00_Metropole/2025_T4_couv_Metropole_SFR0_5G_data.gpkg.7z",
+     "size": 90022719,
+     "etag": "9ee0f8bbc8249ebbec645d7eec6614b4-11",
+     "last_modified": "2026-05-26T18:04:09.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2025_T4/Metropole/00_Metropole/2025_T4_couv_Metropole_SFR0_5G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2025_T4/Metropole/00_Metropole/2025_T4_couv_Metropole_SFR0_5G_data.gpkg.7z",
+     "vintage": "2025_T4"
+    }
+   ],
+   "per_file": {
+    "2025_T4_couv_Metropole_BOUY_5G_data.gpkg.7z": {
+     "features": 96,
+     "polygons": 6216
+    },
+    "2025_T4_couv_Metropole_FREE_5G_data.gpkg.7z": {
+     "features": 96,
+     "polygons": 71412
+    },
+    "2025_T4_couv_Metropole_OF_5G_data.gpkg.7z": {
+     "features": 96,
+     "polygons": 459831
+    },
+    "2025_T4_couv_Metropole_SFR0_5G_data.gpkg.7z": {
+     "features": 96,
+     "polygons": 113055
+    }
+   },
+   "rows": 384,
+   "file": {
+    "path": "coverage-5g-data/metropole/metropole.parquet",
+    "size": 400856191,
+    "checksum": "12201521beb85fbb304abb2990e1ef301c640a0bb1dc4f6e3e8d4d07d39726acc571"
+   },
+   "columns": [
+    {
+     "name": "operateur",
+     "type": "BIGINT"
+    },
+    {
+     "name": "date",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "techno",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "usage",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "niveau",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "dept",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "operateur_infra",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "operateur_commercial",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "operateur_nom",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "niveau_libelle",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "source_file",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:2154')"
+    }
+   ],
+   "geometry_types": [
+    "MULTIPOLYGON",
+    "POLYGON"
+   ],
+   "bbox_native": [
+    99041.5,
+    6046546.7,
+    1242423.8,
+    7110497.0
+   ],
+   "bbox": [
+    -5.17311,
+    41.327148,
+    9.655512,
+    51.089972
+   ],
+   "invalid_geometries": 0,
+   "profiles": {
+    "operateur": [
+     [
+      20801,
+      96
+     ],
+     [
+      20810,
+      96
+     ],
+     [
+      20815,
+      96
+     ],
+     [
+      20820,
+      96
+     ]
+    ],
+    "operateur_nom": [
+     [
+      "Bouygues Telecom",
+      96
+     ],
+     [
+      "Free Mobile",
+      96
+     ],
+     [
+      "Orange France",
+      96
+     ],
+     [
+      "SFR",
+      96
+     ]
+    ],
+    "niveau": [
+     [
+      null,
+      384
+     ]
+    ],
+    "niveau_libelle": [
+     [
+      null,
+      384
+     ]
+    ],
+    "techno": [
+     [
+      "5G",
+      384
+     ]
+    ],
+    "usage": [
+     [
+      "data",
+      384
+     ]
+    ],
+    "date": [
+     [
+      "2025-12-31",
+      384
+     ]
+    ],
+    "dept": [
+     [
+      "01",
+      4
+     ],
+     [
+      "02",
+      4
+     ],
+     [
+      "03",
+      4
+     ],
+     [
+      "04",
+      4
+     ],
+     [
+      "05",
+      4
+     ],
+     [
+      "06",
+      4
+     ],
+     [
+      "07",
+      4
+     ],
+     [
+      "08",
+      4
+     ],
+     [
+      "09",
+      4
+     ],
+     [
+      "10",
+      4
+     ],
+     [
+      "11",
+      4
+     ],
+     [
+      "12",
+      4
+     ],
+     [
+      "13",
+      4
+     ],
+     [
+      "14",
+      4
+     ],
+     [
+      "15",
+      4
+     ],
+     [
+      "16",
+      4
+     ],
+     [
+      "17",
+      4
+     ],
+     [
+      "18",
+      4
+     ],
+     [
+      "19",
+      4
+     ],
+     [
+      "21",
+      4
+     ],
+     [
+      "22",
+      4
+     ],
+     [
+      "23",
+      4
+     ],
+     [
+      "24",
+      4
+     ],
+     [
+      "25",
+      4
+     ],
+     [
+      "26",
+      4
+     ],
+     [
+      "27",
+      4
+     ],
+     [
+      "28",
+      4
+     ],
+     [
+      "29",
+      4
+     ],
+     [
+      "2A",
+      4
+     ],
+     [
+      "2B",
+      4
+     ],
+     [
+      "30",
+      4
+     ],
+     [
+      "31",
+      4
+     ],
+     [
+      "32",
+      4
+     ],
+     [
+      "33",
+      4
+     ],
+     [
+      "34",
+      4
+     ],
+     [
+      "35",
+      4
+     ],
+     [
+      "36",
+      4
+     ],
+     [
+      "37",
+      4
+     ],
+     [
+      "38",
+      4
+     ],
+     [
+      "39",
+      4
+     ],
+     [
+      "40",
+      4
+     ],
+     [
+      "41",
+      4
+     ],
+     [
+      "42",
+      4
+     ],
+     [
+      "43",
+      4
+     ],
+     [
+      "44",
+      4
+     ],
+     [
+      "45",
+      4
+     ],
+     [
+      "46",
+      4
+     ],
+     [
+      "47",
+      4
+     ],
+     [
+      "48",
+      4
+     ],
+     [
+      "49",
+      4
+     ],
+     [
+      "50",
+      4
+     ],
+     [
+      "51",
+      4
+     ],
+     [
+      "52",
+      4
+     ],
+     [
+      "53",
+      4
+     ],
+     [
+      "54",
+      4
+     ],
+     [
+      "55",
+      4
+     ],
+     [
+      "56",
+      4
+     ],
+     [
+      "57",
+      4
+     ],
+     [
+      "58",
+      4
+     ],
+     [
+      "59",
+      4
+     ]
+    ],
+    "operateur_infra": [
+     [
+      "BOUY",
+      96
+     ],
+     [
+      "FREE",
+      96
+     ],
+     [
+      "OF",
+      96
+     ],
+     [
+      "SFR0",
+      96
+     ]
+    ],
+    "operateur_commercial": [
+     [
+      "BOUY",
+      96
+     ],
+     [
+      "FREE",
+      96
+     ],
+     [
+      "OF",
+      96
+     ],
+     [
+      "SFR0",
+      96
+     ]
+    ]
+   }
   }
  },
  "pmtiles": {
   "minzoom": 0,
-  "maxzoom": 11,
-  "center_zoom": 9,
+  "maxzoom": 10,
+  "center_zoom": 5,
   "center": [
-   55.526602,
-   -21.130736
+   2.5,
+   46.6
   ],
   "layers": [
    "coverage"
@@ -358,20 +838,33 @@
   "fields": {
    "coverage": [
     "date",
-    "dept",
     "operateur",
     "operateur_nom"
    ]
   },
   "path": "coverage-5g-data/coverage-5g-data.pmtiles",
-  "size": 715542,
-  "checksum": "1220737cd21a501a6e5535af357e5e80e58387c993ae661d7ceaabb607b1e9a8e2d8",
-  "tippecanoe": [
-   "-z11",
-   "--coalesce-densest-as-needed",
-   "--detect-shared-borders",
-   "--simplification=4",
-   "--no-tiny-polygon-reduction-at-maximum-zoom"
-  ]
- }
+  "size": 63229276,
+  "checksum": "1220decc5d7d5696c8a084831e9de03f91c00f6205002b6d2e691543621d8db0a2f9",
+  "tippecanoe": {
+   "low": [
+    "-Z0",
+    "-z8",
+    "--simplification=4",
+    "--no-tile-size-limit",
+    "--no-feature-limit"
+   ],
+   "high": [
+    "-Z9",
+    "-z10",
+    "--simplification=4",
+    "--no-tile-size-limit",
+    "--no-feature-limit",
+    "--no-tiny-polygon-reduction-at-maximum-zoom"
+   ],
+   "low_min_area_m2": 1000000,
+   "low_simplify_m": 200
+  }
+ },
+ "withdrawn": [],
+ "built": "2026-12-26T02:30:49Z"
 }

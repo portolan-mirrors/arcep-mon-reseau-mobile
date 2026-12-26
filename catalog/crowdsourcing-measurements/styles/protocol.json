@@ -1,0 +1,56 @@
+{
+  "version": 8,
+  "name": "Measurements by test protocol",
+  "metadata": {
+    "portolan:description": "Each measurement at its start point, coloured by test protocol (protocole): DOWNLOAD #1b9e77, UPLOAD #a6761d. Circle layer: no legend."
+  },
+  "sources": {
+    "crowdsourcing-measurements": {
+      "type": "vector",
+      "url": "pmtiles://../crowdsourcing-measurements.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "attribution": "Arcep, Mon réseau mobile (2026_T3)"
+    }
+  },
+  "layers": [
+    {
+      "id": "crowdsourcing-measurements",
+      "type": "circle",
+      "source": "crowdsourcing-measurements",
+      "source-layer": "crowdsourcing-measurements",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "protocole"
+          ],
+          "DOWNLOAD",
+          "#1b9e77",
+          "UPLOAD",
+          "#a6761d",
+          "#bdbdbd"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          3,
+          1.2,
+          8,
+          2.5,
+          12,
+          5
+        ],
+        "circle-stroke-width": 0.3,
+        "circle-stroke-color": "#ffffff",
+        "circle-opacity": 0.85
+      }
+    }
+  ]
+}

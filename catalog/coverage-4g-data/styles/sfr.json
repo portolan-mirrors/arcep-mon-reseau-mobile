@@ -1,0 +1,49 @@
+{
+  "version": 8,
+  "name": "SFR: Theoretical 4G data coverage",
+  "metadata": {
+    "portolan:description": "SFR (20810) theoretical 4G data coverage in metropolitan France, coloured by ARCEP's coverage level (niveau): Très bonne couverture (TBC), Bonne couverture (BC), Couverture limitée (CL). Overseas maps are drawn by the all-operators style."
+  },
+  "sources": {
+    "coverage-4g-data": {
+      "type": "vector",
+      "url": "pmtiles://../coverage-4g-data.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 10,
+      "attribution": "Arcep, Mon réseau mobile (2026_T3)"
+    }
+  },
+  "layers": [
+    {
+      "id": "coverage",
+      "type": "fill",
+      "source": "coverage-4g-data",
+      "source-layer": "coverage",
+      "filter": [
+        "==",
+        [
+          "get",
+          "operateur"
+        ],
+        20810
+      ],
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "niveau_libelle"
+          ],
+          "Très bonne couverture",
+          "#08519c",
+          "Bonne couverture",
+          "#4292c6",
+          "Couverture limitée",
+          "#9ecae1",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.75
+      }
+    }
+  ]
+}

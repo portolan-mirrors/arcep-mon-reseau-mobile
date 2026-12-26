@@ -1,0 +1,68 @@
+{
+  "version": 8,
+  "name": "Measurements by test protocol",
+  "metadata": {
+    "portolan:description": "Each measurement at its start point, coloured by test protocol (protocole): WEB #1b9e77, SMS #a6761d, VOIX #e7298a, DOWNLOAD #66a61e, STREAM #e6ab02, UPLOAD #7570b3, OTT #17becf, LATENCY #8c564b. Circle layer: no legend."
+  },
+  "sources": {
+    "qos-measurements": {
+      "type": "vector",
+      "url": "pmtiles://../qos-measurements.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "attribution": "Arcep, Mon réseau mobile (2026)"
+    }
+  },
+  "layers": [
+    {
+      "id": "qos-measurements",
+      "type": "circle",
+      "source": "qos-measurements",
+      "source-layer": "qos-measurements",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "protocole"
+          ],
+          "WEB",
+          "#1b9e77",
+          "SMS",
+          "#a6761d",
+          "VOIX",
+          "#e7298a",
+          "DOWNLOAD",
+          "#66a61e",
+          "STREAM",
+          "#e6ab02",
+          "UPLOAD",
+          "#7570b3",
+          "OTT",
+          "#17becf",
+          "LATENCY",
+          "#8c564b",
+          "#bdbdbd"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          3,
+          1.2,
+          8,
+          2.5,
+          12,
+          5
+        ],
+        "circle-stroke-width": 0.3,
+        "circle-stroke-color": "#ffffff",
+        "circle-opacity": 0.85
+      }
+    }
+  ]
+}

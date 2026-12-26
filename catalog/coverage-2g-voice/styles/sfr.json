@@ -1,0 +1,49 @@
+{
+  "version": 8,
+  "name": "SFR: Theoretical 2G voice coverage",
+  "metadata": {
+    "portolan:description": "SFR (20810) theoretical 2G voice coverage in metropolitan France, coloured by ARCEP's coverage level (niveau): Très bonne couverture (TBC), Bonne couverture (BC), Couverture limitée (CL). Overseas maps are drawn by the all-operators style."
+  },
+  "sources": {
+    "coverage-2g-voice": {
+      "type": "vector",
+      "url": "pmtiles://../coverage-2g-voice.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 10,
+      "attribution": "Arcep, Mon réseau mobile (2026_T2)"
+    }
+  },
+  "layers": [
+    {
+      "id": "coverage",
+      "type": "fill",
+      "source": "coverage-2g-voice",
+      "source-layer": "coverage",
+      "filter": [
+        "==",
+        [
+          "get",
+          "operateur"
+        ],
+        20810
+      ],
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "niveau_libelle"
+          ],
+          "Très bonne couverture",
+          "#006d2c",
+          "Bonne couverture",
+          "#41ab5d",
+          "Couverture limitée",
+          "#a1d99b",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.75
+      }
+    }
+  ]
+}

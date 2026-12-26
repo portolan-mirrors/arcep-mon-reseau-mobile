@@ -1,0 +1,194 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "974-la-reunion",
+  "collection": "coverage-4g-data",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          55.212383,
+          -21.391047
+        ],
+        [
+          55.839028,
+          -21.391047
+        ],
+        [
+          55.839028,
+          -20.869585
+        ],
+        [
+          55.212383,
+          -20.869585
+        ],
+        [
+          55.212383,
+          -21.391047
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    55.212383,
+    -21.391047,
+    55.839028,
+    -20.869585
+  ],
+  "properties": {
+    "title": "Theoretical 4G data coverage: La Réunion",
+    "description": "ARCEP's 2026_T3 theoretical 4G data coverage maps for La Réunion, 4 operator maps (Orange France, SRR, Telco-OI, Zeop Mobile), in EPSG:2975.",
+    "datetime": "2026-09-30T00:00:00Z",
+    "arcep:territory": "974",
+    "arcep:vintages": [
+      "2026_T3"
+    ],
+    "arcep:sources": [
+      {
+        "url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T3/Outremer/974_LaReunion/2026_T3_couv_974_OF_4G_data.gpkg.7z",
+        "key": "mobile/couvertures_theoriques/2026_T3/Outremer/974_LaReunion/2026_T3_couv_974_OF_4G_data.gpkg.7z",
+        "vintage": "2026_T3",
+        "size": 1963001,
+        "etag": "80e6209cb9d0d952fa9e136032c07843",
+        "last_modified": "2026-12-17T17:00:57.000Z"
+      },
+      {
+        "url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T3/Outremer/974_LaReunion/2026_T3_couv_974_SRR_4G_data.gpkg.7z",
+        "key": "mobile/couvertures_theoriques/2026_T3/Outremer/974_LaReunion/2026_T3_couv_974_SRR_4G_data.gpkg.7z",
+        "vintage": "2026_T3",
+        "size": 4781879,
+        "etag": "c53dd8dc5ddec0809d9d8af4786eefbf",
+        "last_modified": "2026-12-17T17:00:57.000Z"
+      },
+      {
+        "url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T3/Outremer/974_LaReunion/2026_T3_couv_974_TELC_4G_data.gpkg.7z",
+        "key": "mobile/couvertures_theoriques/2026_T3/Outremer/974_LaReunion/2026_T3_couv_974_TELC_4G_data.gpkg.7z",
+        "vintage": "2026_T3",
+        "size": 1669507,
+        "etag": "e5f930b26f98588ea04727d9e2300335",
+        "last_modified": "2026-12-17T17:00:57.000Z"
+      },
+      {
+        "url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T3/Outremer/974_LaReunion/2026_T3_couv_974_ZEOP_4G_data.gpkg.7z",
+        "key": "mobile/couvertures_theoriques/2026_T3/Outremer/974_LaReunion/2026_T3_couv_974_ZEOP_4G_data.gpkg.7z",
+        "vintage": "2026_T3",
+        "size": 5747221,
+        "etag": "39b35c33f013dbe214bec7c9901cbc78",
+        "last_modified": "2026-12-17T17:00:58.000Z"
+      }
+    ],
+    "proj:code": "EPSG:2975",
+    "proj:bbox": [
+      314674.2,
+      7634125.3,
+      379236.6,
+      7691259.0
+    ],
+    "table:primary_geometry": "geometry",
+    "table:row_count": 12,
+    "table:columns": [
+      {
+        "name": "operateur",
+        "type": "int64",
+        "description": "Operator code: MCC and MNC concatenated (5 digits). ARCEP: \"Concaténation des code MCC et MNC de l'opérateur\"."
+      },
+      {
+        "name": "operateur_commercial",
+        "type": "string",
+        "description": "Short code of the commercial operator (coverage through roaming). ARCEP: \"Abbréviation du nom de l'opérateur commercial (couverture en itinérance)\"."
+      },
+      {
+        "name": "operateur_infra",
+        "type": "string",
+        "description": "Short code of the infrastructure operator (own coverage). ARCEP: \"Abbréviation du nom de l'opérateur d'infrastructure (couverture propre)\"."
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "description": "Quarter end date the map describes (YYYY-MM-DD, text). ARCEP: \"Date butoir du trimestre\"."
+      },
+      {
+        "name": "techno",
+        "type": "string",
+        "description": "Technology of the coverage map: 2G, 2G3G, 3G, 4G (and 5G in the overseas 5G maps). ARCEP: \"Technologie de la couverture\"."
+      },
+      {
+        "name": "usage",
+        "type": "string",
+        "description": "Usage: voix (voice and SMS) or data. ARCEP: \"Usage de la couverture\"."
+      },
+      {
+        "name": "niveau",
+        "type": "string",
+        "description": "Coverage level: TBC (très bonne couverture, very good), BC (bonne couverture, good), CL (couverture limitée, limited). NULL where the map has no levels: 3G data, the overseas 4G maps, the 5G maps. ARCEP: \"Niveau de qualité de la couverture : couverture limitée, bonne couverture, très bonne couverture\"."
+      },
+      {
+        "name": "dept",
+        "type": "string",
+        "description": "INSEE department code (text). In metropolitan France each feature is one department. ARCEP: \"Code INSEE du département\"."
+      },
+      {
+        "name": "operateur_nom",
+        "type": "string",
+        "description": "MIRROR: commercial name of `operateur`, from ARCEP's operator table in documentation_couverture.md; any code the table lists differently or not at all is explained under Known limitations."
+      },
+      {
+        "name": "niveau_libelle",
+        "type": "string",
+        "description": "MIRROR: ARCEP's label for `niveau` (Très bonne couverture, Bonne couverture, Couverture limitée), from documentation_couverture.md; NULL where `niveau` is NULL."
+      },
+      {
+        "name": "source_file",
+        "type": "string",
+        "description": "MIRROR: the ARCEP archive this row was read from."
+      },
+      {
+        "name": "geometry",
+        "type": "geometry",
+        "description": "Coverage multipolygon in the territory's source CRS (proj:code on the item), as ARCEP ships it."
+      }
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "./974-la-reunion.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "La Réunion, GeoParquet (EPSG:2975)",
+      "description": "Every feature of the territory's operator maps, one row per operator, level and department, Hilbert-sorted, with a bbox covering column.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 21590133,
+      "file:checksum": "1220c5cedf223c027ef8638a44dd7905846d0f880d391e485a2ebc34580bfa12020f",
+      "table:row_count": 12
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/coverage-4g-data/974-la-reunion/974-la-reunion.json",
+      "type": "application/geo+json"
+    }
+  ]
+}

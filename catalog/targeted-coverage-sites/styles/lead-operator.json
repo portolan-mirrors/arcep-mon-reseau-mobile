@@ -1,0 +1,60 @@
+{
+  "version": 8,
+  "name": "Sites by lead operator",
+  "metadata": {
+    "portolan:description": "Each planned site coloured by the operator leading its deployment (op_leader): Orange France (20801) #ff7900, SFR (20810) #d7191c, Bouygues Telecom (20820) #1f78b4, Free Mobile (20815) #6a3d9a; any other code black. Circle layer: no legend."
+  },
+  "sources": {
+    "targeted-coverage-sites": {
+      "type": "vector",
+      "url": "pmtiles://../targeted-coverage-sites.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "attribution": "Arcep, Mon réseau mobile (2026_T3)"
+    }
+  },
+  "layers": [
+    {
+      "id": "targeted-coverage-sites",
+      "type": "circle",
+      "source": "targeted-coverage-sites",
+      "source-layer": "targeted-coverage-sites",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "op_leader"
+          ],
+          20801,
+          "#ff7900",
+          20810,
+          "#d7191c",
+          20820,
+          "#1f78b4",
+          20815,
+          "#6a3d9a",
+          "#000000"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          3,
+          1.2,
+          8,
+          2.5,
+          12,
+          5
+        ],
+        "circle-stroke-width": 0.3,
+        "circle-stroke-color": "#ffffff",
+        "circle-opacity": 0.85
+      }
+    }
+  ]
+}

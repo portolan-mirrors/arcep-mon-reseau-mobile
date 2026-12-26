@@ -1,0 +1,422 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "coverage-4g-data",
+  "title": "Theoretical 4G data coverage (couverture théorique 4G data)",
+  "description": "[ARCEP](https://www.arcep.fr/) Mon réseau mobile, vintage 2026_T3: where a 4G network should carry mobile data, by operator and, in metropolitan France, level. Mirrored from [data.gouv.fr](https://www.data.gouv.fr/datasets/mon-reseau-mobile) as one GeoParquet item per territory, with PMTiles, with ARCEP's column names and values, under the [Licence Ouverte / Open Licence (Etalab, version 1.0)](https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf). Read the [agent guide](AGENTS.md) before you query.",
+  "license": "other",
+  "keywords": [
+    "ARCEP",
+    "Mon réseau mobile",
+    "France",
+    "mobile networks",
+    "mobile coverage",
+    "4G data",
+    "coverage map",
+    "operators"
+  ],
+  "providers": [
+    {
+      "name": "Arcep (Autorité de régulation des communications électroniques, des postes et de la distribution de la presse)",
+      "description": "France's telecoms regulator. Collects the coverage maps and site lists from the operators, runs the quality of service campaigns, and publishes them as \"Mon réseau mobile\" on data.gouv.fr.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.arcep.fr/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Converts ARCEP's CSV and GeoPackage files to GeoParquet and PMTiles, writes the documentation and map styles, and hosts the mirror on Source Cooperative. Values are copied unchanged; see the processing notes.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/arcep-mon-reseau-mobile",
+      "email": "nissim@radiant.earth"
+    }
+  ],
+  "attribution": "Arcep, Mon réseau mobile (2026_T3)",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -63.15319,
+          -21.391047,
+          55.839028,
+          51.089968
+        ],
+        [
+          -61.812447,
+          15.827476,
+          -61.000158,
+          16.516702
+        ],
+        [
+          -61.232488,
+          14.388125,
+          -60.805515,
+          14.87935
+        ],
+        [
+          -54.417174,
+          3.132964,
+          -51.632248,
+          5.755837
+        ],
+        [
+          55.212383,
+          -21.391047,
+          55.839028,
+          -20.869585
+        ],
+        [
+          45.018659,
+          -13.005453,
+          45.300255,
+          -12.638682
+        ],
+        [
+          -62.951139,
+          17.870796,
+          -62.78895,
+          17.974103
+        ],
+        [
+          -63.15319,
+          18.046551,
+          -62.970338,
+          18.125205
+        ],
+        [
+          -5.177291,
+          41.327143,
+          9.655757,
+          51.089968
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-09-30T00:00:00Z",
+          "2026-09-30T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-26T02:23:39Z",
+  "arcep:vintages": [
+    "2026_T3"
+  ],
+  "item_assets": {
+    "data": {
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Territory GeoParquet"
+    }
+  },
+  "assets": {
+    "items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Item index (stac-geoparquet), one row per territory",
+      "description": "A derived copy of the item JSON, for querying the item list with DuckDB; the item JSON is normative.",
+      "roles": [
+        "collection-mirror"
+      ],
+      "file:size": 17077,
+      "file:checksum": "1220d8b297d88e2151c5fe6b9748d1a33454a63855adf59c89e3a63a61c9c2fd611f"
+    },
+    "pmtiles": {
+      "href": "./coverage-4g-data.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Theoretical 4G data coverage, PMTiles (zoom 0-10)",
+      "description": "Vector tiles for the styles, in Web Mercator. Layer `coverage` with `date`, `niveau`, `niveau_libelle`, `operateur`, `operateur_nom`. Query the GeoParquet for every column. It holds every territory, so it is also the collection's overview.",
+      "roles": [
+        "visual",
+        "overview"
+      ],
+      "file:size": 371464328,
+      "file:checksum": "1220b9f115780e8ba60fe07e78b317b9b4be533d5d1ccae86ca1c4c54fa6651fc85c",
+      "pmtiles:layers": [
+        "coverage"
+      ]
+    },
+    "style-orange-france": {
+      "href": "./styles/orange-france.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Orange France: theoretical 4G data coverage",
+      "description": "Orange France (20801) theoretical 4G data coverage in metropolitan France, coloured by ARCEP's coverage level (niveau): Très bonne couverture (TBC), Bonne couverture (BC), Couverture limitée (CL). Overseas maps are drawn by the all-operators style.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1233,
+      "file:checksum": "1220b0b6e0accc18f4517718523f66d003f09e31263e8e8d0c43d055e3d8b0a794e4"
+    },
+    "style-sfr": {
+      "href": "./styles/sfr.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "SFR: theoretical 4G data coverage",
+      "description": "SFR (20810) theoretical 4G data coverage in metropolitan France, coloured by ARCEP's coverage level (niveau): Très bonne couverture (TBC), Bonne couverture (BC), Couverture limitée (CL). Overseas maps are drawn by the all-operators style.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1213,
+      "file:checksum": "1220e70fe18c4ce45ff32931eebf18d9829986407722a60ba52fdd49ee1910eafbf3"
+    },
+    "style-bouygues-telecom": {
+      "href": "./styles/bouygues-telecom.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Bouygues Telecom: theoretical 4G data coverage",
+      "description": "Bouygues Telecom (20820) theoretical 4G data coverage in metropolitan France, coloured by ARCEP's coverage level (niveau): Très bonne couverture (TBC), Bonne couverture (BC), Couverture limitée (CL). Overseas maps are drawn by the all-operators style.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1239,
+      "file:checksum": "122060bac52f624ede5882d27918a3e82fe23301382afaf9ec4d02ee745e8c160847"
+    },
+    "style-free-mobile": {
+      "href": "./styles/free-mobile.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Free Mobile: theoretical 4G data coverage",
+      "description": "Free Mobile (20815) theoretical 4G data coverage in metropolitan France, coloured by ARCEP's coverage level (niveau): Très bonne couverture (TBC), Bonne couverture (BC), Couverture limitée (CL). Overseas maps are drawn by the all-operators style.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1229,
+      "file:checksum": "1220216a18aedad9e191fee2eb3b25b259e9bf056f9aa4892f622314bdd1fccdb1e8"
+    },
+    "style-all-operators": {
+      "href": "./styles/all-operators.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "All operators: theoretical 4G data coverage",
+      "description": "Every operator's map drawn on top of the others, each in its own colour at low opacity, in metropolitan France and the overseas territories. Darker areas are covered by more operators. Operators: Orange France, SFR, Bouygues Telecom, Free Mobile, Dauphin Telecom, Digicel AFG, Free Caraïbe, Orange Caraïbe, Outremer Telecom, SRR, Telco-OI, UTS, Zeop Mobile.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1656,
+      "file:checksum": "1220b63503270b536d7fcafd0bfc97c6d24d562b38de1b186e68a0d346b154a47b55"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Theoretical 4G data coverage: default style over a light basemap",
+      "description": "Render of the default style over metropolitan France, 3:2.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 477339,
+      "file:checksum": "12201ffe28e457173255865722a6b2d961215aaf2a90d15a8cb265ab06c980d87338"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "ARCEP Mon réseau mobile: France mobile coverage, sites and measurements"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "ARCEP Mon réseau mobile: France mobile coverage, sites and measurements"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/coverage-4g-data/collection.json",
+      "type": "application/json",
+      "title": "Theoretical 4G data coverage (couverture théorique 4G data)"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.data.gouv.fr/datasets/mon-reseau-mobile",
+      "type": "text/html",
+      "title": "Mon Réseau Mobile on data.gouv.fr (original source)"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T3/",
+      "type": "text/html",
+      "title": "ARCEP's folder for this vintage on data.arcep.fr"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.arcep.fr/mobile/couvertures_theoriques/documentation_couverture.md",
+      "type": "text/markdown",
+      "title": "ARCEP's documentation for this dataset (French)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf",
+      "type": "application/pdf",
+      "title": "Licence Ouverte / Open Licence (Etalab, version 1.0)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./coverage-4g-data.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Theoretical 4G data coverage, PMTiles (zoom 0-10)",
+      "pmtiles:layers": [
+        "coverage"
+      ]
+    },
+    {
+      "rel": "item",
+      "href": "./971-guadeloupe/971-guadeloupe.json",
+      "type": "application/geo+json",
+      "title": "Guadeloupe"
+    },
+    {
+      "rel": "item",
+      "href": "./972-martinique/972-martinique.json",
+      "type": "application/geo+json",
+      "title": "Martinique"
+    },
+    {
+      "rel": "item",
+      "href": "./973-guyane/973-guyane.json",
+      "type": "application/geo+json",
+      "title": "Guyane"
+    },
+    {
+      "rel": "item",
+      "href": "./974-la-reunion/974-la-reunion.json",
+      "type": "application/geo+json",
+      "title": "La Réunion"
+    },
+    {
+      "rel": "item",
+      "href": "./976-mayotte/976-mayotte.json",
+      "type": "application/geo+json",
+      "title": "Mayotte"
+    },
+    {
+      "rel": "item",
+      "href": "./977-saint-barthelemy/977-saint-barthelemy.json",
+      "type": "application/geo+json",
+      "title": "Saint-Barthélemy"
+    },
+    {
+      "rel": "item",
+      "href": "./978-saint-martin/978-saint-martin.json",
+      "type": "application/geo+json",
+      "title": "Saint-Martin"
+    },
+    {
+      "rel": "item",
+      "href": "./metropole/metropole.json",
+      "type": "application/geo+json",
+      "title": "France métropolitaine"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/coverage-4g-data/collection.json",
+      "type": "text/html",
+      "title": "Theoretical 4G data coverage (couverture théorique 4G data) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/arcep-mon-reseau-mobile",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/arcep-mon-reseau-mobile/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/arcep-mon-reseau-mobile",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:columns": [
+    {
+      "name": "operateur",
+      "type": "int64",
+      "description": "Operator code: MCC and MNC concatenated (5 digits). ARCEP: \"Concaténation des code MCC et MNC de l'opérateur\"."
+    },
+    {
+      "name": "operateur_commercial",
+      "type": "string",
+      "description": "Short code of the commercial operator (coverage through roaming). ARCEP: \"Abbréviation du nom de l'opérateur commercial (couverture en itinérance)\"."
+    },
+    {
+      "name": "operateur_infra",
+      "type": "string",
+      "description": "Short code of the infrastructure operator (own coverage). ARCEP: \"Abbréviation du nom de l'opérateur d'infrastructure (couverture propre)\"."
+    },
+    {
+      "name": "date",
+      "type": "string",
+      "description": "Quarter end date the map describes (YYYY-MM-DD, text). ARCEP: \"Date butoir du trimestre\"."
+    },
+    {
+      "name": "techno",
+      "type": "string",
+      "description": "Technology of the coverage map: 2G, 2G3G, 3G, 4G (and 5G in the overseas 5G maps). ARCEP: \"Technologie de la couverture\"."
+    },
+    {
+      "name": "usage",
+      "type": "string",
+      "description": "Usage: voix (voice and SMS) or data. ARCEP: \"Usage de la couverture\"."
+    },
+    {
+      "name": "niveau",
+      "type": "string",
+      "description": "Coverage level: TBC (très bonne couverture, very good), BC (bonne couverture, good), CL (couverture limitée, limited). NULL where the map has no levels: 3G data, the overseas 4G maps, the 5G maps. ARCEP: \"Niveau de qualité de la couverture : couverture limitée, bonne couverture, très bonne couverture\"."
+    },
+    {
+      "name": "dept",
+      "type": "string",
+      "description": "INSEE department code (text). In metropolitan France each feature is one department. ARCEP: \"Code INSEE du département\"."
+    },
+    {
+      "name": "operateur_nom",
+      "type": "string",
+      "description": "MIRROR: commercial name of `operateur`, from ARCEP's operator table in documentation_couverture.md; any code the table lists differently or not at all is explained under Known limitations."
+    },
+    {
+      "name": "niveau_libelle",
+      "type": "string",
+      "description": "MIRROR: ARCEP's label for `niveau` (Très bonne couverture, Bonne couverture, Couverture limitée), from documentation_couverture.md; NULL where `niveau` is NULL."
+    },
+    {
+      "name": "source_file",
+      "type": "string",
+      "description": "MIRROR: the ARCEP archive this row was read from."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Coverage multipolygon in the territory's source CRS (proj:code on the item), as ARCEP ships it."
+    }
+  ]
+}

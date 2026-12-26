@@ -1,0 +1,87 @@
+# Theoretical 5G data coverage (couverture théorique 5G data)
+
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/coverage-5g-data/collection.json) · [Source repository](https://github.com/portolan-mirrors/arcep-mon-reseau-mobile) · [Report a problem](https://github.com/portolan-mirrors/arcep-mon-reseau-mobile/issues) · [Hosting page](https://source.coop/portolan-mirrors/arcep-mon-reseau-mobile)
+
+License: [Licence Ouverte / Open Licence (Etalab, version 1.0)](https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf), as the data.gouv.fr record gives it (`fr-lo`). The licence asks re-users to "Mentionner la paternité de « l'Information » : sa source (a minima le nom du « Producteur ») et la date de sa dernière mise à jour." Attribution: **Arcep, Mon réseau mobile (2025_T4, 2026_T2)**
+
+[ARCEP](https://www.arcep.fr/) Mon réseau mobile, vintage 2025_T4, 2026_T2: where a 5G network should carry mobile data, by operator, in the territories ARCEP has 5G maps for; no levels. Mirrored from [data.gouv.fr](https://www.data.gouv.fr/datasets/mon-reseau-mobile) as one GeoParquet item per territory, with PMTiles, with ARCEP's column names and values, under the [Licence Ouverte / Open Licence (Etalab, version 1.0)](https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf). Read the [agent guide](AGENTS.md) before you query.
+
+## What the data describes
+
+ARCEP: "Les cartes de couverture théorique sont le produit de simulations numériques permettant d'estimer les zones du territoire où un accès au réseau devrait être possible" (theoretical coverage maps are simulations of where network access should be possible). The operators produce them and ARCEP checks them by field tests; they are not measurements. One item per territory holds every operator's map for that territory, in the territory's own CRS, one row per operator, coverage level and (in metropolitan France) department. These maps have no coverage levels.
+
+## Data date
+
+Vintage **2025_T4, 2026_T2**: each map describes the network at the quarter end in its `date` column. Each item's `arcep:sources` lists the ARCEP archives it was built from, with their size, MD5 ETag and last-modified time. The mirror checks ARCEP's files every day; see [How this mirror stays current](https://github.com/portolan-mirrors/arcep-mon-reseau-mobile#how-this-mirror-stays-current).
+
+| ARCEP file | Vintage | Size | Last modified |
+|---|---|---|---|
+| [`2025_T4_couv_Metropole_BOUY_5G_data.gpkg.7z`](https://data.arcep.fr/mobile/couvertures_theoriques/2025_T4/Metropole/00_Metropole/2025_T4_couv_Metropole_BOUY_5G_data.gpkg.7z) | 2025_T4 | 100.0 MB | 2026-05-26 |
+| [`2025_T4_couv_Metropole_FREE_5G_data.gpkg.7z`](https://data.arcep.fr/mobile/couvertures_theoriques/2025_T4/Metropole/00_Metropole/2025_T4_couv_Metropole_FREE_5G_data.gpkg.7z) | 2025_T4 | 70.4 MB | 2026-05-26 |
+| [`2025_T4_couv_Metropole_OF_5G_data.gpkg.7z`](https://data.arcep.fr/mobile/couvertures_theoriques/2025_T4/Metropole/00_Metropole/2025_T4_couv_Metropole_OF_5G_data.gpkg.7z) | 2025_T4 | 37.1 MB | 2026-05-26 |
+| [`2025_T4_couv_Metropole_SFR0_5G_data.gpkg.7z`](https://data.arcep.fr/mobile/couvertures_theoriques/2025_T4/Metropole/00_Metropole/2025_T4_couv_Metropole_SFR0_5G_data.gpkg.7z) | 2025_T4 | 90.0 MB | 2026-05-26 |
+| [`2026_T2_couv_974_OF_5G_data.gpkg.7z`](https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/974_LaReunion/2026_T2_couv_974_OF_5G_data.gpkg.7z) | 2026_T2 | 0.4 MB | 2026-09-24 |
+| [`2026_T2_couv_974_ZEOP_5G_data.gpkg.7z`](https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/974_LaReunion/2026_T2_couv_974_ZEOP_5G_data.gpkg.7z) | 2026_T2 | 0.5 MB | 2026-09-24 |
+| [`2026_T2_couv_976_OF_5G_data.gpkg.7z`](https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/976_Mayotte/2026_T2_couv_976_OF_5G_data.gpkg.7z) | 2026_T2 | 0.1 MB | 2026-09-24 |
+
+## Contents
+
+| Territory | CRS | Operator maps | Rows | GeoParquet |
+|---|---|---|---|---|
+| [La Réunion](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/coverage-5g-data/974-la-reunion/974-la-reunion.json) | EPSG:2975 | 2 | 2 | `https://data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/coverage-5g-data/974-la-reunion/974-la-reunion.parquet` |
+| [Mayotte](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/coverage-5g-data/976-mayotte/976-mayotte.json) | EPSG:4471 | 1 | 1 | `https://data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/coverage-5g-data/976-mayotte/976-mayotte.parquet` |
+| [France métropolitaine](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/coverage-5g-data/metropole/metropole.json) | EPSG:2154 | 4 | 384 | `https://data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/coverage-5g-data/metropole/metropole.parquet` |
+
+## Columns
+
+| Column | Type | Meaning |
+|---|---|---|
+| `operateur` | int64 | Operator code: MCC and MNC concatenated (5 digits). ARCEP: "Concaténation des code MCC et MNC de l'opérateur". |
+| `operateur_commercial` | string | Short code of the commercial operator (coverage through roaming). ARCEP: "Abbréviation du nom de l'opérateur commercial (couverture en itinérance)". |
+| `operateur_infra` | string | Short code of the infrastructure operator (own coverage). ARCEP: "Abbréviation du nom de l'opérateur d'infrastructure (couverture propre)". |
+| `date` | string | Quarter end date the map describes (YYYY-MM-DD, text). ARCEP: "Date butoir du trimestre". |
+| `techno` | string | Technology of the coverage map: 2G, 2G3G, 3G, 4G (and 5G in the overseas 5G maps). ARCEP: "Technologie de la couverture". |
+| `usage` | string | Usage: voix (voice and SMS) or data. ARCEP: "Usage de la couverture". |
+| `niveau` | string | Coverage level: TBC (très bonne couverture, very good), BC (bonne couverture, good), CL (couverture limitée, limited). NULL where the map has no levels: 3G data, the overseas 4G maps, the 5G maps. ARCEP: "Niveau de qualité de la couverture : couverture limitée, bonne couverture, très bonne couverture". |
+| `dept` | string | INSEE department code (text). In metropolitan France each feature is one department. ARCEP: "Code INSEE du département". |
+| `operateur_nom` | string | MIRROR: commercial name of `operateur`, from ARCEP's operator table in documentation_couverture.md; any code the table lists differently or not at all is explained under Known limitations. |
+| `niveau_libelle` | string | MIRROR: ARCEP's label for `niveau` (Très bonne couverture, Bonne couverture, Couverture limitée), from documentation_couverture.md; NULL where `niveau` is NULL. |
+| `source_file` | string | MIRROR: the ARCEP archive this row was read from. |
+| `geometry` | geometry | Coverage multipolygon in the territory's source CRS (proj:code on the item), as ARCEP ships it. |
+
+## Quick start
+
+```sql
+INSTALL spatial; LOAD spatial;
+SELECT operateur_nom, count(*) AS n_features
+FROM read_parquet('https://data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/coverage-5g-data/974-la-reunion/974-la-reunion.parquet')
+GROUP BY ALL ORDER BY 1;
+```
+
+More recipes, joins and quirks are in [AGENTS.md](AGENTS.md).
+
+## Map styles
+
+| Style | What it shows |
+|---|---|
+| `orange-france` (default) | Orange France (20801) theoretical 5G data coverage in metropolitan France. ARCEP's maps for this technology have no coverage level. |
+| `sfr` | SFR (20810) theoretical 5G data coverage in metropolitan France. ARCEP's maps for this technology have no coverage level. |
+| `bouygues-telecom` | Bouygues Telecom (20820) theoretical 5G data coverage in metropolitan France. ARCEP's maps for this technology have no coverage level. |
+| `free-mobile` | Free Mobile (20815) theoretical 5G data coverage in metropolitan France. ARCEP's maps for this technology have no coverage level. |
+| `all-operators` | Every operator's map drawn on top of the others, each in its own colour at low opacity, in metropolitan France and the overseas territories. Darker areas are covered by more operators. Operators: Orange France, SFR, Bouygues Telecom, Free Mobile, Zeop Mobile. |
+
+## Known limitations
+
+- ARCEP: "Les données sont collectées tous les trimestres (4G) ou tous les semestres (2G et 2G3G voix, 3G data) par l'Arcep auprès des opérateurs." ([source](https://data.arcep.fr/mobile/couvertures_theoriques/documentation_couverture.md))
+- ARCEP: "À compter du T4 2026, dont la publication est prévue le 25 mars 2027 ... Le remplacement des cartes 2G3G par des cartes voix toutes technologies ... Les cartes 2G ne seront plus publiées à compter de l'arrêt du réseau 2G fin 2026." ([source](https://data.arcep.fr/mobile/couvertures_theoriques/documentation_couverture.md))
+- ARCEP: "Les cartes 5G ne sont actuellement pas mises à disposition." ([source](https://data.arcep.fr/mobile/couvertures_theoriques/documentation_couverture.md))
+- Operator names in `operateur_nom` come from ARCEP's operator table in documentation_couverture.md.
+- Values are unchanged except that empty strings are NULL (a map with no coverage levels leaves `niveau` empty).
+- ARCEP's documentation says the 5G maps are not published, yet ARCEP's store holds 5G maps for the territories listed under Contents. ARCEP refreshes each territory on its own schedule, so the items can hold different vintages; each item's datetime and `date` column give its own.
+- Code 64740 is as the Zeop 5G map gives it; every other Zeop map gives 64704. The name Zeop Mobile follows the map's `operateur_commercial`.
+
+## Provenance
+
+- Producer: [ARCEP](https://www.arcep.fr/), [Mon Réseau Mobile on data.gouv.fr](https://www.data.gouv.fr/datasets/mon-reseau-mobile) (the [Mon réseau mobile](https://monreseaumobile.arcep.fr/) map is ARCEP's own viewer).
+- Processing: Listed ARCEP's public object store (the target of data.arcep.fr's redirects) and took the newest vintage of each coverage map; 2G, 2G3G and 3G maps are published in T2 and T4, 4G maps every quarter. Each `.gpkg.7z` was checked against the listing's size and MD5 ETag and unpacked with 7-Zip. Every territory's maps (one per operator) were read with DuckDB `ST_Read` into one GeoParquet per territory in ARCEP's CRS for that territory (EPSG code checked against the GeoPackage SRID), one row per source feature, with two derived columns, `operateur_nom` and `niveau_libelle`, and `source_file`. Empty strings are NULL; no other value changes. Hilbert-sorted GeoParquet 1.1 with a bbox covering column, written by gpio 1.8.0 without geometry repair. PMTiles: tippecanoe 2.82.0 over every item, reprojected to WGS 84, one layer `coverage` with the attributes listed on the asset, in two passes joined with tile-join: zooms 0-8 from the polygon parts of at least 1 km², simplified to 200 m (`-Z0 -z8 --simplification=4 --no-tile-size-limit --no-feature-limit`), and zooms 9-10 from every part without that pre-simplification (`-Z9 -z10 --simplification=4 --no-tile-size-limit --no-feature-limit --no-tiny-polygon-reduction-at-maximum-zoom`; tippecanoe still simplifies within each tile and may merge sub-pixel parts at zoom 9). Smaller parts appear from zoom 9; beyond zoom 10 the map overzooms, and the GeoParquet has full detail.
+- Host: Portolan Mirrors (nissim@radiant.earth), built from the [source repository](https://github.com/portolan-mirrors/arcep-mon-reseau-mobile).

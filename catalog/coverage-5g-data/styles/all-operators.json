@@ -1,0 +1,45 @@
+{
+  "version": 8,
+  "name": "All operators: Theoretical 5G data coverage",
+  "metadata": {
+    "portolan:description": "Every operator's map drawn on top of the others, each in its own colour at low opacity, in metropolitan France and the overseas territories. Darker areas are covered by more operators. Operators: Orange France, SFR, Bouygues Telecom, Free Mobile, Zeop Mobile."
+  },
+  "sources": {
+    "coverage-5g-data": {
+      "type": "vector",
+      "url": "pmtiles://../coverage-5g-data.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 10,
+      "attribution": "Arcep, Mon réseau mobile (2025_T4, 2026_T2)"
+    }
+  },
+  "layers": [
+    {
+      "id": "coverage",
+      "type": "fill",
+      "source": "coverage-5g-data",
+      "source-layer": "coverage",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "operateur_nom"
+          ],
+          "Orange France",
+          "#ff7900",
+          "SFR",
+          "#d7191c",
+          "Bouygues Telecom",
+          "#1f78b4",
+          "Free Mobile",
+          "#6a3d9a",
+          "Zeop Mobile",
+          "#1b9e77",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.3
+      }
+    }
+  ]
+}

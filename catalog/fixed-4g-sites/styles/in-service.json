@@ -1,0 +1,56 @@
+{
+  "version": 8,
+  "name": "Sites in service",
+  "metadata": {
+    "portolan:description": "Each planned site, green where ARCEP records it as in service (sites_mes = 1) and orange where it is not yet (sites_mes = 0). Circle layer: no legend."
+  },
+  "sources": {
+    "fixed-4g-sites": {
+      "type": "vector",
+      "url": "pmtiles://../fixed-4g-sites.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "attribution": "Arcep, Mon réseau mobile (2026_T3)"
+    }
+  },
+  "layers": [
+    {
+      "id": "fixed-4g-sites",
+      "type": "circle",
+      "source": "fixed-4g-sites",
+      "source-layer": "fixed-4g-sites",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "sites_mes"
+          ],
+          1,
+          "#1a9850",
+          0,
+          "#f46d43",
+          "#9e9e9e"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          3,
+          1.2,
+          8,
+          2.5,
+          12,
+          5
+        ],
+        "circle-stroke-width": 0.3,
+        "circle-stroke-color": "#ffffff",
+        "circle-opacity": 0.85
+      }
+    }
+  ]
+}

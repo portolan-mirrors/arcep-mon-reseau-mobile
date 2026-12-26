@@ -1,0 +1,366 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "targeted-coverage-sites",
+  "title": "Targeted coverage scheme: sites (dispositif de couverture ciblée, sites)",
+  "description": "[ARCEP](https://www.arcep.fr/) Mon réseau mobile, vintage 2026_T3: the sites planned or built to cover the targeted coverage zones, with the operators involved, the lead operator and the deployment status. Mirrored from [data.gouv.fr](https://www.data.gouv.fr/datasets/mon-reseau-mobile) as GeoParquet with PMTiles, with ARCEP's column names and values, under the [Licence Ouverte / Open Licence (Etalab, version 1.0)](https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf). Read the [agent guide](AGENTS.md) before you query.",
+  "license": "other",
+  "keywords": [
+    "ARCEP",
+    "Mon réseau mobile",
+    "France",
+    "mobile networks",
+    "New Deal mobile",
+    "targeted coverage",
+    "site deployment"
+  ],
+  "providers": [
+    {
+      "name": "Arcep (Autorité de régulation des communications électroniques, des postes et de la distribution de la presse)",
+      "description": "France's telecoms regulator. Collects the coverage maps and site lists from the operators, runs the quality of service campaigns, and publishes them as \"Mon réseau mobile\" on data.gouv.fr.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.arcep.fr/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Converts ARCEP's CSV and GeoPackage files to GeoParquet and PMTiles, writes the documentation and map styles, and hosts the mirror on Source Cooperative. Values are copied unchanged; see the processing notes.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/arcep-mon-reseau-mobile",
+      "email": "nissim@radiant.earth"
+    }
+  ],
+  "attribution": "Arcep, Mon réseau mobile (2026_T3)",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -4.671949,
+          41.481048,
+          9.549789,
+          50.826231
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-09-30T00:00:00Z",
+          "2026-09-30T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-25T23:44:42Z",
+  "arcep:vintages": [
+    "2026_T3"
+  ],
+  "arcep:sources": [
+    {
+      "url": "https://data.arcep.fr/mobile/dispositif_couverture_ciblee/2026_T3/2026_T3_dcc_Metropole_sites.csv",
+      "key": "mobile/dispositif_couverture_ciblee/2026_T3/2026_T3_dcc_Metropole_sites.csv",
+      "vintage": "2026_T3",
+      "size": 937549,
+      "etag": "1b245a9c22ade1692bebc1b0c228efbb",
+      "last_modified": "2026-12-17T17:00:37.000Z"
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./targeted-coverage-sites.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Targeted coverage scheme: sites, GeoParquet (every column)",
+      "description": "Every row ARCEP publishes for vintage 2026_T3, Hilbert-sorted, with a bbox covering column.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 217624,
+      "file:checksum": "1220f250cbdd8eaa540bb32d34b289b89debd277e40e13db310baa367d3febb5276a",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 5352,
+      "proj:code": "EPSG:2154"
+    },
+    "pmtiles": {
+      "href": "./targeted-coverage-sites.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Targeted coverage scheme: sites, PMTiles (zoom 0-12)",
+      "description": "Vector tiles for the styles, in Web Mercator. Layer `targeted-coverage-sites` with `num_arrete`, `nom_site_arrete`, `nom_de_la_zone`, `op_leader`, `sites_mes`, `20801`, `20810`, `20815`, `20820`. Query the GeoParquet for every column.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 2934021,
+      "file:checksum": "12204f4f8f92f4081d0270b42db7ae9484c31b31322b2d5a4dc958e83cb1e8bf6905",
+      "pmtiles:layers": [
+        "targeted-coverage-sites"
+      ]
+    },
+    "style-in-service": {
+      "href": "./styles/in-service.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Sites in service",
+      "description": "Each planned site, green where ARCEP records it as in service (sites_mes = 1) and orange where it is not yet (sites_mes = 0). Circle layer: no legend.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1262,
+      "file:checksum": "12202be21ffd4345967ce78458d6b2c9a7d09b9f757c0b774c275a1598dfdc087161"
+    },
+    "style-lead-operator": {
+      "href": "./styles/lead-operator.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Sites by lead operator",
+      "description": "Each planned site coloured by the operator leading its deployment (op_leader): Orange France (20801) #ff7900, SFR (20810) #d7191c, Bouygues Telecom (20820) #1f78b4, Free Mobile (20815) #6a3d9a; any other code black. Circle layer: no legend.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1442,
+      "file:checksum": "1220e589fad8ed54f88a8c83aa707577d6a6bd3131715c8af1ffe7050b97f6a3a5d8"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Targeted coverage scheme: sites: default style over a light basemap",
+      "description": "Render of the default style over metropolitan France, 3:2.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 298408,
+      "file:checksum": "122070b8b633cdd8a9c1ecb5a8f0c41ebff9c73c86f3e24c0145ce2d7b72c371c7ad"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "ARCEP Mon réseau mobile: France mobile coverage, sites and measurements"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "ARCEP Mon réseau mobile: France mobile coverage, sites and measurements"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/targeted-coverage-sites/collection.json",
+      "type": "application/json",
+      "title": "Targeted coverage scheme: sites (dispositif de couverture ciblée, sites)"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.data.gouv.fr/datasets/mon-reseau-mobile",
+      "type": "text/html",
+      "title": "Mon Réseau Mobile on data.gouv.fr (original source)"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.arcep.fr/mobile/dispositif_couverture_ciblee/2026_T3/",
+      "type": "text/html",
+      "title": "ARCEP's folder for this vintage on data.arcep.fr"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.arcep.fr/mobile/dispositif_couverture_ciblee/documentation_dcc.md",
+      "type": "text/markdown",
+      "title": "ARCEP's documentation for this dataset (French)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf",
+      "type": "application/pdf",
+      "title": "Licence Ouverte / Open Licence (Etalab, version 1.0)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./targeted-coverage-sites.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Targeted coverage scheme: sites, PMTiles (zoom 0-12)",
+      "pmtiles:layers": [
+        "targeted-coverage-sites"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/targeted-coverage-sites/collection.json",
+      "type": "text/html",
+      "title": "Targeted coverage scheme: sites (dispositif de couverture ciblée, sites) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/arcep-mon-reseau-mobile",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/arcep-mon-reseau-mobile/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/arcep-mon-reseau-mobile",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 5352,
+  "table:columns": [
+    {
+      "name": "num_arrete",
+      "type": "string",
+      "description": "Number of the decree (arrêté) that requests the site or defines the point. ARCEP: \"Numéro de l'arrêté dans lequel le site est demandé\"."
+    },
+    {
+      "name": "date_publication_arrete",
+      "type": "string",
+      "description": "Publication date of the decree in the Journal officiel (text, as ARCEP writes it). ARCEP: \"Date de publication au JORF de l'arrêté dans lequel le site est défini\"."
+    },
+    {
+      "name": "numero_site",
+      "type": "string",
+      "description": "Unique site identifier. ARCEP: \"Identifiant unique du site\"."
+    },
+    {
+      "name": "nom_site_operateurs",
+      "type": "string",
+      "description": "Identifier of the site when several operators share it. ARCEP: \"Identifiant unique désignant le site s'il est partagé par plusieurs opérateurs\"."
+    },
+    {
+      "name": "site_physique",
+      "type": "int64",
+      "description": "1 if the site is requested for the first time in a decree, 0 if an earlier decree already requested it. ARCEP: \"`1` si le site est demandé pour la première fois dans un arrêté, `0` si le site a déjà été demandé dans un arrêté précédent\"."
+    },
+    {
+      "name": "numero_site_physique",
+      "type": "string",
+      "description": "Unique identifier of the physical site. ARCEP: \"Identificant unique désigant le site physique\"."
+    },
+    {
+      "name": "nom_site_arrete",
+      "type": "string",
+      "description": "Site name in the decree. ARCEP: \"Nom du site figurant dans l'arrêté\"."
+    },
+    {
+      "name": "id_dossier",
+      "type": "string",
+      "description": "Unique file number: one zone to cover with one or more sites by the same operators. ARCEP: \"Numéro de dossier unique auquel le site est rattaché, correspondant à une zone à couvrir par un ou plusieurs sites par les mêmes opérateurs\"."
+    },
+    {
+      "name": "nom_de_la_zone",
+      "type": "string",
+      "description": "Name of the zone to cover. ARCEP: \"Nom de la zone à couvrir par un ou plusieurs sites\"."
+    },
+    {
+      "name": "region",
+      "type": "string",
+      "description": "Region name; a site shared by several territories lists each, separated by \" / \". ARCEP: \"Nom de la région dans laquelle se situe la zone à couvrir (Code Officiel Géographique de l'année courante)\"."
+    },
+    {
+      "name": "departement",
+      "type": "string",
+      "description": "Department name. ARCEP: \"Nom du département dans lequel se situe la zone à couvrir (Code Officiel Géographique de l'année courante)\"."
+    },
+    {
+      "name": "insee_dep",
+      "type": "string",
+      "description": "INSEE department code (text). ARCEP: \"Code INSEE du département dans lequel se situe la zone à couvrir (Code Officiel Géographique de l'année courante)\"."
+    },
+    {
+      "name": "20801",
+      "type": "int64",
+      "description": "1 if Orange is designated to cover the zone, 0 if not. ARCEP: \"`1` si l'opérateur Orange est désigné pour couvrir la zone, `0` sinon\"."
+    },
+    {
+      "name": "20810",
+      "type": "int64",
+      "description": "1 if SFR is designated to cover the zone, 0 if not. ARCEP: \"`1` si l'opérateur SFR est désigné pour couvrir la zone, `0` sinon\"."
+    },
+    {
+      "name": "20815",
+      "type": "int64",
+      "description": "1 if Free Mobile is designated to cover the zone, 0 if not. ARCEP: \"`1` si l'opérateur Free Mobile est désigné pour couvrir la zone, `0` sinon\"."
+    },
+    {
+      "name": "20820",
+      "type": "int64",
+      "description": "1 if Bouygues Telecom is designated to cover the zone, 0 if not. ARCEP: \"`1` si l'opérateur Bouygues Telecom est désigné pour couvrir la zone, `0` sinon\"."
+    },
+    {
+      "name": "op_leader",
+      "type": "int64",
+      "description": "MCC-MNC of the lead operator on the site, or 0 if not yet determined. ARCEP: \"Identifiant (MCC MNC) de l'opérateur leader sur le site ou `0` si l'opérateur leader n'a pas encore été déterminée\"."
+    },
+    {
+      "name": "sites_demandes",
+      "type": "int64",
+      "description": "1 if the site is in the decree. ARCEP: \"`1` si le site figure dans l'arrêté, `0` sinon\"."
+    },
+    {
+      "name": "sites_mes",
+      "type": "int64",
+      "description": "1 if the site is in service. ARCEP: \"`1` si le site est mis en service, `0` sinon\"."
+    },
+    {
+      "name": "sites_6_mois",
+      "type": "int64",
+      "description": "1 if the site is to be deployed within six months. ARCEP: \"`1` si le site est à déployer dans les six mois, `0` sinon\"."
+    },
+    {
+      "name": "sites_6_24_mois",
+      "type": "int64",
+      "description": "1 if the site is to be deployed in six to twenty-four months. ARCEP: \"`1` si le site est à déployer entre six et vingt-quatre mois, `0` sinon\"."
+    },
+    {
+      "name": "sites_attente_deploiement",
+      "type": "int64",
+      "description": "1 if the site is another site awaiting deployment. The four status columns are mutually exclusive. ARCEP: \"`1` si le site est un autre site en attente de déploiement, `0` sinon\"."
+    },
+    {
+      "name": "origine_zone",
+      "type": "string",
+      "description": "Zone identifier in the decree, or the name of the earlier programme the site moved from. ARCEP: \"Identifiant de la zone figurant dans l'arrêté (ou nom de l'ancien programme si bascule du site dans le DCC)\"."
+    },
+    {
+      "name": "num_zone_arrete",
+      "type": "string",
+      "description": "Identifier of the zone in the decree. ARCEP: \"Identifiant de la zone arrêtée et dans laquelle se situe le site\"."
+    },
+    {
+      "name": "source_file",
+      "type": "string",
+      "description": "MIRROR: the ARCEP file the rows were read from."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Point from ARCEP's `x_lambert_93` and `y_lambert_93` (EPSG:2154, RGF93 / Lambert-93)."
+    }
+  ]
+}

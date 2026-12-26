@@ -2,16 +2,24 @@
   "type": "Catalog",
   "stac_version": "1.1.0",
   "stac_extensions": [
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json"
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
   ],
-  "id": "example-catalog",
-  "title": "Example Catalog",
-  "description": "TODO(setup): one or two sentences saying what this catalog holds, who produced the data, and who it is for. A person and an agent both read this first.",
+  "id": "arcep-mon-reseau-mobile",
+  "title": "ARCEP Mon réseau mobile: France mobile coverage, sites and measurements",
+  "description": "Mirror of [ARCEP](https://www.arcep.fr/)'s [Mon Réseau Mobile](https://www.data.gouv.fr/datasets/mon-reseau-mobile) open data, the official record of France's mobile networks: the operators' theoretical coverage maps per technology (2G and 2G/3G voice, 3G, 4G and 5G data), the mobile sites, ARCEP's quality of service campaign, crowdsourced measurements, and the New Deal mobile coverage obligations, for metropolitan France and the overseas territories. Converted from ARCEP's CSV and GeoPackage files to GeoParquet and PMTiles with ARCEP's column names and values, under the [Licence Ouverte / Open Licence (Etalab, version 1.0)](https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf). Each collection records the vintage it holds and is refreshed when ARCEP publishes a new one. Start with the [agent guide](AGENTS.md).",
+  "updated": "2026-12-26T02:30:49Z",
   "links": [
     {
       "rel": "root",
       "href": "./catalog.json",
-      "type": "application/json"
+      "type": "application/json",
+      "title": "ARCEP Mon réseau mobile: France mobile coverage, sites and measurements"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/catalog.json",
+      "type": "application/json",
+      "title": "ARCEP Mon réseau mobile: France mobile coverage, sites and measurements"
     },
     {
       "rel": "describedby",
@@ -26,14 +34,118 @@
       "title": "Catalog agent guide"
     },
     {
+      "rel": "icon",
+      "href": "./_assets/icon.png",
+      "type": "image/png",
+      "title": "Radio mast with coverage rings (not an ARCEP logo)"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.data.gouv.fr/datasets/mon-reseau-mobile",
+      "type": "text/html",
+      "title": "Mon Réseau Mobile on data.gouv.fr (original source)"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.arcep.fr/mobile/",
+      "type": "text/html",
+      "title": "ARCEP's open data folders on data.arcep.fr"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf",
+      "type": "application/pdf",
+      "title": "Licence Ouverte / Open Licence (Etalab, version 1.0)"
+    },
+    {
+      "rel": "child",
+      "href": "./coverage-2g-voice/collection.json",
+      "type": "application/json",
+      "title": "Theoretical 2G voice coverage (couverture théorique 2G voix)"
+    },
+    {
+      "rel": "child",
+      "href": "./coverage-2g3g-voice/collection.json",
+      "type": "application/json",
+      "title": "Theoretical 2G/3G voice coverage (couverture théorique 2G3G voix)"
+    },
+    {
+      "rel": "child",
+      "href": "./coverage-3g-data/collection.json",
+      "type": "application/json",
+      "title": "Theoretical 3G data coverage (couverture théorique 3G data)"
+    },
+    {
+      "rel": "child",
+      "href": "./coverage-4g-data/collection.json",
+      "type": "application/json",
+      "title": "Theoretical 4G data coverage (couverture théorique 4G data)"
+    },
+    {
+      "rel": "child",
+      "href": "./coverage-5g-data/collection.json",
+      "type": "application/json",
+      "title": "Theoretical 5G data coverage (couverture théorique 5G data)"
+    },
+    {
+      "rel": "child",
+      "href": "./mobile-sites/collection.json",
+      "type": "application/json",
+      "title": "Mobile network sites (sites fournissant un service mobile)"
+    },
+    {
+      "rel": "child",
+      "href": "./qos-measurements/collection.json",
+      "type": "application/json",
+      "title": "ARCEP quality of service measurements (mesures de qualité de service)"
+    },
+    {
+      "rel": "child",
+      "href": "./crowdsourcing-measurements/collection.json",
+      "type": "application/json",
+      "title": "Crowdsourced mobile measurements (mesures de crowdsourcing): Speedchecker"
+    },
+    {
+      "rel": "child",
+      "href": "./targeted-coverage-zones/collection.json",
+      "type": "application/json",
+      "title": "Targeted coverage scheme: points to cover (dispositif de couverture ciblée, POI)"
+    },
+    {
+      "rel": "child",
+      "href": "./targeted-coverage-sites/collection.json",
+      "type": "application/json",
+      "title": "Targeted coverage scheme: sites (dispositif de couverture ciblée, sites)"
+    },
+    {
+      "rel": "child",
+      "href": "./fixed-4g-sites/collection.json",
+      "type": "application/json",
+      "title": "Fixed 4G extension scheme: sites (dispositif d'extension de la 4G fixe)"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/catalog.json",
+      "type": "text/html",
+      "title": "ARCEP Mon réseau mobile: France mobile coverage, sites and measurements in the Portolan data browser"
+    },
+    {
       "rel": "vcs",
-      "href": "https://github.com/TODO(setup)",
+      "href": "https://github.com/portolan-mirrors/arcep-mon-reseau-mobile",
+      "type": "text/html",
       "title": "Source repository"
     },
     {
       "rel": "issues",
-      "href": "https://github.com/TODO(setup)/issues",
+      "href": "https://github.com/portolan-mirrors/arcep-mon-reseau-mobile/issues",
+      "type": "text/html",
       "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/arcep-mon-reseau-mobile",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
     }
   ]
 }

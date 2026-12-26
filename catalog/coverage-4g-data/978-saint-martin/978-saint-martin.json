@@ -1,0 +1,202 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "978-saint-martin",
+  "collection": "coverage-4g-data",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -63.15319,
+          18.046551
+        ],
+        [
+          -62.970338,
+          18.046551
+        ],
+        [
+          -62.970338,
+          18.125205
+        ],
+        [
+          -63.15319,
+          18.125205
+        ],
+        [
+          -63.15319,
+          18.046551
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -63.15319,
+    18.046551,
+    -62.970338,
+    18.125205
+  ],
+  "properties": {
+    "title": "Theoretical 4G data coverage: Saint-Martin",
+    "description": "ARCEP's 2026_T3 theoretical 4G data coverage maps for Saint-Martin, 5 operator maps (Dauphin Telecom, Digicel AFG, Free Caraïbe, Orange Caraïbe, UTS), in EPSG:5490.",
+    "datetime": "2026-09-30T00:00:00Z",
+    "arcep:territory": "978",
+    "arcep:vintages": [
+      "2026_T3"
+    ],
+    "arcep:sources": [
+      {
+        "url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T3/Outremer/978_SaintMartin/2026_T3_couv_978_DAUPH_4G_data.gpkg.7z",
+        "key": "mobile/couvertures_theoriques/2026_T3/Outremer/978_SaintMartin/2026_T3_couv_978_DAUPH_4G_data.gpkg.7z",
+        "vintage": "2026_T3",
+        "size": 181980,
+        "etag": "5f5c4ceafbf79f5477f9cefc5566afd2",
+        "last_modified": "2026-12-17T17:00:59.000Z"
+      },
+      {
+        "url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T3/Outremer/978_SaintMartin/2026_T3_couv_978_DIGIC_4G_data.gpkg.7z",
+        "key": "mobile/couvertures_theoriques/2026_T3/Outremer/978_SaintMartin/2026_T3_couv_978_DIGIC_4G_data.gpkg.7z",
+        "vintage": "2026_T3",
+        "size": 80366,
+        "etag": "a898b9eb1b672c7635ba76dfdaa22cf9",
+        "last_modified": "2026-12-17T17:01:00.000Z"
+      },
+      {
+        "url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T3/Outremer/978_SaintMartin/2026_T3_couv_978_FRCA_4G_data.gpkg.7z",
+        "key": "mobile/couvertures_theoriques/2026_T3/Outremer/978_SaintMartin/2026_T3_couv_978_FRCA_4G_data.gpkg.7z",
+        "vintage": "2026_T3",
+        "size": 75664,
+        "etag": "b6a08037fcd3387a9c19779afdad50d9",
+        "last_modified": "2026-12-17T17:01:00.000Z"
+      },
+      {
+        "url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T3/Outremer/978_SaintMartin/2026_T3_couv_978_ORCA_4G_data.gpkg.7z",
+        "key": "mobile/couvertures_theoriques/2026_T3/Outremer/978_SaintMartin/2026_T3_couv_978_ORCA_4G_data.gpkg.7z",
+        "vintage": "2026_T3",
+        "size": 66395,
+        "etag": "2f8b183d5e5b4936e8ef4122adc39ca9",
+        "last_modified": "2026-12-17T17:01:00.000Z"
+      },
+      {
+        "url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T3/Outremer/978_SaintMartin/2026_T3_couv_978_UTS_4G_data.gpkg.7z",
+        "key": "mobile/couvertures_theoriques/2026_T3/Outremer/978_SaintMartin/2026_T3_couv_978_UTS_4G_data.gpkg.7z",
+        "vintage": "2026_T3",
+        "size": 69932,
+        "etag": "e4341b450d2220db29857cc320e1a766",
+        "last_modified": "2026-12-17T17:01:01.000Z"
+      }
+    ],
+    "proj:code": "EPSG:5490",
+    "proj:bbox": [
+      483794.338,
+      1995342.533,
+      503137.885,
+      2004037.808
+    ],
+    "table:primary_geometry": "geometry",
+    "table:row_count": 15,
+    "table:columns": [
+      {
+        "name": "operateur",
+        "type": "int64",
+        "description": "Operator code: MCC and MNC concatenated (5 digits). ARCEP: \"Concaténation des code MCC et MNC de l'opérateur\"."
+      },
+      {
+        "name": "operateur_commercial",
+        "type": "string",
+        "description": "Short code of the commercial operator (coverage through roaming). ARCEP: \"Abbréviation du nom de l'opérateur commercial (couverture en itinérance)\"."
+      },
+      {
+        "name": "operateur_infra",
+        "type": "string",
+        "description": "Short code of the infrastructure operator (own coverage). ARCEP: \"Abbréviation du nom de l'opérateur d'infrastructure (couverture propre)\"."
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "description": "Quarter end date the map describes (YYYY-MM-DD, text). ARCEP: \"Date butoir du trimestre\"."
+      },
+      {
+        "name": "techno",
+        "type": "string",
+        "description": "Technology of the coverage map: 2G, 2G3G, 3G, 4G (and 5G in the overseas 5G maps). ARCEP: \"Technologie de la couverture\"."
+      },
+      {
+        "name": "usage",
+        "type": "string",
+        "description": "Usage: voix (voice and SMS) or data. ARCEP: \"Usage de la couverture\"."
+      },
+      {
+        "name": "niveau",
+        "type": "string",
+        "description": "Coverage level: TBC (très bonne couverture, very good), BC (bonne couverture, good), CL (couverture limitée, limited). NULL where the map has no levels: 3G data, the overseas 4G maps, the 5G maps. ARCEP: \"Niveau de qualité de la couverture : couverture limitée, bonne couverture, très bonne couverture\"."
+      },
+      {
+        "name": "dept",
+        "type": "string",
+        "description": "INSEE department code (text). In metropolitan France each feature is one department. ARCEP: \"Code INSEE du département\"."
+      },
+      {
+        "name": "operateur_nom",
+        "type": "string",
+        "description": "MIRROR: commercial name of `operateur`, from ARCEP's operator table in documentation_couverture.md; any code the table lists differently or not at all is explained under Known limitations."
+      },
+      {
+        "name": "niveau_libelle",
+        "type": "string",
+        "description": "MIRROR: ARCEP's label for `niveau` (Très bonne couverture, Bonne couverture, Couverture limitée), from documentation_couverture.md; NULL where `niveau` is NULL."
+      },
+      {
+        "name": "source_file",
+        "type": "string",
+        "description": "MIRROR: the ARCEP archive this row was read from."
+      },
+      {
+        "name": "geometry",
+        "type": "geometry",
+        "description": "Coverage multipolygon in the territory's source CRS (proj:code on the item), as ARCEP ships it."
+      }
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "./978-saint-martin.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Saint-Martin, GeoParquet (EPSG:5490)",
+      "description": "Every feature of the territory's operator maps, one row per operator, level and department, Hilbert-sorted, with a bbox covering column.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 497973,
+      "file:checksum": "12206f26e622f383a387f7dd087dd2b4eef7e87bb9039658c93dfe5217912ef797aa",
+      "table:row_count": 15
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/coverage-4g-data/978-saint-martin/978-saint-martin.json",
+      "type": "application/geo+json"
+    }
+  ]
+}

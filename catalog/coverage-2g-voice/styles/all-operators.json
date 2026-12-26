@@ -1,0 +1,49 @@
+{
+  "version": 8,
+  "name": "All operators: Theoretical 2G voice coverage",
+  "metadata": {
+    "portolan:description": "Every operator's map drawn on top of the others, each in its own colour at low opacity, in metropolitan France and the overseas territories. Darker areas are covered by more operators. Operators: Orange France, SFR, Bouygues Telecom, Orange Caraïbe, Outremer Telecom, SRR, Telco-OI."
+  },
+  "sources": {
+    "coverage-2g-voice": {
+      "type": "vector",
+      "url": "pmtiles://../coverage-2g-voice.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 10,
+      "attribution": "Arcep, Mon réseau mobile (2026_T2)"
+    }
+  },
+  "layers": [
+    {
+      "id": "coverage",
+      "type": "fill",
+      "source": "coverage-2g-voice",
+      "source-layer": "coverage",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "operateur_nom"
+          ],
+          "Orange France",
+          "#ff7900",
+          "SFR",
+          "#d7191c",
+          "Bouygues Telecom",
+          "#1f78b4",
+          "Orange Caraïbe",
+          "#1b9e77",
+          "Outremer Telecom",
+          "#a6761d",
+          "SRR",
+          "#e7298a",
+          "Telco-OI",
+          "#66a61e",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.3
+      }
+    }
+  ]
+}

@@ -1,0 +1,341 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "targeted-coverage-zones",
+  "title": "Targeted coverage scheme: points to cover (dispositif de couverture ciblée, POI)",
+  "description": "[ARCEP](https://www.arcep.fr/) Mon réseau mobile, vintage 2026_T3: the points of interest (POI) that government decrees require the four metropolitan operators to cover under the New Deal mobile's targeted coverage scheme. Mirrored from [data.gouv.fr](https://www.data.gouv.fr/datasets/mon-reseau-mobile) as GeoParquet with PMTiles, with ARCEP's column names and values, under the [Licence Ouverte / Open Licence (Etalab, version 1.0)](https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf). Read the [agent guide](AGENTS.md) before you query.",
+  "license": "other",
+  "keywords": [
+    "ARCEP",
+    "Mon réseau mobile",
+    "France",
+    "mobile networks",
+    "New Deal mobile",
+    "targeted coverage",
+    "white zones",
+    "decrees"
+  ],
+  "providers": [
+    {
+      "name": "Arcep (Autorité de régulation des communications électroniques, des postes et de la distribution de la presse)",
+      "description": "France's telecoms regulator. Collects the coverage maps and site lists from the operators, runs the quality of service campaigns, and publishes them as \"Mon réseau mobile\" on data.gouv.fr.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.arcep.fr/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Converts ARCEP's CSV and GeoPackage files to GeoParquet and PMTiles, writes the documentation and map styles, and hosts the mirror on Source Cooperative. Values are copied unchanged; see the processing notes.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/arcep-mon-reseau-mobile",
+      "email": "nissim@radiant.earth"
+    }
+  ],
+  "attribution": "Arcep, Mon réseau mobile (2026_T3)",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -4.688572,
+          41.481324,
+          9.549719,
+          50.827598
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-09-30T00:00:00Z",
+          "2026-09-30T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-25T23:44:39Z",
+  "arcep:vintages": [
+    "2026_T3"
+  ],
+  "arcep:sources": [
+    {
+      "url": "https://data.arcep.fr/mobile/dispositif_couverture_ciblee/2026_T3/2026_T3_dcc_Metropole_POI.csv",
+      "key": "mobile/dispositif_couverture_ciblee/2026_T3/2026_T3_dcc_Metropole_POI.csv",
+      "vintage": "2026_T3",
+      "size": 3714637,
+      "etag": "e80f008492f8a75f681934f479af91e9",
+      "last_modified": "2026-12-17T17:00:37.000Z"
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./targeted-coverage-zones.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Targeted coverage scheme: points to cover, GeoParquet (every column)",
+      "description": "Every row ARCEP publishes for vintage 2026_T3, Hilbert-sorted, with a bbox covering column.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 565711,
+      "file:checksum": "122089fc2c3958f1714a8e7ca3b41bfeee25ce949a316ee870a5eccd2542f24431b9",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 12765,
+      "proj:code": "EPSG:2154"
+    },
+    "pmtiles": {
+      "href": "./targeted-coverage-zones.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Targeted coverage scheme: points to cover, PMTiles (zoom 0-12)",
+      "description": "Vector tiles for the styles, in Web Mercator. Layer `targeted-coverage-zones` with `num_arrete`, `nom_point_arrete`, `nom_commune`, `origine_zone`, `20801`, `20810`, `20815`, `20820`. Query the GeoParquet for every column.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 5111421,
+      "file:checksum": "12205857c98bf1f4b1bbb1c9757682753ece05e7201f2dddfde0e7bee86ced04a825",
+      "pmtiles:layers": [
+        "targeted-coverage-zones"
+      ]
+    },
+    "style-programme": {
+      "href": "./styles/programme.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Points by earlier programme",
+      "description": "Each point to cover, coloured where its zone comes from an earlier coverage programme (origine_zone): France Mobile #e41a1c, ZBCB #377eb8, 800 sites stratégiques #4daf4a; other points dark grey. Circle layer: no legend.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1423,
+      "file:checksum": "122021054c36f87eaea9c3d46ad1153d9a8ee83a8e1065ea08617f1fab87094ad42b"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Targeted coverage scheme: points to cover: default style over a light basemap",
+      "description": "Render of the default style over metropolitan France, 3:2.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 341042,
+      "file:checksum": "122085f6661605bc32bec1799e74656329edb95f23002e9d060546934dd357112d65"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "ARCEP Mon réseau mobile: France mobile coverage, sites and measurements"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "ARCEP Mon réseau mobile: France mobile coverage, sites and measurements"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/targeted-coverage-zones/collection.json",
+      "type": "application/json",
+      "title": "Targeted coverage scheme: points to cover (dispositif de couverture ciblée, POI)"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.data.gouv.fr/datasets/mon-reseau-mobile",
+      "type": "text/html",
+      "title": "Mon Réseau Mobile on data.gouv.fr (original source)"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.arcep.fr/mobile/dispositif_couverture_ciblee/2026_T3/",
+      "type": "text/html",
+      "title": "ARCEP's folder for this vintage on data.arcep.fr"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.arcep.fr/mobile/dispositif_couverture_ciblee/documentation_dcc.md",
+      "type": "text/markdown",
+      "title": "ARCEP's documentation for this dataset (French)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf",
+      "type": "application/pdf",
+      "title": "Licence Ouverte / Open Licence (Etalab, version 1.0)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./targeted-coverage-zones.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Targeted coverage scheme: points to cover, PMTiles (zoom 0-12)",
+      "pmtiles:layers": [
+        "targeted-coverage-zones"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/targeted-coverage-zones/collection.json",
+      "type": "text/html",
+      "title": "Targeted coverage scheme: points to cover (dispositif de couverture ciblée, POI) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/arcep-mon-reseau-mobile",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/arcep-mon-reseau-mobile/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/arcep-mon-reseau-mobile",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 12765,
+  "table:columns": [
+    {
+      "name": "num_arrete",
+      "type": "string",
+      "description": "Number of the decree that defines the point of interest. ARCEP: \"Numéro de l'arrêté dans lequel le point d'intérêt à couvrir (POI) est défini\"."
+    },
+    {
+      "name": "date_publication_arrete",
+      "type": "string",
+      "description": "Publication date of the decree in the Journal officiel (DD/MM/YYYY, text). ARCEP: \"Date de publication au JORF de l'arrêté dans lequel le POI est défini\"."
+    },
+    {
+      "name": "id_point",
+      "type": "string",
+      "description": "Point of interest identifier, in order of publication. ARCEP: \"Identifiant du point d'intérêt par ordre de publication au JORF\"."
+    },
+    {
+      "name": "id_dossier",
+      "type": "string",
+      "description": "Unique file number the point belongs to: a zone to cover with one or more sites by the same operators. ARCEP: \"Numéro de dossier unique auquel le POI est rattaché, correspondant à une zone à couvrir par un ou plusieurs sites par les mêmes opérateurs\"."
+    },
+    {
+      "name": "nom_dossier",
+      "type": "string",
+      "description": "Name of the file the point belongs to. ARCEP: \"Nom du dossier unique auquel le POI est rattaché\"."
+    },
+    {
+      "name": "nb_sites_dossier",
+      "type": "int64",
+      "description": "Number of sites needed to cover every point of the file. ARCEP: \"Nombre de sites nécessaires pour couvrir l'ensemble des POI du dossier\"."
+    },
+    {
+      "name": "code_insee",
+      "type": "string",
+      "description": "INSEE code of the commune of the point (text). ARCEP: \"Code INSEE de la commune où se trouve le POI (Code Officiel Géographique de l'année courante)\"."
+    },
+    {
+      "name": "nom_commune",
+      "type": "string",
+      "description": "Commune name. ARCEP: \"Nom de la commune dans laquelle se situe le POI (Code Officiel Géographique de l'année courante)\"."
+    },
+    {
+      "name": "departement",
+      "type": "string",
+      "description": "Department name. ARCEP: \"Nom du département dans lequel se situe le POI (Code Officiel Géographique de l'année courante)\"."
+    },
+    {
+      "name": "insee_dep",
+      "type": "string",
+      "description": "INSEE department code (text). ARCEP: \"Code INSEE du département dans lequel se trouve le POI (Code Officiel Géographique de l'année courante)\"."
+    },
+    {
+      "name": "region",
+      "type": "string",
+      "description": "Region name. ARCEP: \"Nom de la région dans laquelle se trouve le POI (Code Officiel Géographique de l'année courante)\"."
+    },
+    {
+      "name": "20801",
+      "type": "int64",
+      "description": "1 if Orange is designated to cover this point, 0 if not. ARCEP: \"`1` si l'opérateur Orange est désigné pour couvrir ce point, `0` sinon\"."
+    },
+    {
+      "name": "20810",
+      "type": "int64",
+      "description": "1 if SFR is designated to cover this point, 0 if not. ARCEP: \"`1` si l'opérateur SFR est désigné pour couvrir ce point, `0` sinon\"."
+    },
+    {
+      "name": "20815",
+      "type": "int64",
+      "description": "1 if Free Mobile is designated to cover this point, 0 if not. ARCEP: \"`1` si l'opérateur Free Mobile est désigné pour couvrir ce point, `0` sinon\"."
+    },
+    {
+      "name": "20820",
+      "type": "int64",
+      "description": "1 if Bouygues Telecom is designated to cover this point, 0 if not. ARCEP: \"`1` si l'opérateur Bouygues Telecom est désigné pour couvrir ce point, `0` sinon\"."
+    },
+    {
+      "name": "origine_zone",
+      "type": "string",
+      "description": "Zone identifier in the decree, or the name of the earlier programme the point moved from. ARCEP: \"Identifiant de la zone figurant dans l'arrêté (ou nom de l'ancien programme si bascule du POI dans le DCC)\"."
+    },
+    {
+      "name": "origine_coordonnees",
+      "type": "string",
+      "description": "Where the coordinates come from: the decree (arrete), or ARCEP at the commune's chief town (Arcep chef-lieu) or another settlement (Arcep autre). ARCEP's documentation spells the column origine_coordonnes. ARCEP: \"les coordonnées géographiques des POI peuvent figurer dans les arrêtés (arrete) ou ont été définies par l'Arcep quand elles ne figurent pas dans les arretes, au niveau du chef-lieu de la commune ('Arcep chef-lieu') ou d'un autre lieu de peuplement ('Arcep autre')\"."
+    },
+    {
+      "name": "num_zone_arrete",
+      "type": "string",
+      "description": "Identifier of the zone in the decree. ARCEP: \"Identifiant de la zone arrêtée et dans laquelle se situe le POI\"."
+    },
+    {
+      "name": "nom_point_arrete",
+      "type": "string",
+      "description": "Name of the point in the decree, where given. ARCEP: \"Nom du point arrêté (si disponible)\"."
+    },
+    {
+      "name": "identifiant_site",
+      "type": "string",
+      "description": "Identifier of the site in the decree meant to cover the point, where given. ARCEP: \"Identifiant du site figurant dans l'arrêté et devant permettre la couverture du POI (si disponible)\"."
+    },
+    {
+      "name": "lien_arrete",
+      "type": "string",
+      "description": "Link to the decree in the Journal officiel. ARCEP: \"Lien vers l'arrêté publié au JORF\"."
+    },
+    {
+      "name": "source_file",
+      "type": "string",
+      "description": "MIRROR: the ARCEP file the rows were read from."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Point from ARCEP's `x_lambert_93` and `y_lambert_93` (EPSG:2154, RGF93 / Lambert-93)."
+    }
+  ]
+}

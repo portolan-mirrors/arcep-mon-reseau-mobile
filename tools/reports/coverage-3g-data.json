@@ -1,0 +1,2230 @@
+{
+ "collection": "coverage-3g-data",
+ "kind": "coverage",
+ "items": {
+  "971-guadeloupe": {
+   "territory": "971",
+   "territory_name": "Guadeloupe",
+   "epsg": 5490,
+   "sources": [
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Outremer/971_Guadeloupe/2026_T2_couv_971_DIGIC_3G_data.gpkg.7z",
+     "size": 722593,
+     "etag": "134812490cbd24890c19df0733c9cc05",
+     "last_modified": "2026-09-24T15:36:08.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Outremer/971_Guadeloupe/2026_T2_couv_971_DIGIC_3G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/971_Guadeloupe/2026_T2_couv_971_DIGIC_3G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    },
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Outremer/971_Guadeloupe/2026_T2_couv_971_FRCA_3G_data.gpkg.7z",
+     "size": 391684,
+     "etag": "87acbb59d3b500b6de667c27271ea8c7",
+     "last_modified": "2026-09-24T15:36:08.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Outremer/971_Guadeloupe/2026_T2_couv_971_FRCA_3G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/971_Guadeloupe/2026_T2_couv_971_FRCA_3G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    },
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Outremer/971_Guadeloupe/2026_T2_couv_971_OMT_3G_data.gpkg.7z",
+     "size": 737986,
+     "etag": "1bd6d5fb7a297105953062bf4853f489",
+     "last_modified": "2026-09-24T15:36:09.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Outremer/971_Guadeloupe/2026_T2_couv_971_OMT_3G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/971_Guadeloupe/2026_T2_couv_971_OMT_3G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    },
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Outremer/971_Guadeloupe/2026_T2_couv_971_ORCA_3G_data.gpkg.7z",
+     "size": 494609,
+     "etag": "52be09dadf6761d253d0d13014657349",
+     "last_modified": "2026-09-24T15:36:10.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Outremer/971_Guadeloupe/2026_T2_couv_971_ORCA_3G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/971_Guadeloupe/2026_T2_couv_971_ORCA_3G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    }
+   ],
+   "per_file": {
+    "2026_T2_couv_971_DIGIC_3G_data.gpkg.7z": {
+     "features": 1,
+     "polygons": 2541
+    },
+    "2026_T2_couv_971_FRCA_3G_data.gpkg.7z": {
+     "features": 1,
+     "polygons": 1311
+    },
+    "2026_T2_couv_971_OMT_3G_data.gpkg.7z": {
+     "features": 1,
+     "polygons": 2282
+    },
+    "2026_T2_couv_971_ORCA_3G_data.gpkg.7z": {
+     "features": 1,
+     "polygons": 219
+    }
+   },
+   "rows": 4,
+   "file": {
+    "path": "coverage-3g-data/971-guadeloupe/971-guadeloupe.parquet",
+    "size": 3110934,
+    "checksum": "12202debfc5c07ae3537d844e734557aba7db7bcb5bedaa3f637dc10fd4b326c269a"
+   },
+   "columns": [
+    {
+     "name": "operateur",
+     "type": "BIGINT"
+    },
+    {
+     "name": "operateur_commercial",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "operateur_infra",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "date",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "techno",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "usage",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "niveau",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "dept",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "operateur_nom",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "niveau_libelle",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "source_file",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:5490')"
+    }
+   ],
+   "geometry_types": [
+    "MULTIPOLYGON"
+   ],
+   "bbox_native": [
+    627170.7,
+    1750864.7,
+    713451.0,
+    1826471.2
+   ],
+   "bbox": [
+    -61.812447,
+    15.827476,
+    -61.000158,
+    16.516736
+   ],
+   "invalid_geometries": 0,
+   "profiles": {
+    "operateur": [
+     [
+      34001,
+      1
+     ],
+     [
+      34002,
+      1
+     ],
+     [
+      34004,
+      1
+     ],
+     [
+      34020,
+      1
+     ]
+    ],
+    "operateur_nom": [
+     [
+      "Digicel AFG",
+      1
+     ],
+     [
+      "Free Caraïbe",
+      1
+     ],
+     [
+      "Orange Caraïbe",
+      1
+     ],
+     [
+      "Outremer Telecom",
+      1
+     ]
+    ],
+    "niveau": [
+     [
+      null,
+      4
+     ]
+    ],
+    "niveau_libelle": [
+     [
+      null,
+      4
+     ]
+    ],
+    "techno": [
+     [
+      "3G",
+      4
+     ]
+    ],
+    "usage": [
+     [
+      "data",
+      4
+     ]
+    ],
+    "date": [
+     [
+      "2026-06-30",
+      4
+     ]
+    ],
+    "dept": [
+     [
+      "971",
+      4
+     ]
+    ],
+    "operateur_infra": [
+     [
+      "DIGIC",
+      1
+     ],
+     [
+      "FRCA",
+      1
+     ],
+     [
+      "OMT",
+      1
+     ],
+     [
+      "ORCA",
+      1
+     ]
+    ],
+    "operateur_commercial": [
+     [
+      "DIGIC",
+      1
+     ],
+     [
+      "FRCA",
+      1
+     ],
+     [
+      "OMT",
+      1
+     ],
+     [
+      "ORCA",
+      1
+     ]
+    ]
+   }
+  },
+  "972-martinique": {
+   "territory": "972",
+   "territory_name": "Martinique",
+   "epsg": 5490,
+   "sources": [
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Outremer/972_Martinique/2026_T2_couv_972_DIGIC_3G_data.gpkg.7z",
+     "size": 482358,
+     "etag": "5cf4efef8c008dfc1f951c7f4339e496",
+     "last_modified": "2026-09-24T15:36:13.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Outremer/972_Martinique/2026_T2_couv_972_DIGIC_3G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/972_Martinique/2026_T2_couv_972_DIGIC_3G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    },
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Outremer/972_Martinique/2026_T2_couv_972_FRCA_3G_data.gpkg.7z",
+     "size": 666257,
+     "etag": "2e33acc7fc0521e2430a3dc68f3603db",
+     "last_modified": "2026-09-24T15:36:14.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Outremer/972_Martinique/2026_T2_couv_972_FRCA_3G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/972_Martinique/2026_T2_couv_972_FRCA_3G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    },
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Outremer/972_Martinique/2026_T2_couv_972_OMT_3G_data.gpkg.7z",
+     "size": 320114,
+     "etag": "9ea861186a78a5f52888908050787a74",
+     "last_modified": "2026-09-24T15:36:14.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Outremer/972_Martinique/2026_T2_couv_972_OMT_3G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/972_Martinique/2026_T2_couv_972_OMT_3G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    },
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Outremer/972_Martinique/2026_T2_couv_972_ORCA_3G_data.gpkg.7z",
+     "size": 328884,
+     "etag": "e26e870bbe1558448b406640a8354aad",
+     "last_modified": "2026-09-24T15:36:15.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Outremer/972_Martinique/2026_T2_couv_972_ORCA_3G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/972_Martinique/2026_T2_couv_972_ORCA_3G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    }
+   ],
+   "per_file": {
+    "2026_T2_couv_972_DIGIC_3G_data.gpkg.7z": {
+     "features": 1,
+     "polygons": 1288
+    },
+    "2026_T2_couv_972_FRCA_3G_data.gpkg.7z": {
+     "features": 1,
+     "polygons": 488
+    },
+    "2026_T2_couv_972_OMT_3G_data.gpkg.7z": {
+     "features": 1,
+     "polygons": 370
+    },
+    "2026_T2_couv_972_ORCA_3G_data.gpkg.7z": {
+     "features": 1,
+     "polygons": 346
+    }
+   },
+   "rows": 4,
+   "file": {
+    "path": "coverage-3g-data/972-martinique/972-martinique.parquet",
+    "size": 2136644,
+    "checksum": "122092cadbfb92d51d6ae464b4f91e33ba8f6b6fde05115e32a0dd55a4e02ce6f878"
+   },
+   "columns": [
+    {
+     "name": "operateur",
+     "type": "BIGINT"
+    },
+    {
+     "name": "operateur_commercial",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "operateur_infra",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "date",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "techno",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "usage",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "niveau",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "dept",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "operateur_nom",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "niveau_libelle",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "source_file",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:5490')"
+    }
+   ],
+   "geometry_types": [
+    "MULTIPOLYGON"
+   ],
+   "bbox_native": [
+    690574.0,
+    1591773.2,
+    736109.7,
+    1645738.3
+   ],
+   "bbox": [
+    -61.232488,
+    14.388125,
+    -60.805515,
+    14.87935
+   ],
+   "invalid_geometries": 0,
+   "profiles": {
+    "operateur": [
+     [
+      34001,
+      1
+     ],
+     [
+      34002,
+      1
+     ],
+     [
+      34004,
+      1
+     ],
+     [
+      34020,
+      1
+     ]
+    ],
+    "operateur_nom": [
+     [
+      "Digicel AFG",
+      1
+     ],
+     [
+      "Free Caraïbe",
+      1
+     ],
+     [
+      "Orange Caraïbe",
+      1
+     ],
+     [
+      "Outremer Telecom",
+      1
+     ]
+    ],
+    "niveau": [
+     [
+      null,
+      4
+     ]
+    ],
+    "niveau_libelle": [
+     [
+      null,
+      4
+     ]
+    ],
+    "techno": [
+     [
+      "3G",
+      4
+     ]
+    ],
+    "usage": [
+     [
+      "data",
+      4
+     ]
+    ],
+    "date": [
+     [
+      "2026-06-30",
+      4
+     ]
+    ],
+    "dept": [
+     [
+      "972",
+      4
+     ]
+    ],
+    "operateur_infra": [
+     [
+      "DIGIC",
+      1
+     ],
+     [
+      "FRCA",
+      1
+     ],
+     [
+      "OMT",
+      1
+     ],
+     [
+      "ORCA",
+      1
+     ]
+    ],
+    "operateur_commercial": [
+     [
+      "DIGIC",
+      1
+     ],
+     [
+      "FRCA",
+      1
+     ],
+     [
+      "OMT",
+      1
+     ],
+     [
+      "ORCA",
+      1
+     ]
+    ]
+   }
+  },
+  "973-guyane": {
+   "territory": "973",
+   "territory_name": "Guyane",
+   "epsg": 2972,
+   "sources": [
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Outremer/973_Guyane/2026_T2_couv_973_DIGIC_3G_data.gpkg.7z",
+     "size": 699129,
+     "etag": "9f83ff433949f604639ef73b0dc68de0",
+     "last_modified": "2026-09-24T15:36:01.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Outremer/973_Guyane/2026_T2_couv_973_DIGIC_3G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/973_Guyane/2026_T2_couv_973_DIGIC_3G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    },
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Outremer/973_Guyane/2026_T2_couv_973_FRCA_3G_data.gpkg.7z",
+     "size": 346321,
+     "etag": "bde8d5ec9613a27cb512e2fb579e73f5",
+     "last_modified": "2026-09-24T15:36:03.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Outremer/973_Guyane/2026_T2_couv_973_FRCA_3G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/973_Guyane/2026_T2_couv_973_FRCA_3G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    },
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Outremer/973_Guyane/2026_T2_couv_973_OMT_3G_data.gpkg.7z",
+     "size": 1607301,
+     "etag": "ba9de8bd6f8d12d326723eebd901bdf7",
+     "last_modified": "2026-09-24T15:36:05.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Outremer/973_Guyane/2026_T2_couv_973_OMT_3G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/973_Guyane/2026_T2_couv_973_OMT_3G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    },
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Outremer/973_Guyane/2026_T2_couv_973_ORCA_3G_data.gpkg.7z",
+     "size": 927096,
+     "etag": "5ba727de9927c89767b82070a8819453",
+     "last_modified": "2026-09-24T15:36:07.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Outremer/973_Guyane/2026_T2_couv_973_ORCA_3G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/973_Guyane/2026_T2_couv_973_ORCA_3G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    }
+   ],
+   "per_file": {
+    "2026_T2_couv_973_DIGIC_3G_data.gpkg.7z": {
+     "features": 1,
+     "polygons": 2521
+    },
+    "2026_T2_couv_973_FRCA_3G_data.gpkg.7z": {
+     "features": 1,
+     "polygons": 1713
+    },
+    "2026_T2_couv_973_OMT_3G_data.gpkg.7z": {
+     "features": 1,
+     "polygons": 6094
+    },
+    "2026_T2_couv_973_ORCA_3G_data.gpkg.7z": {
+     "features": 1,
+     "polygons": 12939
+    }
+   },
+   "rows": 4,
+   "file": {
+    "path": "coverage-3g-data/973-guyane/973-guyane.parquet",
+    "size": 5759757,
+    "checksum": "12200fcbbab14d9fdc30595adbde85839143b7d0034a5c2139930351cc328a116d16"
+   },
+   "columns": [
+    {
+     "name": "operateur",
+     "type": "BIGINT"
+    },
+    {
+     "name": "operateur_commercial",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "operateur_infra",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "date",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "techno",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "usage",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "niveau",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "dept",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "operateur_nom",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "niveau_libelle",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "source_file",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:2972')"
+    }
+   ],
+   "geometry_types": [
+    "MULTIPOLYGON"
+   ],
+   "bbox_native": [
+    119550.0,
+    248600.0,
+    429850.0,
+    636255.9
+   ],
+   "bbox": [
+    -54.434127,
+    2.245139,
+    -51.631348,
+    5.755861
+   ],
+   "invalid_geometries": 0,
+   "profiles": {
+    "operateur": [
+     [
+      34001,
+      1
+     ],
+     [
+      34002,
+      1
+     ],
+     [
+      34004,
+      1
+     ],
+     [
+      34020,
+      1
+     ]
+    ],
+    "operateur_nom": [
+     [
+      "Digicel AFG",
+      1
+     ],
+     [
+      "Free Caraïbe",
+      1
+     ],
+     [
+      "Orange Caraïbe",
+      1
+     ],
+     [
+      "Outremer Telecom",
+      1
+     ]
+    ],
+    "niveau": [
+     [
+      null,
+      4
+     ]
+    ],
+    "niveau_libelle": [
+     [
+      null,
+      4
+     ]
+    ],
+    "techno": [
+     [
+      "3G",
+      4
+     ]
+    ],
+    "usage": [
+     [
+      "data",
+      4
+     ]
+    ],
+    "date": [
+     [
+      "2026-06-30",
+      4
+     ]
+    ],
+    "dept": [
+     [
+      "973",
+      4
+     ]
+    ],
+    "operateur_infra": [
+     [
+      "DIGIC",
+      1
+     ],
+     [
+      "FRCA",
+      1
+     ],
+     [
+      "OMT",
+      1
+     ],
+     [
+      "ORCA",
+      1
+     ]
+    ],
+    "operateur_commercial": [
+     [
+      "DIGIC",
+      1
+     ],
+     [
+      "FRCA",
+      1
+     ],
+     [
+      "OMT",
+      1
+     ],
+     [
+      "ORCA",
+      1
+     ]
+    ]
+   }
+  },
+  "974-la-reunion": {
+   "territory": "974",
+   "territory_name": "La Réunion",
+   "epsg": 2975,
+   "sources": [
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Outremer/974_LaReunion/2026_T2_couv_974_OF_3G_data.gpkg.7z",
+     "size": 300879,
+     "etag": "ce832aa388fd6c5bfb39699988092da1",
+     "last_modified": "2026-09-24T15:36:11.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Outremer/974_LaReunion/2026_T2_couv_974_OF_3G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/974_LaReunion/2026_T2_couv_974_OF_3G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    },
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Outremer/974_LaReunion/2026_T2_couv_974_SRR_3G_data.gpkg.7z",
+     "size": 302429,
+     "etag": "f19fc3d68de0caad4335708b54105299",
+     "last_modified": "2026-09-24T15:36:12.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Outremer/974_LaReunion/2026_T2_couv_974_SRR_3G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/974_LaReunion/2026_T2_couv_974_SRR_3G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    },
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Outremer/974_LaReunion/2026_T2_couv_974_TELC_3G_data.gpkg.7z",
+     "size": 180877,
+     "etag": "9eb56f8594dc675c0d7cea77d5afac73",
+     "last_modified": "2026-09-24T15:36:12.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Outremer/974_LaReunion/2026_T2_couv_974_TELC_3G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/974_LaReunion/2026_T2_couv_974_TELC_3G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    },
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Outremer/974_LaReunion/2026_T2_couv_974_ZEOP_3G_data.gpkg.7z",
+     "size": 302207,
+     "etag": "0bfad9416224db71959f9ef45a23a60b",
+     "last_modified": "2026-09-24T15:36:13.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Outremer/974_LaReunion/2026_T2_couv_974_ZEOP_3G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/974_LaReunion/2026_T2_couv_974_ZEOP_3G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    }
+   ],
+   "per_file": {
+    "2026_T2_couv_974_OF_3G_data.gpkg.7z": {
+     "features": 1,
+     "polygons": 1592
+    },
+    "2026_T2_couv_974_SRR_3G_data.gpkg.7z": {
+     "features": 1,
+     "polygons": 2680
+    },
+    "2026_T2_couv_974_TELC_3G_data.gpkg.7z": {
+     "features": 1,
+     "polygons": 727
+    },
+    "2026_T2_couv_974_ZEOP_3G_data.gpkg.7z": {
+     "features": 1,
+     "polygons": 1063
+    }
+   },
+   "rows": 4,
+   "file": {
+    "path": "coverage-3g-data/974-la-reunion/974-la-reunion.parquet",
+    "size": 1399596,
+    "checksum": "1220b217a21bceb1d1d5008f526b4169bd6c53560e3acfa281479612237feb9f69e4"
+   },
+   "columns": [
+    {
+     "name": "operateur",
+     "type": "BIGINT"
+    },
+    {
+     "name": "operateur_commercial",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "operateur_infra",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "date",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "techno",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "usage",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "niveau",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "dept",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "operateur_nom",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "niveau_libelle",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "source_file",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:2975')"
+    }
+   ],
+   "geometry_types": [
+    "MULTIPOLYGON"
+   ],
+   "bbox_native": [
+    314674.2,
+    7634125.3,
+    379236.6,
+    7691259.0
+   ],
+   "bbox": [
+    55.212383,
+    -21.391047,
+    55.839042,
+    -20.869585
+   ],
+   "invalid_geometries": 0,
+   "profiles": {
+    "operateur": [
+     [
+      64700,
+      1
+     ],
+     [
+      64703,
+      1
+     ],
+     [
+      64704,
+      1
+     ],
+     [
+      64710,
+      1
+     ]
+    ],
+    "operateur_nom": [
+     [
+      "Orange France",
+      1
+     ],
+     [
+      "SRR",
+      1
+     ],
+     [
+      "Telco-OI",
+      1
+     ],
+     [
+      "Zeop Mobile",
+      1
+     ]
+    ],
+    "niveau": [
+     [
+      null,
+      4
+     ]
+    ],
+    "niveau_libelle": [
+     [
+      null,
+      4
+     ]
+    ],
+    "techno": [
+     [
+      "3G",
+      4
+     ]
+    ],
+    "usage": [
+     [
+      "data",
+      4
+     ]
+    ],
+    "date": [
+     [
+      "2026-06-30",
+      4
+     ]
+    ],
+    "dept": [
+     [
+      "974",
+      4
+     ]
+    ],
+    "operateur_infra": [
+     [
+      "OF",
+      1
+     ],
+     [
+      "SRR",
+      1
+     ],
+     [
+      "TELC",
+      1
+     ],
+     [
+      "ZEOP",
+      1
+     ]
+    ],
+    "operateur_commercial": [
+     [
+      "OF",
+      1
+     ],
+     [
+      "SRR",
+      1
+     ],
+     [
+      "TELC",
+      1
+     ],
+     [
+      "ZEOP",
+      1
+     ]
+    ]
+   }
+  },
+  "976-mayotte": {
+   "territory": "976",
+   "territory_name": "Mayotte",
+   "epsg": 4471,
+   "sources": [
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Outremer/976_Mayotte/2026_T2_couv_976_OF_3G_data.gpkg.7z",
+     "size": 122531,
+     "etag": "4e03f86bfcc31b7eca3f67e483c15e7b",
+     "last_modified": "2026-09-24T15:36:15.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Outremer/976_Mayotte/2026_T2_couv_976_OF_3G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/976_Mayotte/2026_T2_couv_976_OF_3G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    },
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Outremer/976_Mayotte/2026_T2_couv_976_SRR_3G_data.gpkg.7z",
+     "size": 121587,
+     "etag": "fd51c7311f3e0178cbd7a7dcb569125c",
+     "last_modified": "2026-09-24T15:36:16.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Outremer/976_Mayotte/2026_T2_couv_976_SRR_3G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/976_Mayotte/2026_T2_couv_976_SRR_3G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    },
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Outremer/976_Mayotte/2026_T2_couv_976_TELC_3G_data.gpkg.7z",
+     "size": 102333,
+     "etag": "1bfcc8d233dd0e7e053504bc985be9b0",
+     "last_modified": "2026-09-24T15:36:16.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Outremer/976_Mayotte/2026_T2_couv_976_TELC_3G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/976_Mayotte/2026_T2_couv_976_TELC_3G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    }
+   ],
+   "per_file": {
+    "2026_T2_couv_976_OF_3G_data.gpkg.7z": {
+     "features": 1,
+     "polygons": 248
+    },
+    "2026_T2_couv_976_SRR_3G_data.gpkg.7z": {
+     "features": 1,
+     "polygons": 259
+    },
+    "2026_T2_couv_976_TELC_3G_data.gpkg.7z": {
+     "features": 1,
+     "polygons": 85
+    }
+   },
+   "rows": 3,
+   "file": {
+    "path": "coverage-3g-data/976-mayotte/976-mayotte.parquet",
+    "size": 347303,
+    "checksum": "12203b185952e3917145f6973b9b9efe4be465a0a0e6f79a58295e66458cfc03701c"
+   },
+   "columns": [
+    {
+     "name": "operateur",
+     "type": "BIGINT"
+    },
+    {
+     "name": "operateur_commercial",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "operateur_infra",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "date",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "techno",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "usage",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "niveau",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "dept",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "operateur_nom",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "niveau_libelle",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "source_file",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:4471')"
+    }
+   ],
+   "geometry_types": [
+    "MULTIPOLYGON"
+   ],
+   "bbox_native": [
+    501991.7,
+    8562261.2,
+    532559.5,
+    8602955.94
+   ],
+   "bbox": [
+    45.01834,
+    -13.005453,
+    45.300255,
+    -12.637289
+   ],
+   "invalid_geometries": 0,
+   "profiles": {
+    "operateur": [
+     [
+      64700,
+      1
+     ],
+     [
+      64702,
+      1
+     ],
+     [
+      64710,
+      1
+     ]
+    ],
+    "operateur_nom": [
+     [
+      "Orange France",
+      1
+     ],
+     [
+      "SRR",
+      1
+     ],
+     [
+      "Telco-OI",
+      1
+     ]
+    ],
+    "niveau": [
+     [
+      null,
+      3
+     ]
+    ],
+    "niveau_libelle": [
+     [
+      null,
+      3
+     ]
+    ],
+    "techno": [
+     [
+      "3G",
+      3
+     ]
+    ],
+    "usage": [
+     [
+      "data",
+      3
+     ]
+    ],
+    "date": [
+     [
+      "2026-06-30",
+      3
+     ]
+    ],
+    "dept": [
+     [
+      "976",
+      3
+     ]
+    ],
+    "operateur_infra": [
+     [
+      "OF",
+      1
+     ],
+     [
+      "SRR",
+      1
+     ],
+     [
+      "TELC",
+      1
+     ]
+    ],
+    "operateur_commercial": [
+     [
+      "OF",
+      1
+     ],
+     [
+      "SRR",
+      1
+     ],
+     [
+      "TELC",
+      1
+     ]
+    ]
+   }
+  },
+  "977-saint-barthelemy": {
+   "territory": "977",
+   "territory_name": "Saint-Barthélemy",
+   "epsg": 5490,
+   "sources": [
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Outremer/977_SaintBarthelemy/2026_T2_couv_977_DAUPH_3G_data.gpkg.7z",
+     "size": 74604,
+     "etag": "8b34de6659ff21f89df550b59cac113b",
+     "last_modified": "2026-09-24T15:36:10.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Outremer/977_SaintBarthelemy/2026_T2_couv_977_DAUPH_3G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/977_SaintBarthelemy/2026_T2_couv_977_DAUPH_3G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    },
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Outremer/977_SaintBarthelemy/2026_T2_couv_977_DIGIC_3G_data.gpkg.7z",
+     "size": 45241,
+     "etag": "17cde9ad7c74ab22bb3861093abdd20c",
+     "last_modified": "2026-09-24T15:36:10.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Outremer/977_SaintBarthelemy/2026_T2_couv_977_DIGIC_3G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/977_SaintBarthelemy/2026_T2_couv_977_DIGIC_3G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    },
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Outremer/977_SaintBarthelemy/2026_T2_couv_977_FRCA_3G_data.gpkg.7z",
+     "size": 48344,
+     "etag": "262909938a68a0b025dcf916c588af14",
+     "last_modified": "2026-09-24T15:36:11.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Outremer/977_SaintBarthelemy/2026_T2_couv_977_FRCA_3G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/977_SaintBarthelemy/2026_T2_couv_977_FRCA_3G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    },
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Outremer/977_SaintBarthelemy/2026_T2_couv_977_ORCA_3G_data.gpkg.7z",
+     "size": 51158,
+     "etag": "dacba7b716f477c1c731e061873d1672",
+     "last_modified": "2026-09-24T15:36:11.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Outremer/977_SaintBarthelemy/2026_T2_couv_977_ORCA_3G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/977_SaintBarthelemy/2026_T2_couv_977_ORCA_3G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    }
+   ],
+   "per_file": {
+    "2026_T2_couv_977_DAUPH_3G_data.gpkg.7z": {
+     "features": 1,
+     "polygons": 80
+    },
+    "2026_T2_couv_977_DIGIC_3G_data.gpkg.7z": {
+     "features": 1,
+     "polygons": 57
+    },
+    "2026_T2_couv_977_FRCA_3G_data.gpkg.7z": {
+     "features": 1,
+     "polygons": 47
+    },
+    "2026_T2_couv_977_ORCA_3G_data.gpkg.7z": {
+     "features": 1,
+     "polygons": 75
+    }
+   },
+   "rows": 4,
+   "file": {
+    "path": "coverage-3g-data/977-saint-barthelemy/977-saint-barthelemy.parquet",
+    "size": 191447,
+    "checksum": "122048472edf990c88b11b49662348f198905ed7136ea8ed6f3047d51b8b2272bc30"
+   },
+   "columns": [
+    {
+     "name": "operateur",
+     "type": "BIGINT"
+    },
+    {
+     "name": "operateur_commercial",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "operateur_infra",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "date",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "techno",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "usage",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "niveau",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "dept",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "operateur_nom",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "niveau_libelle",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "source_file",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:5490')"
+    }
+   ],
+   "geometry_types": [
+    "MULTIPOLYGON"
+   ],
+   "bbox_native": [
+    505176.322,
+    1975903.623,
+    522345.67,
+    1987321.994
+   ],
+   "bbox": [
+    -62.951139,
+    17.870796,
+    -62.78895,
+    17.974111
+   ],
+   "invalid_geometries": 0,
+   "profiles": {
+    "operateur": [
+     [
+      34001,
+      1
+     ],
+     [
+      34004,
+      1
+     ],
+     [
+      34008,
+      1
+     ],
+     [
+      34020,
+      1
+     ]
+    ],
+    "operateur_nom": [
+     [
+      "Dauphin Telecom",
+      1
+     ],
+     [
+      "Digicel AFG",
+      1
+     ],
+     [
+      "Free Caraïbe",
+      1
+     ],
+     [
+      "Orange Caraïbe",
+      1
+     ]
+    ],
+    "niveau": [
+     [
+      null,
+      4
+     ]
+    ],
+    "niveau_libelle": [
+     [
+      null,
+      4
+     ]
+    ],
+    "techno": [
+     [
+      "3G",
+      4
+     ]
+    ],
+    "usage": [
+     [
+      "data",
+      4
+     ]
+    ],
+    "date": [
+     [
+      "2026-06-30",
+      4
+     ]
+    ],
+    "dept": [
+     [
+      "977",
+      4
+     ]
+    ],
+    "operateur_infra": [
+     [
+      "DAUPH",
+      1
+     ],
+     [
+      "DIGIC",
+      1
+     ],
+     [
+      "FRCA",
+      1
+     ],
+     [
+      "ORCA",
+      1
+     ]
+    ],
+    "operateur_commercial": [
+     [
+      "DAUPH",
+      1
+     ],
+     [
+      "DIGIC",
+      1
+     ],
+     [
+      "FRCA",
+      1
+     ],
+     [
+      "ORCA",
+      1
+     ]
+    ]
+   }
+  },
+  "978-saint-martin": {
+   "territory": "978",
+   "territory_name": "Saint-Martin",
+   "epsg": 5490,
+   "sources": [
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Outremer/978_SaintMartin/2026_T2_couv_978_DAUPH_3G_data.gpkg.7z",
+     "size": 140595,
+     "etag": "cae7ca01150b9756d822429245afb0ea",
+     "last_modified": "2026-09-24T15:35:56.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Outremer/978_SaintMartin/2026_T2_couv_978_DAUPH_3G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/978_SaintMartin/2026_T2_couv_978_DAUPH_3G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    },
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Outremer/978_SaintMartin/2026_T2_couv_978_DIGIC_3G_data.gpkg.7z",
+     "size": 56180,
+     "etag": "77ba734337bb12cc9277415c2189a7a7",
+     "last_modified": "2026-09-24T15:35:57.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Outremer/978_SaintMartin/2026_T2_couv_978_DIGIC_3G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/978_SaintMartin/2026_T2_couv_978_DIGIC_3G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    },
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Outremer/978_SaintMartin/2026_T2_couv_978_FRCA_3G_data.gpkg.7z",
+     "size": 54793,
+     "etag": "5133e74aa1809e10f8b395298e08e0e8",
+     "last_modified": "2026-09-24T15:35:58.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Outremer/978_SaintMartin/2026_T2_couv_978_FRCA_3G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/978_SaintMartin/2026_T2_couv_978_FRCA_3G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    },
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Outremer/978_SaintMartin/2026_T2_couv_978_ORCA_3G_data.gpkg.7z",
+     "size": 52795,
+     "etag": "0c6ae9feb1329ca5148c7e38d9ecb81a",
+     "last_modified": "2026-09-24T15:35:59.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Outremer/978_SaintMartin/2026_T2_couv_978_ORCA_3G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/978_SaintMartin/2026_T2_couv_978_ORCA_3G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    },
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Outremer/978_SaintMartin/2026_T2_couv_978_UTS_3G_data.gpkg.7z",
+     "size": 47631,
+     "etag": "00ce3f555a88ad977f1bffaedff25254",
+     "last_modified": "2026-09-24T15:35:59.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Outremer/978_SaintMartin/2026_T2_couv_978_UTS_3G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/978_SaintMartin/2026_T2_couv_978_UTS_3G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    }
+   ],
+   "per_file": {
+    "2026_T2_couv_978_DAUPH_3G_data.gpkg.7z": {
+     "features": 1,
+     "polygons": 181
+    },
+    "2026_T2_couv_978_DIGIC_3G_data.gpkg.7z": {
+     "features": 1,
+     "polygons": 24
+    },
+    "2026_T2_couv_978_FRCA_3G_data.gpkg.7z": {
+     "features": 1,
+     "polygons": 20
+    },
+    "2026_T2_couv_978_ORCA_3G_data.gpkg.7z": {
+     "features": 1,
+     "polygons": 43
+    },
+    "2026_T2_couv_978_UTS_3G_data.gpkg.7z": {
+     "features": 1,
+     "polygons": 12
+    }
+   },
+   "rows": 5,
+   "file": {
+    "path": "coverage-3g-data/978-saint-martin/978-saint-martin.parquet",
+    "size": 308084,
+    "checksum": "1220bb4641b9a0e45fc242a4218986ec3b6d11f20b101af61a700fb979d762008ace"
+   },
+   "columns": [
+    {
+     "name": "operateur",
+     "type": "BIGINT"
+    },
+    {
+     "name": "operateur_commercial",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "operateur_infra",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "date",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "techno",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "usage",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "niveau",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "dept",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "operateur_nom",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "niveau_libelle",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "source_file",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:5490')"
+    }
+   ],
+   "geometry_types": [
+    "MULTIPOLYGON"
+   ],
+   "bbox_native": [
+    483794.338,
+    1995342.533,
+    503084.533,
+    2004031.18
+   ],
+   "bbox": [
+    -63.15319,
+    18.046551,
+    -62.970842,
+    18.125145
+   ],
+   "invalid_geometries": 0,
+   "profiles": {
+    "operateur": [
+     [
+      34001,
+      1
+     ],
+     [
+      34003,
+      1
+     ],
+     [
+      34004,
+      1
+     ],
+     [
+      34008,
+      1
+     ],
+     [
+      34020,
+      1
+     ]
+    ],
+    "operateur_nom": [
+     [
+      "Dauphin Telecom",
+      1
+     ],
+     [
+      "Digicel AFG",
+      1
+     ],
+     [
+      "Free Caraïbe",
+      1
+     ],
+     [
+      "Orange Caraïbe",
+      1
+     ],
+     [
+      "UTS",
+      1
+     ]
+    ],
+    "niveau": [
+     [
+      null,
+      5
+     ]
+    ],
+    "niveau_libelle": [
+     [
+      null,
+      5
+     ]
+    ],
+    "techno": [
+     [
+      "3G",
+      5
+     ]
+    ],
+    "usage": [
+     [
+      "data",
+      5
+     ]
+    ],
+    "date": [
+     [
+      "2026-06-30",
+      5
+     ]
+    ],
+    "dept": [
+     [
+      "978",
+      5
+     ]
+    ],
+    "operateur_infra": [
+     [
+      "DAUPH",
+      1
+     ],
+     [
+      "DIGIC",
+      1
+     ],
+     [
+      "FRCA",
+      1
+     ],
+     [
+      "ORCA",
+      1
+     ],
+     [
+      "UTS",
+      1
+     ]
+    ],
+    "operateur_commercial": [
+     [
+      "DAUPH",
+      1
+     ],
+     [
+      "DIGIC",
+      1
+     ],
+     [
+      "FRCA",
+      1
+     ],
+     [
+      "ORCA",
+      1
+     ],
+     [
+      "UTS",
+      1
+     ]
+    ]
+   }
+  },
+  "metropole": {
+   "territory": "Metropole",
+   "territory_name": "France métropolitaine",
+   "epsg": 2154,
+   "sources": [
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Metropole/00_Metropole/2026_T2_couv_Metropole_BOUY_3G_data.gpkg.7z",
+     "size": 51373907,
+     "etag": "063b029b18b5b7acbe5dcf1ff98f07c6",
+     "last_modified": "2026-09-24T15:34:53.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Metropole/00_Metropole/2026_T2_couv_Metropole_BOUY_3G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Metropole/00_Metropole/2026_T2_couv_Metropole_BOUY_3G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    },
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Metropole/00_Metropole/2026_T2_couv_Metropole_FREE_3G_data.gpkg.7z",
+     "size": 69693311,
+     "etag": "887cbf018e8e695073fe8df63a418361",
+     "last_modified": "2026-09-24T15:35:28.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Metropole/00_Metropole/2026_T2_couv_Metropole_FREE_3G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Metropole/00_Metropole/2026_T2_couv_Metropole_FREE_3G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    },
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Metropole/00_Metropole/2026_T2_couv_Metropole_OF_3G_data.gpkg.7z",
+     "size": 29431154,
+     "etag": "11fe98ac6eebb7fba4f6424b59636952",
+     "last_modified": "2026-09-24T15:35:40.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Metropole/00_Metropole/2026_T2_couv_Metropole_OF_3G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Metropole/00_Metropole/2026_T2_couv_Metropole_OF_3G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    },
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Metropole/00_Metropole/2026_T2_couv_Metropole_SFR0_3G_data.gpkg.7z",
+     "size": 44833903,
+     "etag": "4c1afd2d3ce3ed6e1daa6acc2dcf3ec2",
+     "last_modified": "2026-09-24T15:35:55.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Metropole/00_Metropole/2026_T2_couv_Metropole_SFR0_3G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Metropole/00_Metropole/2026_T2_couv_Metropole_SFR0_3G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    }
+   ],
+   "per_file": {
+    "2026_T2_couv_Metropole_BOUY_3G_data.gpkg.7z": {
+     "features": 96,
+     "polygons": 4959
+    },
+    "2026_T2_couv_Metropole_FREE_3G_data.gpkg.7z": {
+     "features": 192,
+     "polygons": 225760
+    },
+    "2026_T2_couv_Metropole_OF_3G_data.gpkg.7z": {
+     "features": 96,
+     "polygons": 57941
+    },
+    "2026_T2_couv_Metropole_SFR0_3G_data.gpkg.7z": {
+     "features": 96,
+     "polygons": 4848
+    }
+   },
+   "rows": 480,
+   "file": {
+    "path": "coverage-3g-data/metropole/metropole.parquet",
+    "size": 228422723,
+    "checksum": "1220cc9196aa3d2230f34d330d9019f830d0a1947bba06728865514bd66005eddccf"
+   },
+   "columns": [
+    {
+     "name": "operateur",
+     "type": "BIGINT"
+    },
+    {
+     "name": "date",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "techno",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "usage",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "niveau",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "dept",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "operateur_infra",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "operateur_commercial",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "operateur_nom",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "niveau_libelle",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "source_file",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:2154')"
+    }
+   ],
+   "geometry_types": [
+    "MULTIPOLYGON",
+    "POLYGON"
+   ],
+   "bbox_native": [
+    99041.5,
+    6046546.7,
+    1242442.9,
+    7110497.0
+   ],
+   "bbox": [
+    -5.177272,
+    41.327148,
+    9.655534,
+    51.089968
+   ],
+   "invalid_geometries": 0,
+   "profiles": {
+    "operateur": [
+     [
+      20801,
+      192
+     ],
+     [
+      20810,
+      96
+     ],
+     [
+      20815,
+      96
+     ],
+     [
+      20820,
+      96
+     ]
+    ],
+    "operateur_nom": [
+     [
+      "Orange France",
+      192
+     ],
+     [
+      "Bouygues Telecom",
+      96
+     ],
+     [
+      "Free Mobile",
+      96
+     ],
+     [
+      "SFR",
+      96
+     ]
+    ],
+    "niveau": [
+     [
+      null,
+      480
+     ]
+    ],
+    "niveau_libelle": [
+     [
+      null,
+      480
+     ]
+    ],
+    "techno": [
+     [
+      "3G",
+      480
+     ]
+    ],
+    "usage": [
+     [
+      "data",
+      480
+     ]
+    ],
+    "date": [
+     [
+      "2026-06-30",
+      480
+     ]
+    ],
+    "dept": [
+     [
+      "01",
+      5
+     ],
+     [
+      "02",
+      5
+     ],
+     [
+      "03",
+      5
+     ],
+     [
+      "04",
+      5
+     ],
+     [
+      "05",
+      5
+     ],
+     [
+      "06",
+      5
+     ],
+     [
+      "07",
+      5
+     ],
+     [
+      "08",
+      5
+     ],
+     [
+      "09",
+      5
+     ],
+     [
+      "10",
+      5
+     ],
+     [
+      "11",
+      5
+     ],
+     [
+      "12",
+      5
+     ],
+     [
+      "13",
+      5
+     ],
+     [
+      "14",
+      5
+     ],
+     [
+      "15",
+      5
+     ],
+     [
+      "16",
+      5
+     ],
+     [
+      "17",
+      5
+     ],
+     [
+      "18",
+      5
+     ],
+     [
+      "19",
+      5
+     ],
+     [
+      "21",
+      5
+     ],
+     [
+      "22",
+      5
+     ],
+     [
+      "23",
+      5
+     ],
+     [
+      "24",
+      5
+     ],
+     [
+      "25",
+      5
+     ],
+     [
+      "26",
+      5
+     ],
+     [
+      "27",
+      5
+     ],
+     [
+      "28",
+      5
+     ],
+     [
+      "29",
+      5
+     ],
+     [
+      "2A",
+      5
+     ],
+     [
+      "2B",
+      5
+     ],
+     [
+      "30",
+      5
+     ],
+     [
+      "31",
+      5
+     ],
+     [
+      "32",
+      5
+     ],
+     [
+      "33",
+      5
+     ],
+     [
+      "34",
+      5
+     ],
+     [
+      "35",
+      5
+     ],
+     [
+      "36",
+      5
+     ],
+     [
+      "37",
+      5
+     ],
+     [
+      "38",
+      5
+     ],
+     [
+      "39",
+      5
+     ],
+     [
+      "40",
+      5
+     ],
+     [
+      "41",
+      5
+     ],
+     [
+      "42",
+      5
+     ],
+     [
+      "43",
+      5
+     ],
+     [
+      "44",
+      5
+     ],
+     [
+      "45",
+      5
+     ],
+     [
+      "46",
+      5
+     ],
+     [
+      "47",
+      5
+     ],
+     [
+      "48",
+      5
+     ],
+     [
+      "49",
+      5
+     ],
+     [
+      "50",
+      5
+     ],
+     [
+      "51",
+      5
+     ],
+     [
+      "52",
+      5
+     ],
+     [
+      "53",
+      5
+     ],
+     [
+      "54",
+      5
+     ],
+     [
+      "55",
+      5
+     ],
+     [
+      "56",
+      5
+     ],
+     [
+      "57",
+      5
+     ],
+     [
+      "58",
+      5
+     ],
+     [
+      "59",
+      5
+     ]
+    ],
+    "operateur_infra": [
+     [
+      "OF",
+      192
+     ],
+     [
+      "BOUY",
+      96
+     ],
+     [
+      "FREE",
+      96
+     ],
+     [
+      "SFR0",
+      96
+     ]
+    ],
+    "operateur_commercial": [
+     [
+      "FREE",
+      192
+     ],
+     [
+      "BOUY",
+      96
+     ],
+     [
+      "OF",
+      96
+     ],
+     [
+      "SFR0",
+      96
+     ]
+    ]
+   }
+  }
+ },
+ "pmtiles": {
+  "minzoom": 0,
+  "maxzoom": 10,
+  "center_zoom": 5,
+  "center": [
+   2.5,
+   46.6
+  ],
+  "layers": [
+   "coverage"
+  ],
+  "fields": {
+   "coverage": [
+    "date",
+    "operateur",
+    "operateur_nom"
+   ]
+  },
+  "path": "coverage-3g-data/coverage-3g-data.pmtiles",
+  "size": 33564452,
+  "checksum": "1220860b9bcd6ddcc4e17f89f01eb86dee75684b5497bb9e01f2711260656b3fa7e3",
+  "tippecanoe": {
+   "low": [
+    "-Z0",
+    "-z8",
+    "--simplification=4",
+    "--no-tile-size-limit",
+    "--no-feature-limit"
+   ],
+   "high": [
+    "-Z9",
+    "-z10",
+    "--simplification=4",
+    "--no-tile-size-limit",
+    "--no-feature-limit",
+    "--no-tiny-polygon-reduction-at-maximum-zoom"
+   ],
+   "low_min_area_m2": 1000000,
+   "low_simplify_m": 200
+  }
+ },
+ "withdrawn": [],
+ "built": "2026-12-26T01:45:43Z"
+}

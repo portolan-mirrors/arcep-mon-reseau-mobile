@@ -1,0 +1,60 @@
+{
+  "version": 8,
+  "name": "Measurements by operator",
+  "metadata": {
+    "portolan:description": "Each measurement coloured by the operator tested (operator): Orange #ff7900, SFR #d7191c, Bouygues #1f78b4, Free #6a3d9a. Circle layer: no legend."
+  },
+  "sources": {
+    "crowdsourcing-measurements": {
+      "type": "vector",
+      "url": "pmtiles://../crowdsourcing-measurements.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "attribution": "Arcep, Mon réseau mobile (2026_T3)"
+    }
+  },
+  "layers": [
+    {
+      "id": "crowdsourcing-measurements",
+      "type": "circle",
+      "source": "crowdsourcing-measurements",
+      "source-layer": "crowdsourcing-measurements",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "operator"
+          ],
+          "Orange",
+          "#ff7900",
+          "SFR",
+          "#d7191c",
+          "Bouygues",
+          "#1f78b4",
+          "Free",
+          "#6a3d9a",
+          "#bdbdbd"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          3,
+          1.2,
+          8,
+          2.5,
+          12,
+          5
+        ],
+        "circle-stroke-width": 0.3,
+        "circle-stroke-color": "#ffffff",
+        "circle-opacity": 0.85
+      }
+    }
+  ]
+}

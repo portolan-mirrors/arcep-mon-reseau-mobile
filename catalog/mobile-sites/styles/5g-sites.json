@@ -1,0 +1,56 @@
+{
+  "version": 8,
+  "name": "Sites with 5G",
+  "metadata": {
+    "portolan:description": "Each site, magenta where it is equipped for 5G (site_5g = 1) and grey otherwise. Circle layer: no legend."
+  },
+  "sources": {
+    "mobile-sites": {
+      "type": "vector",
+      "url": "pmtiles://../mobile-sites.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "attribution": "Arcep, Mon réseau mobile (2026_T3)"
+    }
+  },
+  "layers": [
+    {
+      "id": "mobile-sites",
+      "type": "circle",
+      "source": "mobile-sites",
+      "source-layer": "mobile-sites",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "site_5g"
+          ],
+          1,
+          "#c51b7d",
+          0,
+          "#9e9e9e",
+          "#9e9e9e"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          3,
+          1.2,
+          8,
+          2.5,
+          12,
+          5
+        ],
+        "circle-stroke-width": 0.3,
+        "circle-stroke-color": "#ffffff",
+        "circle-opacity": 0.85
+      }
+    }
+  ]
+}

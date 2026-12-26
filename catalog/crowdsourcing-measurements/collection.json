@@ -1,0 +1,292 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "crowdsourcing-measurements",
+  "title": "Crowdsourced mobile measurements (mesures de crowdsourcing): Speedchecker",
+  "description": "[ARCEP](https://www.arcep.fr/) Mon réseau mobile, vintage 2026_T3: throughput test points that the crowdsourcing company Speedchecker delivered to ARCEP for the latest quarter, in the shared QoS format. Mirrored from [data.gouv.fr](https://www.data.gouv.fr/datasets/mon-reseau-mobile) as GeoParquet with PMTiles, with ARCEP's column names and values, under the [Licence Ouverte / Open Licence (Etalab, version 1.0)](https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf). Read the [agent guide](AGENTS.md) before you query.",
+  "license": "other",
+  "keywords": [
+    "ARCEP",
+    "Mon réseau mobile",
+    "France",
+    "mobile networks",
+    "crowdsourcing",
+    "Speedchecker",
+    "throughput",
+    "speed test"
+  ],
+  "providers": [
+    {
+      "name": "Arcep (Autorité de régulation des communications électroniques, des postes et de la distribution de la presse)",
+      "description": "France's telecoms regulator. Collects the coverage maps and site lists from the operators, runs the quality of service campaigns, and publishes them as \"Mon réseau mobile\" on data.gouv.fr.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.arcep.fr/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Converts ARCEP's CSV and GeoPackage files to GeoParquet and PMTiles, writes the documentation and map styles, and hosts the mirror on Source Cooperative. Values are copied unchanged; see the processing notes.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/arcep-mon-reseau-mobile",
+      "email": "nissim@radiant.earth"
+    }
+  ],
+  "attribution": "Arcep, Mon réseau mobile (2026_T3)",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -5.12,
+          41.39,
+          9.56,
+          51.08
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-09-30T00:00:00Z",
+          "2026-09-30T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-25T23:44:34Z",
+  "arcep:vintages": [
+    "2026_T3"
+  ],
+  "arcep:sources": [
+    {
+      "url": "https://data.arcep.fr/mobile/mesures_crowdsourcing/2026_T3/2026_T3_crowd_SpeedChecker.csv",
+      "key": "mobile/mesures_crowdsourcing/2026_T3/2026_T3_crowd_SpeedChecker.csv",
+      "vintage": "2026_T3",
+      "size": 29687196,
+      "etag": "d857309281f02cb80f71f47c8078ea25",
+      "last_modified": "2026-12-17T17:00:37.000Z"
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./crowdsourcing-measurements.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Crowdsourced mobile measurements, GeoParquet (every column)",
+      "description": "Every row ARCEP publishes for vintage 2026_T3, Hilbert-sorted, with a bbox covering column.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1984266,
+      "file:checksum": "12205e10ffa4d436faee25ab75d8ba801068a0f951ded04899690ef2c77462259ce9",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 201563,
+      "proj:code": "OGC:CRS84"
+    },
+    "pmtiles": {
+      "href": "./crowdsourcing-measurements.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Crowdsourced mobile measurements, PMTiles (zoom 0-12)",
+      "description": "Vector tiles for the styles, in Web Mercator. Layer `crowdsourcing-measurements` with `operator`, `protocole`, `bitrate_dl`, `bitrate_ul`. Query the GeoParquet for every column.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 19880104,
+      "file:checksum": "12205ce5e67748767c1650717198c7b45b797635ef9a1e5e5056bcf17e7b5bf27b6b",
+      "pmtiles:layers": [
+        "crowdsourcing-measurements"
+      ]
+    },
+    "style-protocol": {
+      "href": "./styles/protocol.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Measurements by test protocol",
+      "description": "Each measurement at its start point, coloured by test protocol (protocole): DOWNLOAD #1b9e77, UPLOAD #a6761d. Circle layer: no legend.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1290,
+      "file:checksum": "1220b273c6fc979dd0725766e564c6f4b0e1b37eb819d216437236930fa4c0112538"
+    },
+    "style-operator": {
+      "href": "./styles/operator.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Measurements by operator",
+      "description": "Each measurement coloured by the operator tested (operator): Orange #ff7900, SFR #d7191c, Bouygues #1f78b4, Free #6a3d9a. Circle layer: no legend.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1373,
+      "file:checksum": "122056d8e2c7e4fbfaece72719a17b5b0e51d7dd86b032f736eb5c1bf334f6a48b02"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Crowdsourced mobile measurements: default style over a light basemap",
+      "description": "Render of the default style over metropolitan France, 3:2.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 575243,
+      "file:checksum": "1220b115fb5e4d6d1566914afefc7ee4bfc984a25b6c4137bc8cce4c47b3a1e19c29"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "ARCEP Mon réseau mobile: France mobile coverage, sites and measurements"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "ARCEP Mon réseau mobile: France mobile coverage, sites and measurements"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/crowdsourcing-measurements/collection.json",
+      "type": "application/json",
+      "title": "Crowdsourced mobile measurements (mesures de crowdsourcing): Speedchecker"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.data.gouv.fr/datasets/mon-reseau-mobile",
+      "type": "text/html",
+      "title": "Mon Réseau Mobile on data.gouv.fr (original source)"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.arcep.fr/mobile/mesures_crowdsourcing/2026_T3/",
+      "type": "text/html",
+      "title": "ARCEP's folder for this vintage on data.arcep.fr"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.arcep.fr/mobile/mesures_crowdsourcing/documentation_crowdsourcing.md",
+      "type": "text/markdown",
+      "title": "ARCEP's documentation for this dataset (French)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf",
+      "type": "application/pdf",
+      "title": "Licence Ouverte / Open Licence (Etalab, version 1.0)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./crowdsourcing-measurements.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Crowdsourced mobile measurements, PMTiles (zoom 0-12)",
+      "pmtiles:layers": [
+        "crowdsourcing-measurements"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/crowdsourcing-measurements/collection.json",
+      "type": "text/html",
+      "title": "Crowdsourced mobile measurements (mesures de crowdsourcing): Speedchecker in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/arcep-mon-reseau-mobile",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/arcep-mon-reseau-mobile/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/arcep-mon-reseau-mobile",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 201563,
+  "table:columns": [
+    {
+      "name": "bitrate_dl",
+      "type": "float64",
+      "description": "Measured downlink throughput (Mbit/s). ARCEP: \"Débit mesuré en downlink (en Mbit/s)\"."
+    },
+    {
+      "name": "bitrate_ul",
+      "type": "float64",
+      "description": "Measured uplink throughput (Mbit/s). ARCEP: \"Débit mesuré en uplink (en Mbit/s)\"."
+    },
+    {
+      "name": "latitude_start",
+      "type": "float64",
+      "description": "Latitude at the start of the measurement (WGS 84); the geometry is built from it. ARCEP: \"Latitude au début de la mesure\"."
+    },
+    {
+      "name": "longitude_start",
+      "type": "float64",
+      "description": "Longitude at the start of the measurement (WGS 84); the geometry is built from it. ARCEP: \"Longitude au début de la mesure\"."
+    },
+    {
+      "name": "mcc_start",
+      "type": "string",
+      "description": "Mobile Country Code at the start of the measurement (text). ARCEP: \"MCC (Mobile Country Code) au début de la mesure\"."
+    },
+    {
+      "name": "mnc_start",
+      "type": "string",
+      "description": "Mobile Network Code at the start of the measurement (text). ARCEP: \"MNC (Mobile Network Code) au début de la mesure\"."
+    },
+    {
+      "name": "operator",
+      "type": "string",
+      "description": "Operator name. ARCEP: \"Nom de l'opérateur\"."
+    },
+    {
+      "name": "protocole",
+      "type": "string",
+      "description": "Test protocol: WEB, STREAM, DOWNLOAD, UPLOAD, DLH, ULH, PING, LATENCE (the files write LATENCY), VOIX (voice call), SMS, and OTT in the 2026 files. ARCEP: \"Protocole du test effectué\"."
+    },
+    {
+      "name": "terminal",
+      "type": "string",
+      "description": "Phone model. ARCEP: \"Type de téléphone\"."
+    },
+    {
+      "name": "source_file",
+      "type": "string",
+      "description": "MIRROR: the ARCEP file this row was read from; it names the campaign, zone (Metropole or Outremer), usage (voix or data) and setting (habitations or transports)."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Point from `longitude_start` and `latitude_start` (WGS 84, OGC:CRS84)."
+    }
+  ]
+}

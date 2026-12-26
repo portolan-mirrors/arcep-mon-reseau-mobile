@@ -1,0 +1,463 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "mobile-sites",
+  "title": "Mobile network sites (sites fournissant un service mobile)",
+  "description": "[ARCEP](https://www.arcep.fr/) Mon réseau mobile, vintage 2026_T3: every 2G/3G/4G/5G site open commercially in France with an EIRP above 5 W, one row per operator and site, with the technologies and 5G bands it carries. Mirrored from [data.gouv.fr](https://www.data.gouv.fr/datasets/mon-reseau-mobile) as GeoParquet with PMTiles, with ARCEP's column names and values, under the [Licence Ouverte / Open Licence (Etalab, version 1.0)](https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf). Read the [agent guide](AGENTS.md) before you query.",
+  "license": "other",
+  "keywords": [
+    "ARCEP",
+    "Mon réseau mobile",
+    "France",
+    "mobile networks",
+    "mobile sites",
+    "antennas",
+    "5G",
+    "4G",
+    "base stations"
+  ],
+  "providers": [
+    {
+      "name": "Arcep (Autorité de régulation des communications électroniques, des postes et de la distribution de la presse)",
+      "description": "France's telecoms regulator. Collects the coverage maps and site lists from the operators, runs the quality of service campaigns, and publishes them as \"Mon réseau mobile\" on data.gouv.fr.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.arcep.fr/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Converts ARCEP's CSV and GeoPackage files to GeoParquet and PMTiles, writes the documentation and map styles, and hosts the mirror on Source Cooperative. Values are copied unchanged; see the processing notes.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/arcep-mon-reseau-mobile",
+      "email": "nissim@radiant.earth"
+    }
+  ],
+  "attribution": "Arcep, Mon réseau mobile (2026_T3)",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -63.1516,
+          -21.38172,
+          55.82909,
+          51.08034
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2026-09-30T00:00:00Z",
+          "2026-09-30T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-25T23:41:12Z",
+  "arcep:vintages": [
+    "2026_T3"
+  ],
+  "arcep:sources": [
+    {
+      "url": "https://data.arcep.fr/mobile/sites/2026_T3/2026_T3_sites_5G_historique_comptage.csv",
+      "key": "mobile/sites/2026_T3/2026_T3_sites_5G_historique_comptage.csv",
+      "vintage": "2026_T3",
+      "size": 842595,
+      "etag": "2b00c1997570558edaec9c83256f3dde",
+      "last_modified": "2026-12-17T17:00:36.000Z"
+    },
+    {
+      "url": "https://data.arcep.fr/mobile/sites/2026_T3/2026_T3_sites_Metropole.csv",
+      "key": "mobile/sites/2026_T3/2026_T3_sites_Metropole.csv",
+      "vintage": "2026_T3",
+      "size": 20586387,
+      "etag": "aced45ee38cb8c468c6491965e614250",
+      "last_modified": "2026-12-17T17:00:37.000Z"
+    },
+    {
+      "url": "https://data.arcep.fr/mobile/sites/2026_T3/2026_T3_sites_Outremer.csv",
+      "key": "mobile/sites/2026_T3/2026_T3_sites_Outremer.csv",
+      "vintage": "2026_T3",
+      "size": 503123,
+      "etag": "ff79489f109302186559f7fbf81e6f83",
+      "last_modified": "2026-12-17T17:00:36.000Z"
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "./mobile-sites.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Mobile network sites, GeoParquet (every column)",
+      "description": "Every row ARCEP publishes for vintage 2026_T3, Hilbert-sorted, with a bbox covering column.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 4531117,
+      "file:checksum": "1220edb1d69c12dcaf7f5291274ff29226ef6c788415e7efd937fe99a16805314103",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 130216,
+      "proj:code": "OGC:CRS84"
+    },
+    "sites-5g-counts": {
+      "href": "./sites-5g-counts.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "5G site counts by operator over time (historique comptage), Parquet",
+      "description": "ARCEP's `2026_T3_sites_5G_historique_comptage.csv`, no geometry: the number of 5G sites per operator, band and geographic level, at month ends then quarter ends from 2020-11-30 to 2026-09-30.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 63154,
+      "file:checksum": "12203356e226b41363b7db7225945d8eba5f2c165134da02f7229532a7e6db6e5973",
+      "table:row_count": 13835,
+      "table:columns": [
+        {
+          "name": "NIVGEO",
+          "type": "string",
+          "description": "Geographic level: FRNAT (all of France), ZONE (metropolitan vs overseas), REG (region), DEP (department). ARCEP: \"Niveau géographique\"."
+        },
+        {
+          "name": "CODGEO",
+          "type": "string",
+          "description": "Code of the geographic unit: FRNAT, FRMET or FROM for ZONE, or the INSEE region or department code. ARCEP: \"Code de l'entité géographique (Code Officiel Géographique de l'année courante)\"."
+        },
+        {
+          "name": "LIBGEO",
+          "type": "string",
+          "description": "Name of the geographic unit. ARCEP: \"Libellé de l'entité géographique (Code Officiel Géographique de l'année courante)\"."
+        },
+        {
+          "name": "nom_operateur",
+          "type": "string",
+          "description": "Operator's commercial name. ARCEP: \"Nom commercial de l'opérateur\"."
+        },
+        {
+          "name": "date",
+          "type": "string",
+          "description": "Count date (YYYY-MM-DD, text): month ends from 2020-11-30 to 2021-06-30, then quarter ends. ARCEP: \"Date du comptage\"."
+        },
+        {
+          "name": "nb_sites5G_freq_700_MHz",
+          "type": "int64",
+          "description": "Number of 5G sites equipped in the 700 MHz band. ARCEP: \"Nombre de sites 5G équipés sur les bandes de fréquences 700 MhZ\"."
+        },
+        {
+          "name": "nb_sites5G_freq_2100_MHz",
+          "type": "int64",
+          "description": "Number of 5G sites equipped in the 2100 MHz band. ARCEP's documentation lists `nb_sites5G_freq_1800_MHz` here; the 2026 T3 file has this column instead."
+        },
+        {
+          "name": "nb_sites5G_freq_3500_MHz",
+          "type": "int64",
+          "description": "Number of 5G sites equipped in the 3500 MHz band. ARCEP: \"Nombre de sites 5G équipés sur les bandes de fréquences 3500 MhZ\"."
+        },
+        {
+          "name": "nb_sites5G_total",
+          "type": "int64",
+          "description": "Total number of 5G sites; a site on several bands counts once, so it can be less than the sum. ARCEP: \"Nombre de sites 5G total\"."
+        }
+      ]
+    },
+    "pmtiles": {
+      "href": "./mobile-sites.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Mobile network sites, PMTiles (zoom 0-12)",
+      "description": "Vector tiles for the styles, in Web Mercator. Layer `mobile-sites` with `code_op`, `nom_op`, `num_site`, `nom_com`, `site_2g`, `site_3g`, `site_4g`, `site_5g`, `date_ouverturecommerciale_5g`. Query the GeoParquet for every column.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 23681466,
+      "file:checksum": "1220e1a6b85eae255e454c70772987ad2aba0cc1a01e9a06b41970e6beec69bd0138",
+      "pmtiles:layers": [
+        "mobile-sites"
+      ]
+    },
+    "style-5g-sites": {
+      "href": "./styles/5g-sites.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Sites with 5G",
+      "description": "Each site, magenta where it is equipped for 5G (site_5g = 1) and grey otherwise. Circle layer: no legend.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1157,
+      "file:checksum": "1220316c1c957a3756f83cb1820129a8cdfbed69e5ba3db1d2e543f1b60dcf6699e9"
+    },
+    "style-operator": {
+      "href": "./styles/operator.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Sites by operator",
+      "description": "Each site coloured by operator (nom_op): Orange orange, SFR red, Bouygues Telecom blue, Free Mobile purple, overseas operators teal. A site shared by several operators is one row per operator, so the circles overlap. Circle layer: no legend.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1404,
+      "file:checksum": "1220080446c0f5af2e99bf09335551b57e009a1380a896e5e8f59cb83c2efe403166"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Mobile network sites: default style over a light basemap",
+      "description": "Render of the default style over metropolitan France, 3:2.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 593141,
+      "file:checksum": "1220c9492e361abac91241e8d2ac2db2db013d6e3fd7a0418b69c258d0635b238773"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "ARCEP Mon réseau mobile: France mobile coverage, sites and measurements"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "ARCEP Mon réseau mobile: France mobile coverage, sites and measurements"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/mobile-sites/collection.json",
+      "type": "application/json",
+      "title": "Mobile network sites (sites fournissant un service mobile)"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://www.data.gouv.fr/datasets/mon-reseau-mobile",
+      "type": "text/html",
+      "title": "Mon Réseau Mobile on data.gouv.fr (original source)"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.arcep.fr/mobile/sites/2026_T3/",
+      "type": "text/html",
+      "title": "ARCEP's folder for this vintage on data.arcep.fr"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://data.arcep.fr/mobile/sites/documentation_sites.md",
+      "type": "text/markdown",
+      "title": "ARCEP's documentation for this dataset (French)"
+    },
+    {
+      "rel": "license",
+      "href": "https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf",
+      "type": "application/pdf",
+      "title": "Licence Ouverte / Open Licence (Etalab, version 1.0)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./mobile-sites.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Mobile network sites, PMTiles (zoom 0-12)",
+      "pmtiles:layers": [
+        "mobile-sites"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/mobile-sites/collection.json",
+      "type": "text/html",
+      "title": "Mobile network sites (sites fournissant un service mobile) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/arcep-mon-reseau-mobile",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/arcep-mon-reseau-mobile/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/arcep-mon-reseau-mobile",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 130216,
+  "table:columns": [
+    {
+      "name": "code_op",
+      "type": "int64",
+      "description": "Operator code (MCC and MNC, 5 digits). ARCEP: \"Code de l'opérateur\"."
+    },
+    {
+      "name": "nom_op",
+      "type": "string",
+      "description": "Operator's commercial name. ARCEP: \"Nom commercial de l'opérateur\"."
+    },
+    {
+      "name": "num_site",
+      "type": "string",
+      "description": "Site identifier in the operator's information system. ARCEP: \"Identifiant du site issu du SI de l'opérateur\"."
+    },
+    {
+      "name": "id_site_partage",
+      "type": "string",
+      "description": "Identifier of a site shared between operators (metropolitan file only). ARCEP: \"Identifiant du site mutualisé entre opérateurs\"."
+    },
+    {
+      "name": "id_station_anfr",
+      "type": "string",
+      "description": "ANFR (Agence nationale des fréquences) station identifier. ARCEP: \"Identifiant de station ANFR (Agence Nationale des Fréquences)\"."
+    },
+    {
+      "name": "x",
+      "type": "float64",
+      "description": "x coordinate in the projection of the site's territory (see `xy_epsg`). ARCEP: \"Coordonnée x dans le système de projection en vigueur\"."
+    },
+    {
+      "name": "y",
+      "type": "float64",
+      "description": "y coordinate in the projection of the site's territory (see `xy_epsg`). ARCEP: \"Coordonnée y dans le système de projection en vigueur\"."
+    },
+    {
+      "name": "nom_reg",
+      "type": "string",
+      "description": "Region name (official geographic code of the current year). ARCEP: \"Nom de la région d'implantation du site (Code Officiel Géographique de l'année courante)\"."
+    },
+    {
+      "name": "nom_dep",
+      "type": "string",
+      "description": "Department name. ARCEP: \"Nom du département d'implantation du site (Code Officiel Géographique de l'année courante)\"."
+    },
+    {
+      "name": "insee_dep",
+      "type": "string",
+      "description": "INSEE department code (text: 01, 2A, 971...). ARCEP: \"Code du département d'implantation du site (Code Officiel Géographique de l'année courante)\"."
+    },
+    {
+      "name": "nom_com",
+      "type": "string",
+      "description": "Commune name. ARCEP: \"Nom de la commune d'implantation du site (Code Officiel Géographique de l'année courante)\"."
+    },
+    {
+      "name": "insee_com",
+      "type": "string",
+      "description": "INSEE commune code (text). ARCEP: \"Code Insee de la commune d'implantation du site (Code Officiel Géographique de l'année courante)\"."
+    },
+    {
+      "name": "site_2g",
+      "type": "int64",
+      "description": "1 if the site carries 2G, 0 if not. ARCEP: \"Equipement du site en technologie 2G\"."
+    },
+    {
+      "name": "site_3g",
+      "type": "int64",
+      "description": "1 if the site carries 3G, 0 if not. ARCEP: \"Equipement du site en technologie 3G\"."
+    },
+    {
+      "name": "site_4g",
+      "type": "int64",
+      "description": "1 if the site carries 4G, 0 if not. ARCEP: \"Equipement du site en technologie 4G\"."
+    },
+    {
+      "name": "site_5g",
+      "type": "int64",
+      "description": "1 if the site carries 5G, 0 if not. ARCEP: \"Equipement du site en technologie 5G\"."
+    },
+    {
+      "name": "mes_4g_trim",
+      "type": "int64",
+      "description": "1 if the site was equipped with 4G during the last quarter (metropolitan file only). ARCEP: \"Equipement du site en technologie 4g au cours du dernier trimestre\"."
+    },
+    {
+      "name": "site_ZB",
+      "type": "int64",
+      "description": "1 if the site comes from the 'zones blanches – centres-bourgs' programme (metropolitan file only). ARCEP: \"Site issu du programme \"zones blanches – centres-bourgs\"\"."
+    },
+    {
+      "name": "site_DCC",
+      "type": "int64",
+      "description": "1 if the site comes from the targeted coverage scheme (metropolitan file only). ARCEP: \"Site issu du \"Dispositif de Couverture Ciblée\"\"."
+    },
+    {
+      "name": "site_strategique",
+      "type": "int64",
+      "description": "1 if the site comes from the 'France Mobile' programme (metropolitan file only). ARCEP: \"Site issu du programme \"France Mobile\"\"."
+    },
+    {
+      "name": "site_capa_240mbps",
+      "type": "int64",
+      "description": "1 if the site's theoretical maximum capacity is 240 Mbit/s or more (metropolitan file only). ARCEP: \"Site dont la capacité maximum théorique est supérieure ou égale à 240 Mbs\"."
+    },
+    {
+      "name": "date_ouverturecommerciale_5g",
+      "type": "string",
+      "description": "Date 5G first opened commercially on the site (YYYY-MM-DD, text). ARCEP: \"Date de la première ouverture commerciale de la 5G sur le site\"."
+    },
+    {
+      "name": "site_5g_700_m_hz",
+      "type": "int64",
+      "description": "1 if the site has 5G in the 700 MHz band. ARCEP: \"Site 5G sur la bande de fréquences 700 Mhz\"."
+    },
+    {
+      "name": "site_5g_800_m_hz",
+      "type": "int64",
+      "description": "1 if the site has 5G in the 800 MHz band. ARCEP: \"Site 5G sur la bande de fréquences 800 Mhz\"."
+    },
+    {
+      "name": "site_5g_1800_m_hz",
+      "type": "int64",
+      "description": "1 if the site has 5G in the 1800 MHz band. ARCEP: \"Site 5G sur la bande de fréquences 1800 Mhz\"."
+    },
+    {
+      "name": "site_5g_2100_m_hz",
+      "type": "int64",
+      "description": "1 if the site has 5G in the 2100 MHz band. ARCEP: \"Site 5G sur la bande de fréquences 2100 Mhz\"."
+    },
+    {
+      "name": "site_5g_3500_m_hz",
+      "type": "int64",
+      "description": "1 if the site has 5G in the 3500 MHz band. ARCEP: \"Site 5G sur la bande de fréquences 3500 Mhz\"."
+    },
+    {
+      "name": "source_file",
+      "type": "string",
+      "description": "MIRROR: the ARCEP file this row was read from (the metropolitan or the overseas site list)."
+    },
+    {
+      "name": "xy_epsg",
+      "type": "int32",
+      "description": "MIRROR: EPSG code of `x` and `y`, from ARCEP's projection table by `insee_dep` (2154 metropolitan France, 5490 Guadeloupe and Martinique, 2972 Guyane, 2975 La Réunion, 4471 Mayotte, 32620 Saint-Barthélemy and Saint-Martin)."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Point from ARCEP's `latitude` and `longitude` (WGS 84, OGC:CRS84)."
+    }
+  ]
+}

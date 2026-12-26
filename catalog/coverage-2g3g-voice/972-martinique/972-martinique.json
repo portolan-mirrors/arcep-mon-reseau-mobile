@@ -1,0 +1,194 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "972-martinique",
+  "collection": "coverage-2g3g-voice",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -61.232488,
+          14.388125
+        ],
+        [
+          -60.805515,
+          14.388125
+        ],
+        [
+          -60.805515,
+          14.87935
+        ],
+        [
+          -61.232488,
+          14.87935
+        ],
+        [
+          -61.232488,
+          14.388125
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -61.232488,
+    14.388125,
+    -60.805515,
+    14.87935
+  ],
+  "properties": {
+    "title": "Theoretical 2G/3G voice coverage: Martinique",
+    "description": "ARCEP's 2026_T2 theoretical 2G/3G voice coverage maps for Martinique, 4 operator maps (Digicel AFG, Free Caraïbe, Orange Caraïbe, Outremer Telecom), in EPSG:5490.",
+    "datetime": "2026-06-30T00:00:00Z",
+    "arcep:territory": "972",
+    "arcep:vintages": [
+      "2026_T2"
+    ],
+    "arcep:sources": [
+      {
+        "url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/972_Martinique/2026_T2_couv_972_DIGIC_2G3G_voix.gpkg.7z",
+        "key": "mobile/couvertures_theoriques/2026_T2/Outremer/972_Martinique/2026_T2_couv_972_DIGIC_2G3G_voix.gpkg.7z",
+        "vintage": "2026_T2",
+        "size": 2969984,
+        "etag": "424ddf33cb92cec048c711e809256598",
+        "last_modified": "2026-09-24T15:36:13.000Z"
+      },
+      {
+        "url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/972_Martinique/2026_T2_couv_972_FRCA_2G3G_voix.gpkg.7z",
+        "key": "mobile/couvertures_theoriques/2026_T2/Outremer/972_Martinique/2026_T2_couv_972_FRCA_2G3G_voix.gpkg.7z",
+        "vintage": "2026_T2",
+        "size": 2560446,
+        "etag": "72f42019f83ceadfd61c6529c9170f95",
+        "last_modified": "2026-09-24T15:36:14.000Z"
+      },
+      {
+        "url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/972_Martinique/2026_T2_couv_972_OMT_2G3G_voix.gpkg.7z",
+        "key": "mobile/couvertures_theoriques/2026_T2/Outremer/972_Martinique/2026_T2_couv_972_OMT_2G3G_voix.gpkg.7z",
+        "vintage": "2026_T2",
+        "size": 2271864,
+        "etag": "15247edc86f23ae45e3fd046ef821f06",
+        "last_modified": "2026-09-24T15:36:14.000Z"
+      },
+      {
+        "url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/972_Martinique/2026_T2_couv_972_ORCA_2G3G_voix.gpkg.7z",
+        "key": "mobile/couvertures_theoriques/2026_T2/Outremer/972_Martinique/2026_T2_couv_972_ORCA_2G3G_voix.gpkg.7z",
+        "vintage": "2026_T2",
+        "size": 1714712,
+        "etag": "1b3fde18848dbf6a33b18b6514f4b7fd",
+        "last_modified": "2026-09-24T15:36:15.000Z"
+      }
+    ],
+    "proj:code": "EPSG:5490",
+    "proj:bbox": [
+      690574.0,
+      1591773.2,
+      736109.7,
+      1645738.3
+    ],
+    "table:primary_geometry": "geometry",
+    "table:row_count": 12,
+    "table:columns": [
+      {
+        "name": "operateur",
+        "type": "int64",
+        "description": "Operator code: MCC and MNC concatenated (5 digits). ARCEP: \"Concaténation des code MCC et MNC de l'opérateur\"."
+      },
+      {
+        "name": "operateur_commercial",
+        "type": "string",
+        "description": "Short code of the commercial operator (coverage through roaming). ARCEP: \"Abbréviation du nom de l'opérateur commercial (couverture en itinérance)\"."
+      },
+      {
+        "name": "operateur_infra",
+        "type": "string",
+        "description": "Short code of the infrastructure operator (own coverage). ARCEP: \"Abbréviation du nom de l'opérateur d'infrastructure (couverture propre)\"."
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "description": "Quarter end date the map describes (YYYY-MM-DD, text). ARCEP: \"Date butoir du trimestre\"."
+      },
+      {
+        "name": "techno",
+        "type": "string",
+        "description": "Technology of the coverage map: 2G, 2G3G, 3G, 4G (and 5G in the overseas 5G maps). ARCEP: \"Technologie de la couverture\"."
+      },
+      {
+        "name": "usage",
+        "type": "string",
+        "description": "Usage: voix (voice and SMS) or data. ARCEP: \"Usage de la couverture\"."
+      },
+      {
+        "name": "niveau",
+        "type": "string",
+        "description": "Coverage level: TBC (très bonne couverture, very good), BC (bonne couverture, good), CL (couverture limitée, limited). NULL where the map has no levels: 3G data, the overseas 4G maps, the 5G maps. ARCEP: \"Niveau de qualité de la couverture : couverture limitée, bonne couverture, très bonne couverture\"."
+      },
+      {
+        "name": "dept",
+        "type": "string",
+        "description": "INSEE department code (text). In metropolitan France each feature is one department. ARCEP: \"Code INSEE du département\"."
+      },
+      {
+        "name": "operateur_nom",
+        "type": "string",
+        "description": "MIRROR: commercial name of `operateur`, from ARCEP's operator table in documentation_couverture.md; any code the table lists differently or not at all is explained under Known limitations."
+      },
+      {
+        "name": "niveau_libelle",
+        "type": "string",
+        "description": "MIRROR: ARCEP's label for `niveau` (Très bonne couverture, Bonne couverture, Couverture limitée), from documentation_couverture.md; NULL where `niveau` is NULL."
+      },
+      {
+        "name": "source_file",
+        "type": "string",
+        "description": "MIRROR: the ARCEP archive this row was read from."
+      },
+      {
+        "name": "geometry",
+        "type": "geometry",
+        "description": "Coverage multipolygon in the territory's source CRS (proj:code on the item), as ARCEP ships it."
+      }
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "./972-martinique.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Martinique, GeoParquet (EPSG:5490)",
+      "description": "Every feature of the territory's operator maps, one row per operator, level and department, Hilbert-sorted, with a bbox covering column.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 15942467,
+      "file:checksum": "12203fe6a3d84a88624b5afe6f45b552d89b3b5be2d551595201c0674b89e40463fd",
+      "table:row_count": 12
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/coverage-2g3g-voice/972-martinique/972-martinique.json",
+      "type": "application/geo+json"
+    }
+  ]
+}

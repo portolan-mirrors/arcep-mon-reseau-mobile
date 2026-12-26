@@ -1,0 +1,61 @@
+{
+  "version": 8,
+  "name": "All operators: Theoretical 2G/3G voice coverage",
+  "metadata": {
+    "portolan:description": "Every operator's map drawn on top of the others, each in its own colour at low opacity, in metropolitan France and the overseas territories. Darker areas are covered by more operators. Operators: Orange France, SFR, Bouygues Telecom, Free Mobile, Dauphin Telecom, Digicel AFG, Free Caraïbe, Orange Caraïbe, Outremer Telecom, SRR, Telco-OI, UTS, Zeop Mobile."
+  },
+  "sources": {
+    "coverage-2g3g-voice": {
+      "type": "vector",
+      "url": "pmtiles://../coverage-2g3g-voice.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 10,
+      "attribution": "Arcep, Mon réseau mobile (2026_T2)"
+    }
+  },
+  "layers": [
+    {
+      "id": "coverage",
+      "type": "fill",
+      "source": "coverage-2g3g-voice",
+      "source-layer": "coverage",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "operateur_nom"
+          ],
+          "Orange France",
+          "#ff7900",
+          "SFR",
+          "#d7191c",
+          "Bouygues Telecom",
+          "#1f78b4",
+          "Free Mobile",
+          "#6a3d9a",
+          "Dauphin Telecom",
+          "#1b9e77",
+          "Digicel AFG",
+          "#a6761d",
+          "Free Caraïbe",
+          "#e7298a",
+          "Orange Caraïbe",
+          "#66a61e",
+          "Outremer Telecom",
+          "#e6ab02",
+          "SRR",
+          "#7570b3",
+          "Telco-OI",
+          "#17becf",
+          "UTS",
+          "#8c564b",
+          "Zeop Mobile",
+          "#bcbd22",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.3
+      }
+    }
+  ]
+}

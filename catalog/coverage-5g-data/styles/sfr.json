@@ -1,0 +1,45 @@
+{
+  "version": 8,
+  "name": "SFR: Theoretical 5G data coverage",
+  "metadata": {
+    "portolan:description": "SFR (20810) theoretical 5G data coverage in metropolitan France. ARCEP's maps for this technology have no coverage level."
+  },
+  "sources": {
+    "coverage-5g-data": {
+      "type": "vector",
+      "url": "pmtiles://../coverage-5g-data.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 10,
+      "attribution": "Arcep, Mon réseau mobile (2025_T4, 2026_T2)"
+    }
+  },
+  "layers": [
+    {
+      "id": "coverage",
+      "type": "fill",
+      "source": "coverage-5g-data",
+      "source-layer": "coverage",
+      "filter": [
+        "==",
+        [
+          "get",
+          "operateur"
+        ],
+        20810
+      ],
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "operateur_nom"
+          ],
+          "SFR",
+          "#d7191c",
+          "#bdbdbd"
+        ],
+        "fill-opacity": 0.75
+      }
+    }
+  ]
+}

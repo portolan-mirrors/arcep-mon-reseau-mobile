@@ -1,0 +1,186 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "976-mayotte",
+  "collection": "coverage-3g-data",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          45.01834,
+          -13.005453
+        ],
+        [
+          45.300255,
+          -13.005453
+        ],
+        [
+          45.300255,
+          -12.637289
+        ],
+        [
+          45.01834,
+          -12.637289
+        ],
+        [
+          45.01834,
+          -13.005453
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    45.01834,
+    -13.005453,
+    45.300255,
+    -12.637289
+  ],
+  "properties": {
+    "title": "Theoretical 3G data coverage: Mayotte",
+    "description": "ARCEP's 2026_T2 theoretical 3G data coverage maps for Mayotte, 3 operator maps (Orange France, SRR, Telco-OI), in EPSG:4471.",
+    "datetime": "2026-06-30T00:00:00Z",
+    "arcep:territory": "976",
+    "arcep:vintages": [
+      "2026_T2"
+    ],
+    "arcep:sources": [
+      {
+        "url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/976_Mayotte/2026_T2_couv_976_OF_3G_data.gpkg.7z",
+        "key": "mobile/couvertures_theoriques/2026_T2/Outremer/976_Mayotte/2026_T2_couv_976_OF_3G_data.gpkg.7z",
+        "vintage": "2026_T2",
+        "size": 122531,
+        "etag": "4e03f86bfcc31b7eca3f67e483c15e7b",
+        "last_modified": "2026-09-24T15:36:15.000Z"
+      },
+      {
+        "url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/976_Mayotte/2026_T2_couv_976_SRR_3G_data.gpkg.7z",
+        "key": "mobile/couvertures_theoriques/2026_T2/Outremer/976_Mayotte/2026_T2_couv_976_SRR_3G_data.gpkg.7z",
+        "vintage": "2026_T2",
+        "size": 121587,
+        "etag": "fd51c7311f3e0178cbd7a7dcb569125c",
+        "last_modified": "2026-09-24T15:36:16.000Z"
+      },
+      {
+        "url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/976_Mayotte/2026_T2_couv_976_TELC_3G_data.gpkg.7z",
+        "key": "mobile/couvertures_theoriques/2026_T2/Outremer/976_Mayotte/2026_T2_couv_976_TELC_3G_data.gpkg.7z",
+        "vintage": "2026_T2",
+        "size": 102333,
+        "etag": "1bfcc8d233dd0e7e053504bc985be9b0",
+        "last_modified": "2026-09-24T15:36:16.000Z"
+      }
+    ],
+    "proj:code": "EPSG:4471",
+    "proj:bbox": [
+      501991.7,
+      8562261.2,
+      532559.5,
+      8602955.94
+    ],
+    "table:primary_geometry": "geometry",
+    "table:row_count": 3,
+    "table:columns": [
+      {
+        "name": "operateur",
+        "type": "int64",
+        "description": "Operator code: MCC and MNC concatenated (5 digits). ARCEP: \"Concaténation des code MCC et MNC de l'opérateur\"."
+      },
+      {
+        "name": "operateur_commercial",
+        "type": "string",
+        "description": "Short code of the commercial operator (coverage through roaming). ARCEP: \"Abbréviation du nom de l'opérateur commercial (couverture en itinérance)\"."
+      },
+      {
+        "name": "operateur_infra",
+        "type": "string",
+        "description": "Short code of the infrastructure operator (own coverage). ARCEP: \"Abbréviation du nom de l'opérateur d'infrastructure (couverture propre)\"."
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "description": "Quarter end date the map describes (YYYY-MM-DD, text). ARCEP: \"Date butoir du trimestre\"."
+      },
+      {
+        "name": "techno",
+        "type": "string",
+        "description": "Technology of the coverage map: 2G, 2G3G, 3G, 4G (and 5G in the overseas 5G maps). ARCEP: \"Technologie de la couverture\"."
+      },
+      {
+        "name": "usage",
+        "type": "string",
+        "description": "Usage: voix (voice and SMS) or data. ARCEP: \"Usage de la couverture\"."
+      },
+      {
+        "name": "niveau",
+        "type": "string",
+        "description": "Coverage level: TBC (très bonne couverture, very good), BC (bonne couverture, good), CL (couverture limitée, limited). NULL where the map has no levels: 3G data, the overseas 4G maps, the 5G maps. ARCEP: \"Niveau de qualité de la couverture : couverture limitée, bonne couverture, très bonne couverture\"."
+      },
+      {
+        "name": "dept",
+        "type": "string",
+        "description": "INSEE department code (text). In metropolitan France each feature is one department. ARCEP: \"Code INSEE du département\"."
+      },
+      {
+        "name": "operateur_nom",
+        "type": "string",
+        "description": "MIRROR: commercial name of `operateur`, from ARCEP's operator table in documentation_couverture.md; any code the table lists differently or not at all is explained under Known limitations."
+      },
+      {
+        "name": "niveau_libelle",
+        "type": "string",
+        "description": "MIRROR: ARCEP's label for `niveau` (Très bonne couverture, Bonne couverture, Couverture limitée), from documentation_couverture.md; NULL where `niveau` is NULL."
+      },
+      {
+        "name": "source_file",
+        "type": "string",
+        "description": "MIRROR: the ARCEP archive this row was read from."
+      },
+      {
+        "name": "geometry",
+        "type": "geometry",
+        "description": "Coverage multipolygon in the territory's source CRS (proj:code on the item), as ARCEP ships it."
+      }
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "./976-mayotte.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Mayotte, GeoParquet (EPSG:4471)",
+      "description": "Every feature of the territory's operator maps, one row per operator, level and department, Hilbert-sorted, with a bbox covering column.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 347303,
+      "file:checksum": "12203b185952e3917145f6973b9b9efe4be465a0a0e6f79a58295e66458cfc03701c",
+      "table:row_count": 3
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/coverage-3g-data/976-mayotte/976-mayotte.json",
+      "type": "application/geo+json"
+    }
+  ]
+}

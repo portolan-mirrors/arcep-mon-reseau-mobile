@@ -1,0 +1,60 @@
+{
+  "version": 8,
+  "name": "Sites by operator",
+  "metadata": {
+    "portolan:description": "Each site coloured by operator (nom_op): Orange orange, SFR red, Bouygues Telecom blue, Free Mobile purple, overseas operators teal. A site shared by several operators is one row per operator, so the circles overlap. Circle layer: no legend."
+  },
+  "sources": {
+    "mobile-sites": {
+      "type": "vector",
+      "url": "pmtiles://../mobile-sites.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "attribution": "Arcep, Mon réseau mobile (2026_T3)"
+    }
+  },
+  "layers": [
+    {
+      "id": "mobile-sites",
+      "type": "circle",
+      "source": "mobile-sites",
+      "source-layer": "mobile-sites",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "nom_op"
+          ],
+          "Orange",
+          "#ff7900",
+          "SFR",
+          "#d7191c",
+          "Bouygues Telecom",
+          "#1f78b4",
+          "Free Mobile",
+          "#6a3d9a",
+          "#1b9e77"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          3,
+          1.2,
+          8,
+          2.5,
+          12,
+          5
+        ],
+        "circle-stroke-width": 0.3,
+        "circle-stroke-color": "#ffffff",
+        "circle-opacity": 0.85
+      }
+    }
+  ]
+}

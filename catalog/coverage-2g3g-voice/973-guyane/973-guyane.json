@@ -1,0 +1,194 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "973-guyane",
+  "collection": "coverage-2g3g-voice",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -54.42722,
+          2.245139
+        ],
+        [
+          -51.633155,
+          2.245139
+        ],
+        [
+          -51.633155,
+          5.755837
+        ],
+        [
+          -54.42722,
+          5.755837
+        ],
+        [
+          -54.42722,
+          2.245139
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -54.42722,
+    2.245139,
+    -51.633155,
+    5.755837
+  ],
+  "properties": {
+    "title": "Theoretical 2G/3G voice coverage: Guyane",
+    "description": "ARCEP's 2026_T2 theoretical 2G/3G voice coverage maps for Guyane, 4 operator maps (Digicel AFG, Free Caraïbe, Orange Caraïbe, Outremer Telecom), in EPSG:2972.",
+    "datetime": "2026-06-30T00:00:00Z",
+    "arcep:territory": "973",
+    "arcep:vintages": [
+      "2026_T2"
+    ],
+    "arcep:sources": [
+      {
+        "url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/973_Guyane/2026_T2_couv_973_DIGIC_2G3G_voix.gpkg.7z",
+        "key": "mobile/couvertures_theoriques/2026_T2/Outremer/973_Guyane/2026_T2_couv_973_DIGIC_2G3G_voix.gpkg.7z",
+        "vintage": "2026_T2",
+        "size": 2145435,
+        "etag": "c2ed521af51beac94cc81b1411adb41e",
+        "last_modified": "2026-09-24T15:36:01.000Z"
+      },
+      {
+        "url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/973_Guyane/2026_T2_couv_973_FRCA_2G3G_voix.gpkg.7z",
+        "key": "mobile/couvertures_theoriques/2026_T2/Outremer/973_Guyane/2026_T2_couv_973_FRCA_2G3G_voix.gpkg.7z",
+        "vintage": "2026_T2",
+        "size": 1680549,
+        "etag": "7c0ddabd0f54e7e2f5ba32dfe66b3c70",
+        "last_modified": "2026-09-24T15:36:02.000Z"
+      },
+      {
+        "url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/973_Guyane/2026_T2_couv_973_OMT_2G3G_voix.gpkg.7z",
+        "key": "mobile/couvertures_theoriques/2026_T2/Outremer/973_Guyane/2026_T2_couv_973_OMT_2G3G_voix.gpkg.7z",
+        "vintage": "2026_T2",
+        "size": 4626048,
+        "etag": "f132b8628ecbb69b2e1dd6451612fb21",
+        "last_modified": "2026-09-24T15:36:04.000Z"
+      },
+      {
+        "url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/973_Guyane/2026_T2_couv_973_ORCA_2G3G_voix.gpkg.7z",
+        "key": "mobile/couvertures_theoriques/2026_T2/Outremer/973_Guyane/2026_T2_couv_973_ORCA_2G3G_voix.gpkg.7z",
+        "vintage": "2026_T2",
+        "size": 2031876,
+        "etag": "8422b4e156c707e47c85972fa78794f8",
+        "last_modified": "2026-09-24T15:36:06.000Z"
+      }
+    ],
+    "proj:code": "EPSG:2972",
+    "proj:bbox": [
+      120316.11,
+      248600.0,
+      429650.0,
+      636255.9
+    ],
+    "table:primary_geometry": "geometry",
+    "table:row_count": 12,
+    "table:columns": [
+      {
+        "name": "operateur",
+        "type": "int64",
+        "description": "Operator code: MCC and MNC concatenated (5 digits). ARCEP: \"Concaténation des code MCC et MNC de l'opérateur\"."
+      },
+      {
+        "name": "operateur_commercial",
+        "type": "string",
+        "description": "Short code of the commercial operator (coverage through roaming). ARCEP: \"Abbréviation du nom de l'opérateur commercial (couverture en itinérance)\"."
+      },
+      {
+        "name": "operateur_infra",
+        "type": "string",
+        "description": "Short code of the infrastructure operator (own coverage). ARCEP: \"Abbréviation du nom de l'opérateur d'infrastructure (couverture propre)\"."
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "description": "Quarter end date the map describes (YYYY-MM-DD, text). ARCEP: \"Date butoir du trimestre\"."
+      },
+      {
+        "name": "techno",
+        "type": "string",
+        "description": "Technology of the coverage map: 2G, 2G3G, 3G, 4G (and 5G in the overseas 5G maps). ARCEP: \"Technologie de la couverture\"."
+      },
+      {
+        "name": "usage",
+        "type": "string",
+        "description": "Usage: voix (voice and SMS) or data. ARCEP: \"Usage de la couverture\"."
+      },
+      {
+        "name": "niveau",
+        "type": "string",
+        "description": "Coverage level: TBC (très bonne couverture, very good), BC (bonne couverture, good), CL (couverture limitée, limited). NULL where the map has no levels: 3G data, the overseas 4G maps, the 5G maps. ARCEP: \"Niveau de qualité de la couverture : couverture limitée, bonne couverture, très bonne couverture\"."
+      },
+      {
+        "name": "dept",
+        "type": "string",
+        "description": "INSEE department code (text). In metropolitan France each feature is one department. ARCEP: \"Code INSEE du département\"."
+      },
+      {
+        "name": "operateur_nom",
+        "type": "string",
+        "description": "MIRROR: commercial name of `operateur`, from ARCEP's operator table in documentation_couverture.md; any code the table lists differently or not at all is explained under Known limitations."
+      },
+      {
+        "name": "niveau_libelle",
+        "type": "string",
+        "description": "MIRROR: ARCEP's label for `niveau` (Très bonne couverture, Bonne couverture, Couverture limitée), from documentation_couverture.md; NULL where `niveau` is NULL."
+      },
+      {
+        "name": "source_file",
+        "type": "string",
+        "description": "MIRROR: the ARCEP archive this row was read from."
+      },
+      {
+        "name": "geometry",
+        "type": "geometry",
+        "description": "Coverage multipolygon in the territory's source CRS (proj:code on the item), as ARCEP ships it."
+      }
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "./973-guyane.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Guyane, GeoParquet (EPSG:2972)",
+      "description": "Every feature of the territory's operator maps, one row per operator, level and department, Hilbert-sorted, with a bbox covering column.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 18022596,
+      "file:checksum": "1220cc0f85eac12eeff19dd08df4739676ca0b6f98849abefa23f36c01cf62a46b73",
+      "table:row_count": 12
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/coverage-2g3g-voice/973-guyane/973-guyane.json",
+      "type": "application/geo+json"
+    }
+  ]
+}

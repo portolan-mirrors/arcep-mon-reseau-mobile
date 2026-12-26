@@ -22,7 +22,7 @@ records the ARCEP vintage it holds.
 | `coverage-2g3g-voice` | `couv_*_2G3G_voix` | theoretical 2G/3G voice coverage, one item per territory |
 | `coverage-3g-data` | `couv_*_3G_data` | theoretical 3G data coverage, one item per territory |
 | `coverage-4g-data` | `couv_*_4G_data` | theoretical 4G data coverage, one item per territory |
-| `coverage-5g-data` | `couv_*_5G_data` | the overseas 5G maps ARCEP publishes (La Réunion, Mayotte) |
+| `coverage-5g-data` | `couv_*_5G_data` | theoretical 5G data coverage: metropolitan France (2025 T4), La Réunion and Mayotte (2026 T2) |
 | `mobile-sites` | `sites_Metropole`, `sites_Outremer`, `sites_5G_historique_comptage` | one GeoParquet of every site, plus the 5G count table |
 | `qos-measurements` | `QoS_*` | one GeoParquet of ARCEP's newest drive and walk test campaign |
 | `crowdsourcing-measurements` | `crowd_SpeedChecker` | one GeoParquet of crowdsourced throughput tests |

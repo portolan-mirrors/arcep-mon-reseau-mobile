@@ -1,0 +1,58 @@
+{
+  "version": 8,
+  "name": "Points by earlier programme",
+  "metadata": {
+    "portolan:description": "Each point to cover, coloured where its zone comes from an earlier coverage programme (origine_zone): France Mobile #e41a1c, ZBCB #377eb8, 800 sites stratégiques #4daf4a; other points dark grey. Circle layer: no legend."
+  },
+  "sources": {
+    "targeted-coverage-zones": {
+      "type": "vector",
+      "url": "pmtiles://../targeted-coverage-zones.pmtiles",
+      "minzoom": 0,
+      "maxzoom": 12,
+      "attribution": "Arcep, Mon réseau mobile (2026_T3)"
+    }
+  },
+  "layers": [
+    {
+      "id": "targeted-coverage-zones",
+      "type": "circle",
+      "source": "targeted-coverage-zones",
+      "source-layer": "targeted-coverage-zones",
+      "paint": {
+        "circle-color": [
+          "match",
+          [
+            "get",
+            "origine_zone"
+          ],
+          "France Mobile",
+          "#e41a1c",
+          "ZBCB",
+          "#377eb8",
+          "800 sites stratégiques",
+          "#4daf4a",
+          "#525252"
+        ],
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          3,
+          1.2,
+          8,
+          2.5,
+          12,
+          5
+        ],
+        "circle-stroke-width": 0.3,
+        "circle-stroke-color": "#ffffff",
+        "circle-opacity": 0.85
+      }
+    }
+  ]
+}
