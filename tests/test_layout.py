@@ -43,6 +43,20 @@ def fail(msg: str) -> None:
     print(f"FAIL  {msg}")
 
 
+def gets(node) -> set[str]:
+    """Every column a style expression reads with ["get", column]."""
+    out: set[str] = set()
+    if isinstance(node, list):
+        if len(node) == 2 and node[0] == "get" and isinstance(node[1], str):
+            out.add(node[1])
+        for x in node:
+            out |= gets(x)
+    elif isinstance(node, dict):
+        for x in node.values():
+            out |= gets(x)
+    return out
+
+
 def match_labels(layer: dict, column: str) -> list:
     out = []
 
@@ -174,6 +188,12 @@ for cid in spec.COLLECTION_IDS:
         drawn = [lay for lay in style["layers"] if lay.get("source") == cid]
         if not drawn:
             fail(f"{cid}/{st['id']}: draws no layer from the collection's PMTiles")
+        # Every attribute a filter or paint reads must be in the tiles the
+        # report describes, or the style draws nothing.
+        tile_fields = set((rep["pmtiles"].get("fields") or {}).get(
+            rep["pmtiles"]["layers"][0], rep["pmtiles"].get("attributes") or []))
+        for col in sorted({c for lay in drawn for c in gets(lay)} - tile_fields):
+            fail(f"{cid}/{st['id']}: reads {col!r}, which the PMTiles do not carry")
         for column, labels in st["checks"]:
             prof = profiles.get(column)
             if prof is None:
