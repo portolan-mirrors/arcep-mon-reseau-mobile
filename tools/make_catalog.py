@@ -29,8 +29,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import columns  # noqa: E402
 import spec  # noqa: E402
-from styles import coverage_styles, point_styles  # noqa: E402
-from texts import DATAGOUV, MRM, TEXTS  # noqa: E402
+from styles import coverage_styles, lower_first, point_styles  # noqa: E402
+from texts import CODE_NOTES, DATAGOUV, MRM, TEXTS  # noqa: E402
 
 CAT = ROOT / "catalog"
 REPORTS = ROOT / "tools" / "reports"
@@ -287,6 +287,9 @@ def processing_notes(cid: str, rep: dict) -> str:
 def known_issues(cid: str, rep: dict | None = None) -> list[str]:
     t = TEXTS[cid]
     out = [f"ARCEP: \"{q}\" ([source]({u}))" for q, u in t["limitations"]] + t["mirror_notes"]
+    if rep and rep.get("kind") == "coverage":
+        codes = {v for it in rep["items"].values() for v, _n in it["profiles"]["operateur"]}
+        out += [note for code, note in CODE_NOTES.items() if code in codes]
     gone = (rep or {}).get("withdrawn") or []
     if gone:
         out.append("Left out because ARCEP no longer refreshes them (other operators in the "
@@ -441,7 +444,7 @@ def build_coverage_collection(cid: str, rep: dict, data_dir: Path | None) -> dic
             "bbox": it["bbox"],
             "properties": {
                 "title": f"{t['title'].split(' (')[0]}: {it['territory_name']}",
-                "description": (f"ARCEP's {', '.join(ivint)} {t['title'].split(' (')[0].lower()} "
+                "description": (f"ARCEP's {', '.join(ivint)} {lower_first(t['title'].split(' (')[0])} "
                                 f"maps for {it['territory_name']}, {len(it['sources'])} "
                                 f"operator map{'s' if len(it['sources']) != 1 else ''} "
                                 f"({', '.join(ops)}), in EPSG:{it['epsg']}."),

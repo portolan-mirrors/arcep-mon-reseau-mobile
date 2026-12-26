@@ -38,6 +38,11 @@ LEVEL_PALETTES = {
 LEVELS = ["Très bonne couverture", "Bonne couverture", "Couverture limitée"]
 
 
+def lower_first(text: str) -> str:
+    """'Theoretical 2G voice coverage' -> 'theoretical 2G voice coverage'."""
+    return text[:1].lower() + text[1:]
+
+
 def _style(cid: str, name: str, desc: str, layers: list, maxzoom: int) -> dict:
     return {"version": 8, "name": name, "metadata": {"portolan:description": desc},
             "sources": {cid: {"type": "vector", "url": f"pmtiles://../{cid}.pmtiles",
@@ -93,7 +98,7 @@ def coverage_styles(cid: str, rep: dict, title: str) -> list[dict]:
         if levels:
             fill = _match("niveau_libelle", [(lv, pal[lv]) for lv in levels], "#bdbdbd")
             checks = [("niveau_libelle", levels)]
-            desc = (f"{name} ({code}) {title.lower()} in metropolitan France, coloured by "
+            desc = (f"{name} ({code}) {lower_first(title)} in metropolitan France, coloured by "
                     "ARCEP's coverage level (niveau): " +
                     ", ".join(f"{lv} ({k})" for k, lv in
                               zip(("TBC", "BC", "CL"), LEVELS) if lv in levels) +
@@ -101,11 +106,11 @@ def coverage_styles(cid: str, rep: dict, title: str) -> list[dict]:
         else:
             fill = _match("operateur_nom", [(name, colour)], "#bdbdbd")
             checks = [("operateur_nom", [name])]
-            desc = (f"{name} ({code}) {title.lower()} in metropolitan France. ARCEP's "
+            desc = (f"{name} ({code}) {lower_first(title)} in metropolitan France. ARCEP's "
                     "maps for this technology have no coverage level.")
         sid = name.lower().replace(" ", "-")
         out.append({
-            "id": sid, "title": f"{name}: {title.lower()}",
+            "id": sid, "title": f"{name}: {lower_first(title)}",
             "default": code == 20801,
             "checks": checks,
             "json": _style(cid, f"{name}: {title}", desc, [
@@ -118,7 +123,7 @@ def coverage_styles(cid: str, rep: dict, title: str) -> list[dict]:
             "opacity, in metropolitan France and the overseas territories. Darker areas are "
             "covered by more operators. Operators: " + ", ".join(names) + ".")
     out.append({
-        "id": "all-operators", "title": f"All operators: {title.lower()}",
+        "id": "all-operators", "title": f"All operators: {lower_first(title)}",
         "default": not metro_present,
         "checks": [("operateur_nom", names)],
         "json": _style(cid, f"All operators: {title}", desc, [
@@ -171,26 +176,35 @@ def point_styles(cid: str, rep: dict) -> list[dict]:
                                    "legend.",
                                    [_circles(cid, _match("nom_op", pairs, "#1b9e77"))], mz)})
     elif cid in ("qos-measurements", "crowdsourcing-measurements"):
-        protos = _measured(prof["protocole"])[:8]
+        # Every measured protocol gets a colour while the palette lasts; any
+        # beyond it is drawn grey, and the description says so.
+        protos = _measured(prof["protocole"])
         pairs = list(zip(protos, OTHER_COLOURS))
+        extra = protos[len(pairs):]
         out.append({"id": "protocol", "title": "Measurements by test protocol", "default": True,
-                    "checks": [("protocole", protos)],
+                    "checks": [("protocole", [p for p, _c in pairs])],
+                    "exhaustive": not extra,
                     "json": _style(cid, "Measurements by test protocol",
                                    "Each measurement at its start point, coloured by test "
                                    "protocol (protocole): " +
                                    ", ".join(f"{p} {c}" for p, c in pairs) +
+                                   (f"; {', '.join(extra)} grey" if extra else "") +
                                    ". Circle layer: no legend.",
                                    [_circles(cid, _match("protocole", pairs, "#bdbdbd"))], mz)})
-        ops = [n for n in _measured(prof["operator"])][:12]
+        ops = _measured(prof["operator"])
         metro = {"Orange": "#ff7900", "SFR": "#d7191c", "Bouygues": "#1f78b4",
                  "Bouygues Telecom": "#1f78b4", "Free": "#6a3d9a", "Free Mobile": "#6a3d9a"}
         others = iter(OTHER_COLOURS)
-        opairs = [(o, metro.get(o) or next(others)) for o in ops]
+        opairs = [(o, metro.get(o) or next(others, None)) for o in ops]
+        oextra = [o for o, c in opairs if c is None]
+        opairs = [(o, c) for o, c in opairs if c is not None]
         out.append({"id": "operator", "title": "Measurements by operator", "default": False,
-                    "checks": [("operator", ops)],
+                    "checks": [("operator", [o for o, _c in opairs])],
+                    "exhaustive": not oextra,
                     "json": _style(cid, "Measurements by operator",
                                    "Each measurement coloured by the operator tested (operator): "
                                    + ", ".join(f"{o} {c}" for o, c in opairs) +
+                                   (f"; {', '.join(oextra)} grey" if oextra else "") +
                                    ". Circle layer: no legend.",
                                    [_circles(cid, _match("operator", opairs, "#bdbdbd"))], mz)})
     elif cid in ("targeted-coverage-sites", "fixed-4g-sites"):
@@ -205,23 +219,30 @@ def point_styles(cid: str, rep: dict) -> list[dict]:
                                                                         (0, "#f46d43")],
                                                          "#9e9e9e"))], mz)})
         if cid == "targeted-coverage-sites":
-            leads = [m for m in METRO if m[0] in _measured(prof["op_leader"])]
+            measured = _measured(prof["op_leader"])
+            leads = [m for m in METRO if m[0] in measured]
+            # ARCEP: op_leader 0 means the lead operator is not yet determined.
+            if 0 in measured:
+                leads.append((0, "not yet determined", "#9e9e9e"))
             out.append({"id": "lead-operator", "title": "Sites by lead operator",
                         "default": False, "checks": [("op_leader", [m[0] for m in leads])],
                         "json": _style(cid, "Sites by lead operator",
                                        "Each planned site coloured by the operator leading its "
                                        "deployment (op_leader): " +
                                        ", ".join(f"{m[1]} ({m[0]}) {m[2]}" for m in leads) +
-                                       ". Circle layer: no legend.",
+                                       "; any other code black. Circle layer: no legend.",
                                        [_circles(cid, _match("op_leader",
                                                              [(m[0], m[2]) for m in leads],
-                                                             "#9e9e9e"))], mz)})
+                                                             "#000000"))], mz)})
     elif cid == "targeted-coverage-zones":
         named = [v for v in ("France Mobile", "ZBCB", "800 sites stratégiques")
                  if v in _measured(prof["origine_zone"])]
         pairs = list(zip(named, ("#e41a1c", "#377eb8", "#4daf4a")))
         out.append({"id": "programme", "title": "Points by earlier programme", "default": True,
                     "checks": [("origine_zone", named)],
+                    # Zones from the decrees themselves share the dark grey
+                    # fallback on purpose; only the earlier programmes get colours.
+                    "exhaustive": False,
                     "json": _style(cid, "Points by earlier programme",
                                    "Each point to cover, coloured where its zone comes from an "
                                    "earlier coverage programme (origine_zone): " +

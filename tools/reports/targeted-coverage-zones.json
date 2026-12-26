@@ -1,0 +1,558 @@
+{
+ "collection": "targeted-coverage-zones",
+ "kind": "points",
+ "sources": [
+  {
+   "key": "mobile/dispositif_couverture_ciblee/2026_T3/2026_T3_dcc_Metropole_POI.csv",
+   "size": 3714637,
+   "etag": "e80f008492f8a75f681934f479af91e9",
+   "last_modified": "2026-12-17T17:00:37.000Z",
+   "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/dispositif_couverture_ciblee/2026_T3/2026_T3_dcc_Metropole_POI.csv",
+   "page_url": "https://data.arcep.fr/mobile/dispositif_couverture_ciblee/2026_T3/2026_T3_dcc_Metropole_POI.csv",
+   "vintage": "2026_T3"
+  }
+ ],
+ "duplicates_skipped": [],
+ "empty_columns_dropped": [],
+ "rows": 12765,
+ "rows_without_geometry": 8,
+ "rows_per_file": {
+  "2026_T3_dcc_Metropole_POI.csv": 12765
+ },
+ "epsg": 2154,
+ "geometry_from": [
+  "x_lambert_93",
+  "y_lambert_93"
+ ],
+ "file": {
+  "path": "targeted-coverage-zones/targeted-coverage-zones.parquet",
+  "size": 565711,
+  "checksum": "122089fc2c3958f1714a8e7ca3b41bfeee25ce949a316ee870a5eccd2542f24431b9"
+ },
+ "columns": [
+  {
+   "name": "num_arrete",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "date_publication_arrete",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "id_point",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "id_dossier",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "nom_dossier",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "nb_sites_dossier",
+   "type": "BIGINT"
+  },
+  {
+   "name": "code_insee",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "nom_commune",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "departement",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "insee_dep",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "region",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "20801",
+   "type": "BIGINT"
+  },
+  {
+   "name": "20810",
+   "type": "BIGINT"
+  },
+  {
+   "name": "20815",
+   "type": "BIGINT"
+  },
+  {
+   "name": "20820",
+   "type": "BIGINT"
+  },
+  {
+   "name": "origine_zone",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "origine_coordonnees",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "num_zone_arrete",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "nom_point_arrete",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "identifiant_site",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "lien_arrete",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "source_file",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "geometry",
+   "type": "GEOMETRY('EPSG:2154')"
+  }
+ ],
+ "geometry_types": [
+  "POINT"
+ ],
+ "bbox_native": [
+  131347.84,
+  6062297.0,
+  1242085.0,
+  7081512.4
+ ],
+ "bbox": [
+  -4.688572,
+  41.481324,
+  9.549719,
+  50.827598
+ ],
+ "invalid_geometries": 0,
+ "profiles": {
+  "origine_zone": [
+   [
+    null,
+    787
+   ],
+   [
+    "France Mobile",
+    346
+   ],
+   [
+    "ZBCB",
+    300
+   ],
+   [
+    "800 sites stratégiques",
+    135
+   ],
+   [
+    "2019_LOT1_ZN_74_012",
+    10
+   ],
+   [
+    "2019_LOT2_ZN_87_007",
+    10
+   ],
+   [
+    "2020_LOT1_ZN_09_003",
+    10
+   ],
+   [
+    "2020_LOT1_ZN_60_005",
+    10
+   ],
+   [
+    "2020_LOT1_ZN_60_006",
+    10
+   ],
+   [
+    "2020_LOT1_ZN_74_005",
+    10
+   ],
+   [
+    "2020_LOT1_ZN_74_008",
+    10
+   ],
+   [
+    "2020_LOT2_ZN_09_03",
+    10
+   ],
+   [
+    "2020_LOT3_ZN_12_02",
+    10
+   ],
+   [
+    "2021_LOT2_ZN_08_02",
+    10
+   ],
+   [
+    "2021_LOT3_ZN_60_08",
+    10
+   ],
+   [
+    "2022_LOT1_ZN_50_03",
+    10
+   ],
+   [
+    "2022_LOT1_ZN_89_09",
+    10
+   ],
+   [
+    "2022_LOT3_ZN_54_07",
+    10
+   ],
+   [
+    "2022_LOT4_ZN_39_07",
+    10
+   ],
+   [
+    "2023_LOT1_ZN_90_03",
+    10
+   ],
+   [
+    "LOT2_2019_ZN_50_013",
+    10
+   ],
+   [
+    "LOT2_2019_ZN_50_015",
+    10
+   ],
+   [
+    "LOT2_2019_ZN_50_016",
+    10
+   ],
+   [
+    "LOT2_2019_ZN_72_005",
+    10
+   ],
+   [
+    "2021_LOT2_ZN_81_01",
+    9
+   ],
+   [
+    "2022_LOT3_ZN_76_01",
+    9
+   ],
+   [
+    "2019_LOT2_ZG_15_005",
+    8
+   ],
+   [
+    "2019_LOT2_ZN_01_010",
+    8
+   ],
+   [
+    "2019_LOT2_ZN_39_004",
+    8
+   ],
+   [
+    "2020_LOT1_ZN_65_004",
+    8
+   ],
+   [
+    "2020_LOT3_ZN_66_05",
+    8
+   ],
+   [
+    "2021_LOT4_ZN_12_03",
+    8
+   ],
+   [
+    "2023_LOT3_ZN_79_01",
+    8
+   ],
+   [
+    "2019_LOT2_ZN_25_003",
+    7
+   ],
+   [
+    "2019_LOT3_ZG_89_001",
+    7
+   ],
+   [
+    "2019_LOT3_ZN_22_002",
+    7
+   ],
+   [
+    "2020_LOT1_ZN_2A_001",
+    7
+   ],
+   [
+    "2020_LOT1_ZN_58_004",
+    7
+   ],
+   [
+    "2021_LOT1_ZN_12_05",
+    7
+   ],
+   [
+    "2021_LOT2_ZN_03_02",
+    7
+   ],
+   [
+    "2021_LOT2_ZN_38_02",
+    7
+   ],
+   [
+    "2022_LOT2_ZN_65_03",
+    7
+   ],
+   [
+    "2025_LOT1_ZN_26_05",
+    7
+   ],
+   [
+    "LOT2_2019_ZN_77_020",
+    7
+   ],
+   [
+    "ZN_07_003",
+    7
+   ],
+   [
+    "2019_LOT2_ZG_55_005",
+    6
+   ],
+   [
+    "2019_LOT2_ZN_65_009",
+    6
+   ],
+   [
+    "2019_LOT2_ZN_69_010",
+    6
+   ],
+   [
+    "2019_LOT3_ZN_63_002",
+    6
+   ],
+   [
+    "2020_LOT1_ZN_15_008",
+    6
+   ],
+   [
+    "2020_LOT1_ZN_48_002",
+    6
+   ],
+   [
+    "2020_LOT1_ZN_79_020",
+    6
+   ],
+   [
+    "2020_LOT2_ZN_01_01",
+    6
+   ],
+   [
+    "2020_LOT2_ZN_62_03",
+    6
+   ],
+   [
+    "2021_LOT1_ZN_07_04",
+    6
+   ],
+   [
+    "2021_LOT1_ZN_57_03",
+    6
+   ],
+   [
+    "2021_LOT2_ZN_10_08",
+    6
+   ],
+   [
+    "2021_LOT2_ZN_26_02",
+    6
+   ],
+   [
+    "2021_LOT2_ZN_63_02",
+    6
+   ],
+   [
+    "2021_LOT2_ZN_79_05",
+    6
+   ]
+  ],
+  "origine_coordonnees": [
+   [
+    "arrete",
+    12464
+   ],
+   [
+    "Arcep chef-lieu",
+    282
+   ],
+   [
+    "Arcep autre",
+    19
+   ]
+  ],
+  "num_arrete": [
+   [
+    "2022-1",
+    1217
+   ],
+   [
+    "2021-1",
+    1051
+   ],
+   [
+    "2020-1",
+    994
+   ],
+   [
+    "2019-2",
+    787
+   ],
+   [
+    "2018-1",
+    781
+   ],
+   [
+    "2021-2",
+    749
+   ],
+   [
+    "2023-1",
+    722
+   ],
+   [
+    "2020-2",
+    606
+   ],
+   [
+    "2024-1",
+    495
+   ],
+   [
+    "2024-3",
+    495
+   ],
+   [
+    "2022-2",
+    476
+   ],
+   [
+    "2024-2",
+    438
+   ],
+   [
+    "2026-bis",
+    393
+   ],
+   [
+    "2023-2",
+    385
+   ],
+   [
+    "2023-3",
+    354
+   ],
+   [
+    "2019-3",
+    328
+   ],
+   [
+    "2020-3",
+    319
+   ],
+   [
+    "2022-3",
+    301
+   ],
+   [
+    "2023-bis",
+    261
+   ],
+   [
+    "2022-bis",
+    254
+   ],
+   [
+    "2026-1",
+    239
+   ],
+   [
+    "2021-3",
+    195
+   ],
+   [
+    "2019-1",
+    182
+   ],
+   [
+    "2024-bis",
+    173
+   ],
+   [
+    "2019-4",
+    162
+   ],
+   [
+    "2018-2",
+    158
+   ],
+   [
+    "2021-bis",
+    156
+   ],
+   [
+    "2020-bis",
+    94
+   ]
+  ]
+ },
+ "pmtiles": {
+  "minzoom": 0,
+  "maxzoom": 12,
+  "center_zoom": 5,
+  "center": [
+   2.5,
+   46.6
+  ],
+  "layers": [
+   "targeted-coverage-zones"
+  ],
+  "fields": {
+   "targeted-coverage-zones": [
+    "20801",
+    "20810",
+    "20815",
+    "20820",
+    "nom_commune",
+    "nom_point_arrete",
+    "num_arrete",
+    "origine_zone"
+   ]
+  },
+  "path": "targeted-coverage-zones/targeted-coverage-zones.pmtiles",
+  "size": 5111421,
+  "checksum": "12205857c98bf1f4b1bbb1c9757682753ece05e7201f2dddfde0e7bee86ced04a825",
+  "tippecanoe": [
+   "-z12",
+   "-r1",
+   "--drop-densest-as-needed",
+   "--extend-zooms-if-still-dropping"
+  ],
+  "attributes": [
+   "num_arrete",
+   "nom_point_arrete",
+   "nom_commune",
+   "origine_zone",
+   "20801",
+   "20810",
+   "20815",
+   "20820"
+  ]
+ },
+ "built": "2026-12-25T23:44:39Z"
+}

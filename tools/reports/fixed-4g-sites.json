@@ -1,0 +1,216 @@
+{
+ "collection": "fixed-4g-sites",
+ "kind": "points",
+ "sources": [
+  {
+   "key": "mobile/4G_fixe/2026_T3/2026_T3_4GF_Metropole_sites.csv",
+   "size": 111940,
+   "etag": "249b53023aef21d9b4c936daa1d0fd74",
+   "last_modified": "2026-12-17T17:00:38.000Z",
+   "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/4G_fixe/2026_T3/2026_T3_4GF_Metropole_sites.csv",
+   "page_url": "https://data.arcep.fr/mobile/4G_fixe/2026_T3/2026_T3_4GF_Metropole_sites.csv",
+   "vintage": "2026_T3"
+  }
+ ],
+ "duplicates_skipped": [],
+ "empty_columns_dropped": [
+  "column18"
+ ],
+ "rows": 1000,
+ "rows_without_geometry": 9,
+ "rows_per_file": {
+  "2026_T3_4GF_Metropole_sites.csv": 1000
+ },
+ "epsg": 2154,
+ "geometry_from": [
+  "x_lambert_93",
+  "y_lambert_93"
+ ],
+ "file": {
+  "path": "fixed-4g-sites/fixed-4g-sites.parquet",
+  "size": 39279,
+  "checksum": "12209d7dba32059245bf2e5bd566d591701f78a45a60f5791e9aba55e24a36d09ed1"
+ },
+ "columns": [
+  {
+   "name": "num_arrete",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "date_publication_arrete",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "numero_site",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "nom_site_arrete",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "id_dossier",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "nom_de_la_zone",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "region",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "departement",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "insee_dep",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "20801",
+   "type": "BIGINT"
+  },
+  {
+   "name": "20810",
+   "type": "BIGINT"
+  },
+  {
+   "name": "sites_demandes",
+   "type": "BIGINT"
+  },
+  {
+   "name": "sites_mes",
+   "type": "BIGINT"
+  },
+  {
+   "name": "sites_6_mois",
+   "type": "BIGINT"
+  },
+  {
+   "name": "sites_6_24_mois",
+   "type": "BIGINT"
+  },
+  {
+   "name": "sites_attente_deploiement",
+   "type": "BIGINT"
+  },
+  {
+   "name": "source_file",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "geometry",
+   "type": "GEOMETRY('EPSG:2154')"
+  }
+ ],
+ "geometry_types": [
+  "POINT"
+ ],
+ "bbox_native": [
+  134307.0,
+  6079939.0,
+  1237631.0,
+  7070421.0
+ ],
+ "bbox": [
+  -4.605029,
+  41.633915,
+  9.529248,
+  50.727144
+ ],
+ "invalid_geometries": 0,
+ "profiles": {
+  "sites_mes": [
+   [
+    1,
+    863
+   ],
+   [
+    0,
+    137
+   ]
+  ],
+  "20801": [
+   [
+    0,
+    500
+   ],
+   [
+    1,
+    500
+   ]
+  ],
+  "20810": [
+   [
+    0,
+    500
+   ],
+   [
+    1,
+    500
+   ]
+  ],
+  "num_arrete": [
+   [
+    "4GF-1",
+    372
+   ],
+   [
+    "4GF-3",
+    333
+   ],
+   [
+    "4GF-5",
+    109
+   ],
+   [
+    "4GF-4",
+    97
+   ],
+   [
+    "4GF-2",
+    89
+   ]
+  ]
+ },
+ "pmtiles": {
+  "minzoom": 0,
+  "maxzoom": 12,
+  "center_zoom": 5,
+  "center": [
+   2.5,
+   46.6
+  ],
+  "layers": [
+   "fixed-4g-sites"
+  ],
+  "fields": {
+   "fixed-4g-sites": [
+    "20801",
+    "20810",
+    "nom_site_arrete",
+    "num_arrete",
+    "sites_mes"
+   ]
+  },
+  "path": "fixed-4g-sites/fixed-4g-sites.pmtiles",
+  "size": 519752,
+  "checksum": "1220ab1bdf846cbe1498854669c42f10dae12514baf517d1ac808b19d0e7e3e35aa6",
+  "tippecanoe": [
+   "-z12",
+   "-r1",
+   "--drop-densest-as-needed",
+   "--extend-zooms-if-still-dropping"
+  ],
+  "attributes": [
+   "num_arrete",
+   "nom_site_arrete",
+   "20801",
+   "20810",
+   "sites_mes"
+  ]
+ },
+ "built": "2026-12-25T23:44:44Z"
+}

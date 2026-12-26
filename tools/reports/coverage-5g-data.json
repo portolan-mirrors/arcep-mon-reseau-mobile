@@ -1,0 +1,377 @@
+{
+ "collection": "coverage-5g-data",
+ "kind": "coverage",
+ "items": {
+  "974-la-reunion": {
+   "territory": "974",
+   "territory_name": "La Réunion",
+   "epsg": 2975,
+   "sources": [
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Outremer/974_LaReunion/2026_T2_couv_974_OF_5G_data.gpkg.7z",
+     "size": 438039,
+     "etag": "5d763d537caa43cb7ab26263e6ebb08b",
+     "last_modified": "2026-09-24T15:36:12.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Outremer/974_LaReunion/2026_T2_couv_974_OF_5G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/974_LaReunion/2026_T2_couv_974_OF_5G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    },
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Outremer/974_LaReunion/2026_T2_couv_974_ZEOP_5G_data.gpkg.7z",
+     "size": 484413,
+     "etag": "defc21b004b820d62a9dd966012006b1",
+     "last_modified": "2026-09-24T15:36:13.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Outremer/974_LaReunion/2026_T2_couv_974_ZEOP_5G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/974_LaReunion/2026_T2_couv_974_ZEOP_5G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    }
+   ],
+   "per_file": {
+    "2026_T2_couv_974_OF_5G_data.gpkg.7z": {
+     "features": 1,
+     "polygons": 2596
+    },
+    "2026_T2_couv_974_ZEOP_5G_data.gpkg.7z": {
+     "features": 1,
+     "polygons": 3082
+    }
+   },
+   "rows": 2,
+   "file": {
+    "path": "coverage-5g-data/974-la-reunion/974-la-reunion.parquet",
+    "size": 1394376,
+    "checksum": "12208bec01a261ff7fec4ddd678fa55d56775e0601ef4bf339e362115eda58df8d90"
+   },
+   "columns": [
+    {
+     "name": "operateur",
+     "type": "BIGINT"
+    },
+    {
+     "name": "operateur_commercial",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "operateur_infra",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "date",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "techno",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "usage",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "niveau",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "dept",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "operateur_nom",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "niveau_libelle",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "source_file",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:2975')"
+    }
+   ],
+   "geometry_types": [
+    "MULTIPOLYGON"
+   ],
+   "bbox_native": [
+    314674.2,
+    7634125.3,
+    379236.6,
+    7691259.0
+   ],
+   "bbox": [
+    55.21655,
+    -21.389631,
+    55.836654,
+    -20.871841
+   ],
+   "invalid_geometries": 0,
+   "profiles": {
+    "operateur": [
+     [
+      64700,
+      1
+     ],
+     [
+      64740,
+      1
+     ]
+    ],
+    "operateur_nom": [
+     [
+      "Orange France",
+      1
+     ],
+     [
+      "Zeop Mobile",
+      1
+     ]
+    ],
+    "niveau": [
+     [
+      null,
+      2
+     ]
+    ],
+    "niveau_libelle": [
+     [
+      null,
+      2
+     ]
+    ],
+    "techno": [
+     [
+      "5G",
+      2
+     ]
+    ],
+    "usage": [
+     [
+      "data",
+      2
+     ]
+    ],
+    "date": [
+     [
+      "2026-06-30",
+      2
+     ]
+    ],
+    "dept": [
+     [
+      "974",
+      2
+     ]
+    ],
+    "operateur_infra": [
+     [
+      "64740",
+      1
+     ],
+     [
+      "OF",
+      1
+     ]
+    ],
+    "operateur_commercial": [
+     [
+      "OF",
+      1
+     ],
+     [
+      "ZEOP",
+      1
+     ]
+    ]
+   }
+  },
+  "976-mayotte": {
+   "territory": "976",
+   "territory_name": "Mayotte",
+   "epsg": 4471,
+   "sources": [
+    {
+     "key": "mobile/couvertures_theoriques/2026_T2/Outremer/976_Mayotte/2026_T2_couv_976_OF_5G_data.gpkg.7z",
+     "size": 134682,
+     "etag": "f04b9dadddb3e503ff13ce8cf97a5fce",
+     "last_modified": "2026-09-24T15:36:15.000Z",
+     "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/couvertures_theoriques/2026_T2/Outremer/976_Mayotte/2026_T2_couv_976_OF_5G_data.gpkg.7z",
+     "page_url": "https://data.arcep.fr/mobile/couvertures_theoriques/2026_T2/Outremer/976_Mayotte/2026_T2_couv_976_OF_5G_data.gpkg.7z",
+     "vintage": "2026_T2"
+    }
+   ],
+   "per_file": {
+    "2026_T2_couv_976_OF_5G_data.gpkg.7z": {
+     "features": 1,
+     "polygons": 1160
+    }
+   },
+   "rows": 1,
+   "file": {
+    "path": "coverage-5g-data/976-mayotte/976-mayotte.parquet",
+    "size": 180923,
+    "checksum": "122039b1df9e826e88f6b9a1952c307ba6df8bea54638f8ac7354cc68310e0daf80e"
+   },
+   "columns": [
+    {
+     "name": "operateur",
+     "type": "BIGINT"
+    },
+    {
+     "name": "operateur_commercial",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "operateur_infra",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "date",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "techno",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "usage",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "niveau",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "dept",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "operateur_nom",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "niveau_libelle",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "source_file",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "geometry",
+     "type": "GEOMETRY('EPSG:4471')"
+    }
+   ],
+   "geometry_types": [
+    "MULTIPOLYGON"
+   ],
+   "bbox_native": [
+    504350.0,
+    8562400.0,
+    532526.886,
+    8601300.0
+   ],
+   "bbox": [
+    45.04007,
+    -13.004162,
+    45.299692,
+    -12.652411
+   ],
+   "invalid_geometries": 0,
+   "profiles": {
+    "operateur": [
+     [
+      64700,
+      1
+     ]
+    ],
+    "operateur_nom": [
+     [
+      "Orange France",
+      1
+     ]
+    ],
+    "niveau": [
+     [
+      null,
+      1
+     ]
+    ],
+    "niveau_libelle": [
+     [
+      null,
+      1
+     ]
+    ],
+    "techno": [
+     [
+      "5G",
+      1
+     ]
+    ],
+    "usage": [
+     [
+      "data",
+      1
+     ]
+    ],
+    "date": [
+     [
+      "2026-06-30",
+      1
+     ]
+    ],
+    "dept": [
+     [
+      "976",
+      1
+     ]
+    ],
+    "operateur_infra": [
+     [
+      "OF",
+      1
+     ]
+    ],
+    "operateur_commercial": [
+     [
+      "OF",
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "pmtiles": {
+  "minzoom": 0,
+  "maxzoom": 11,
+  "center_zoom": 9,
+  "center": [
+   55.526602,
+   -21.130736
+  ],
+  "layers": [
+   "coverage"
+  ],
+  "fields": {
+   "coverage": [
+    "date",
+    "dept",
+    "operateur",
+    "operateur_nom"
+   ]
+  },
+  "path": "coverage-5g-data/coverage-5g-data.pmtiles",
+  "size": 715542,
+  "checksum": "1220737cd21a501a6e5535af357e5e80e58387c993ae661d7ceaabb607b1e9a8e2d8",
+  "tippecanoe": [
+   "-z11",
+   "--coalesce-densest-as-needed",
+   "--detect-shared-borders",
+   "--simplification=4",
+   "--no-tiny-polygon-reduction-at-maximum-zoom"
+  ]
+ }
+}

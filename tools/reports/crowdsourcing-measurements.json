@@ -1,0 +1,260 @@
+{
+ "collection": "crowdsourcing-measurements",
+ "kind": "points",
+ "sources": [
+  {
+   "key": "mobile/mesures_crowdsourcing/2026_T3/2026_T3_crowd_SpeedChecker.csv",
+   "size": 29687196,
+   "etag": "d857309281f02cb80f71f47c8078ea25",
+   "last_modified": "2026-12-17T17:00:37.000Z",
+   "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/mesures_crowdsourcing/2026_T3/2026_T3_crowd_SpeedChecker.csv",
+   "page_url": "https://data.arcep.fr/mobile/mesures_crowdsourcing/2026_T3/2026_T3_crowd_SpeedChecker.csv",
+   "vintage": "2026_T3"
+  }
+ ],
+ "duplicates_skipped": [],
+ "empty_columns_dropped": [
+  "acess_duration",
+  "average_mos_couple",
+  "axis",
+  "axis_name",
+  "axis_precision",
+  "band_serving",
+  "band_start",
+  "call_direction",
+  "call_number",
+  "call_setup_time_to_alerting",
+  "call_type",
+  "cell_id",
+  "crspa",
+  "date_time_end",
+  "date_time_start",
+  "date_start",
+  "date_end",
+  "download_ok",
+  "hour_start",
+  "hour_end",
+  "descoping",
+  "descoping_reason",
+  "detail",
+  "dialed_number",
+  "dl_superior_3mbps",
+  "dl_volume",
+  "ec_n0",
+  "helicopter_measure",
+  "id_measure",
+  "id_sending_terminal",
+  "imei",
+  "imsi",
+  "insee_com",
+  "insee_dep",
+  "intra_inter_op_couple",
+  "lac",
+  "latency_result",
+  "latitude_end",
+  "list_mos",
+  "loaded_in_less_10_secondes",
+  "loaded_in_less_5_secondes",
+  "longitude_end",
+  "mcc_end",
+  "min_mos",
+  "min_mos_couple",
+  "mnc_end",
+  "mos_average",
+  "nom_com",
+  "nom_dep",
+  "nom_reg",
+  "operator_called",
+  "operator_calling",
+  "operator_identical",
+  "operating_system",
+  "operating_system_version",
+  "pci",
+  "ping_result",
+  "quality_correct",
+  "quality_perfect",
+  "real_communiation_time",
+  "reason_of_failed",
+  "result",
+  "rscp",
+  "rsrp",
+  "rsrq",
+  "rx_lev",
+  "rx_level",
+  "rx_qual",
+  "situation",
+  "sms_content",
+  "sms_delai",
+  "sms_reception_date_time",
+  "sms_sending_date_time",
+  "sms_sending_number",
+  "sms_success",
+  "tac",
+  "techno_end",
+  "techno_start",
+  "territory",
+  "time_to_call",
+  "trace_name",
+  "traffic_time",
+  "transfert_duration",
+  "transfert_file_size",
+  "ul_volume",
+  "upload_ok",
+  "url",
+  "video_freez_duration",
+  "video_initialisation_duration",
+  "video_viewing_duration",
+  "zone",
+  "zone_name",
+  "zone_precision"
+ ],
+ "rows": 201563,
+ "rows_without_geometry": 0,
+ "rows_per_file": {
+  "2026_T3_crowd_SpeedChecker.csv": 201563
+ },
+ "epsg": 4326,
+ "geometry_from": [
+  "longitude_start",
+  "latitude_start"
+ ],
+ "file": {
+  "path": "crowdsourcing-measurements/crowdsourcing-measurements.parquet",
+  "size": 1984266,
+  "checksum": "12205e10ffa4d436faee25ab75d8ba801068a0f951ded04899690ef2c77462259ce9"
+ },
+ "columns": [
+  {
+   "name": "bitrate_dl",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "bitrate_ul",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "latitude_start",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "longitude_start",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "mcc_start",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "mnc_start",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "operator",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "protocole",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "terminal",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "source_file",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "geometry",
+   "type": "GEOMETRY('OGC:CRS84')"
+  }
+ ],
+ "geometry_types": [
+  "POINT"
+ ],
+ "bbox_native": [
+  -5.12,
+  41.39,
+  9.56,
+  51.08
+ ],
+ "bbox": [
+  -5.12,
+  41.39,
+  9.56,
+  51.08
+ ],
+ "invalid_geometries": 0,
+ "profiles": {
+  "protocole": [
+   [
+    "DOWNLOAD",
+    101239
+   ],
+   [
+    "UPLOAD",
+    100324
+   ]
+  ],
+  "operator": [
+   [
+    "Orange",
+    69392
+   ],
+   [
+    "SFR",
+    46116
+   ],
+   [
+    "Bouygues",
+    43535
+   ],
+   [
+    "Free",
+    42520
+   ]
+  ],
+  "source_file": [
+   [
+    "2026_T3_crowd_SpeedChecker.csv",
+    201563
+   ]
+  ]
+ },
+ "pmtiles": {
+  "minzoom": 0,
+  "maxzoom": 12,
+  "center_zoom": 5,
+  "center": [
+   2.5,
+   46.6
+  ],
+  "layers": [
+   "crowdsourcing-measurements"
+  ],
+  "fields": {
+   "crowdsourcing-measurements": [
+    "bitrate_dl",
+    "bitrate_ul",
+    "operator",
+    "protocole"
+   ]
+  },
+  "path": "crowdsourcing-measurements/crowdsourcing-measurements.pmtiles",
+  "size": 19880104,
+  "checksum": "12205ce5e67748767c1650717198c7b45b797635ef9a1e5e5056bcf17e7b5bf27b6b",
+  "tippecanoe": [
+   "-z12",
+   "-r1",
+   "--drop-densest-as-needed",
+   "--extend-zooms-if-still-dropping"
+  ],
+  "attributes": [
+   "operator",
+   "protocole",
+   "bitrate_dl",
+   "bitrate_ul"
+  ]
+ },
+ "built": "2026-12-25T23:44:34Z"
+}

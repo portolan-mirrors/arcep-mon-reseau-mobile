@@ -1,0 +1,757 @@
+{
+ "collection": "qos-measurements",
+ "kind": "points",
+ "sources": [
+  {
+   "key": "mobile/mesures_qualite_arcep/2026/Metropole/2026_QoS_Metropole_data_habitations.csv",
+   "size": 99741328,
+   "etag": "823d62654f4dc4fa06eecf67f4442126",
+   "last_modified": "2026-11-18T07:05:15.000Z",
+   "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/mesures_qualite_arcep/2026/Metropole/2026_QoS_Metropole_data_habitations.csv",
+   "page_url": "https://data.arcep.fr/mobile/mesures_qualite_arcep/2026/Metropole/2026_QoS_Metropole_data_habitations.csv",
+   "vintage": "2026"
+  },
+  {
+   "key": "mobile/mesures_qualite_arcep/2026/Metropole/2026_QoS_Metropole_data_transports.csv",
+   "size": 251070598,
+   "etag": "35f8dcaed635ae59a419b9bdf11a9319-48",
+   "last_modified": "2026-11-18T07:05:22.000Z",
+   "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/mesures_qualite_arcep/2026/Metropole/2026_QoS_Metropole_data_transports.csv",
+   "page_url": "https://data.arcep.fr/mobile/mesures_qualite_arcep/2026/Metropole/2026_QoS_Metropole_data_transports.csv",
+   "vintage": "2026"
+  },
+  {
+   "key": "mobile/mesures_qualite_arcep/2026/Metropole/2026_QoS_Metropole_voix_habitations.csv",
+   "size": 69916915,
+   "etag": "5a9fc2093ee888c44f37b896212a726e",
+   "last_modified": "2026-11-18T07:05:12.000Z",
+   "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/mesures_qualite_arcep/2026/Metropole/2026_QoS_Metropole_voix_habitations.csv",
+   "page_url": "https://data.arcep.fr/mobile/mesures_qualite_arcep/2026/Metropole/2026_QoS_Metropole_voix_habitations.csv",
+   "vintage": "2026"
+  },
+  {
+   "key": "mobile/mesures_qualite_arcep/2026/Metropole/2026_QoS_Metropole_voix_transports.csv",
+   "size": 86189556,
+   "etag": "8719b81ca54ef0f25b17c0f8b7b14151",
+   "last_modified": "2026-11-18T07:05:14.000Z",
+   "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/mesures_qualite_arcep/2026/Metropole/2026_QoS_Metropole_voix_transports.csv",
+   "page_url": "https://data.arcep.fr/mobile/mesures_qualite_arcep/2026/Metropole/2026_QoS_Metropole_voix_transports.csv",
+   "vintage": "2026"
+  },
+  {
+   "key": "mobile/mesures_qualite_arcep/2026/Outremer/2026_QoS_Outremer_data_habitations.csv",
+   "size": 101903276,
+   "etag": "32f0455858b7f4092226b3f5a0071bb8",
+   "last_modified": "2026-12-17T17:10:14.000Z",
+   "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/mesures_qualite_arcep/2026/Outremer/2026_QoS_Outremer_data_habitations.csv",
+   "page_url": "https://data.arcep.fr/mobile/mesures_qualite_arcep/2026/Outremer/2026_QoS_Outremer_data_habitations.csv",
+   "vintage": "2026"
+  },
+  {
+   "key": "mobile/mesures_qualite_arcep/2026/Outremer/2026_QoS_Outremer_data_transports.csv",
+   "size": 140858237,
+   "etag": "f5eb684c23ea78449ec6368df08fd231",
+   "last_modified": "2026-12-17T17:10:13.000Z",
+   "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/mesures_qualite_arcep/2026/Outremer/2026_QoS_Outremer_data_transports.csv",
+   "page_url": "https://data.arcep.fr/mobile/mesures_qualite_arcep/2026/Outremer/2026_QoS_Outremer_data_transports.csv",
+   "vintage": "2026"
+  },
+  {
+   "key": "mobile/mesures_qualite_arcep/2026/Outremer/2026_QoS_Outremer_voix_habitations.csv",
+   "size": 34002599,
+   "etag": "a4f5399676e662e8822e8a44be14ed59",
+   "last_modified": "2026-12-17T17:10:12.000Z",
+   "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/mesures_qualite_arcep/2026/Outremer/2026_QoS_Outremer_voix_habitations.csv",
+   "page_url": "https://data.arcep.fr/mobile/mesures_qualite_arcep/2026/Outremer/2026_QoS_Outremer_voix_habitations.csv",
+   "vintage": "2026"
+  },
+  {
+   "key": "mobile/mesures_qualite_arcep/2026/Outremer/2026_QoS_Outremer_voix_transports.csv",
+   "size": 34002599,
+   "etag": "a4f5399676e662e8822e8a44be14ed59",
+   "last_modified": "2026-12-17T17:10:13.000Z",
+   "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/mesures_qualite_arcep/2026/Outremer/2026_QoS_Outremer_voix_transports.csv",
+   "page_url": "https://data.arcep.fr/mobile/mesures_qualite_arcep/2026/Outremer/2026_QoS_Outremer_voix_transports.csv",
+   "vintage": "2026"
+  }
+ ],
+ "duplicates_skipped": [
+  {
+   "key": "mobile/mesures_qualite_arcep/2026/Outremer/2026_QoS_Outremer_voix_transports.csv",
+   "same_as": "mobile/mesures_qualite_arcep/2026/Outremer/2026_QoS_Outremer_voix_habitations.csv"
+  }
+ ],
+ "empty_columns_dropped": [
+  "call_number",
+  "descoping",
+  "descoping_reason",
+  "id_sending_terminal",
+  "traffic_time",
+  "ping_result"
+ ],
+ "rows": 2240588,
+ "rows_without_geometry": 3,
+ "rows_per_file": {
+  "2026_QoS_Metropole_data_habitations.csv": 338823,
+  "2026_QoS_Metropole_data_transports.csv": 917647,
+  "2026_QoS_Metropole_voix_habitations.csv": 222624,
+  "2026_QoS_Metropole_voix_transports.csv": 278320,
+  "2026_QoS_Outremer_data_habitations.csv": 175058,
+  "2026_QoS_Outremer_data_transports.csv": 257214,
+  "2026_QoS_Outremer_voix_habitations.csv": 50902
+ },
+ "epsg": 4326,
+ "geometry_from": [
+  "longitude_start",
+  "latitude_start"
+ ],
+ "file": {
+  "path": "qos-measurements/qos-measurements.parquet",
+  "size": 72276690,
+  "checksum": "1220682df96bd1a2f5d92a137aff7b28034844d26044d2c1798ed8e17756f5e6a39c"
+ },
+ "columns": [
+  {
+   "name": "acess_duration",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "average_mos_couple",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "axis",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "axis_name",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "axis_precision",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "band_serving",
+   "type": "BIGINT"
+  },
+  {
+   "name": "band_start",
+   "type": "BIGINT"
+  },
+  {
+   "name": "bitrate_dl",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "bitrate_ul",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "call_direction",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "call_setup_time_to_alerting",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "call_type",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "cell_id",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "crspa",
+   "type": "BIGINT"
+  },
+  {
+   "name": "date_end",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "date_start",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "date_time_end",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "date_time_start",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "detail",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "dialed_number",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "dl_superior_3mbps",
+   "type": "BIGINT"
+  },
+  {
+   "name": "dl_volume",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "download_ok",
+   "type": "BIGINT"
+  },
+  {
+   "name": "ec_n0",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "helicopter_measure",
+   "type": "BIGINT"
+  },
+  {
+   "name": "hour_end",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "hour_start",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "id_measure",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "imei",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "imsi",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "insee_com",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "insee_dep",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "intra_inter_op_couple",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "lac",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "latency_result",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "latitude_end",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "latitude_start",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "list_mos",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "loaded_in_less_10_secondes",
+   "type": "BIGINT"
+  },
+  {
+   "name": "loaded_in_less_5_secondes",
+   "type": "BIGINT"
+  },
+  {
+   "name": "longitude_end",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "longitude_start",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "mcc_end",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "mcc_start",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "min_mos",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "min_mos_couple",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "mnc_end",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "mnc_start",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "mos_average",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "nom_com",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "nom_dep",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "nom_reg",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "operating_system",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "operating_system_version",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "operator",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "operator_called",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "operator_calling",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "operator_identical",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "pci",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "protocole",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "quality_correct",
+   "type": "BIGINT"
+  },
+  {
+   "name": "quality_perfect",
+   "type": "BIGINT"
+  },
+  {
+   "name": "real_communiation_time",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "reason_of_failed",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "result",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "rscp",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "rsrp",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "rsrq",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "rx_lev",
+   "type": "BIGINT"
+  },
+  {
+   "name": "rx_level",
+   "type": "BIGINT"
+  },
+  {
+   "name": "rx_qual",
+   "type": "BIGINT"
+  },
+  {
+   "name": "situation",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "sms_content",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "sms_delai",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "sms_reception_date_time",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "sms_sending_date_time",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "sms_sending_number",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "sms_success",
+   "type": "BIGINT"
+  },
+  {
+   "name": "tac",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "techno_end",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "techno_start",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "terminal",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "territory",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "time_to_call",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "trace_name",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "transfert_duration",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "transfert_file_size",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "ul_volume",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "upload_ok",
+   "type": "BIGINT"
+  },
+  {
+   "name": "url",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "video_freez_duration",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "video_initialisation_duration",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "video_viewing_duration",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "zone",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "zone_name",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "zone_precision",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "source_file",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "geometry",
+   "type": "GEOMETRY('OGC:CRS84')"
+  }
+ ],
+ "geometry_types": [
+  "POINT"
+ ],
+ "bbox_native": [
+  -63.152,
+  -21.383,
+  55.827,
+  51.113
+ ],
+ "bbox": [
+  -63.151558,
+  -21.382534,
+  55.826839,
+  51.1133
+ ],
+ "invalid_geometries": 0,
+ "profiles": {
+  "protocole": [
+   [
+    "WEB",
+    1528814
+   ],
+   [
+    "SMS",
+    267360
+   ],
+   [
+    "VOIX",
+    265364
+   ],
+   [
+    "DOWNLOAD",
+    53672
+   ],
+   [
+    "STREAM",
+    52732
+   ],
+   [
+    "UPLOAD",
+    36620
+   ],
+   [
+    "OTT",
+    19122
+   ],
+   [
+    "LATENCY",
+    16904
+   ]
+  ],
+  "operator": [
+   [
+    "Orange",
+    560580
+   ],
+   [
+    "Free",
+    548963
+   ],
+   [
+    "SFR",
+    499497
+   ],
+   [
+    "Bouygues",
+    438958
+   ],
+   [
+    "Digicel",
+    80243
+   ],
+   [
+    "SRR",
+    40543
+   ],
+   [
+    "Zeop",
+    29365
+   ],
+   [
+    "Dauphin",
+    20056
+   ],
+   [
+    "UTS",
+    11205
+   ],
+   [
+    "Only",
+    11178
+   ]
+  ],
+  "situation": [
+   [
+    "INCAR",
+    832304
+   ],
+   [
+    "INTRAIN",
+    779798
+   ],
+   [
+    "OUTDOOR",
+    426482
+   ],
+   [
+    "INDOOR",
+    202004
+   ]
+  ],
+  "techno_start": [
+   [
+    null,
+    1418618
+   ],
+   [
+    "4G",
+    461857
+   ],
+   [
+    "5G",
+    340229
+   ],
+   [
+    "3G",
+    19159
+   ],
+   [
+    "2G",
+    725
+   ]
+  ],
+  "territory": [
+   [
+    "METROPOLE",
+    1757414
+   ],
+   [
+    "LA REUNION",
+    117457
+   ],
+   [
+    "MARTINIQUE",
+    87659
+   ],
+   [
+    "GUADELOUPE",
+    79880
+   ],
+   [
+    "GUYANE",
+    73212
+   ],
+   [
+    "SAINT-MARTIN",
+    56025
+   ],
+   [
+    "SAINT-BARTHELEMY",
+    35404
+   ],
+   [
+    "MAYOTTE",
+    33534
+   ],
+   [
+    null,
+    3
+   ]
+  ],
+  "source_file": [
+   [
+    "2026_QoS_Metropole_data_transports.csv",
+    917647
+   ],
+   [
+    "2026_QoS_Metropole_data_habitations.csv",
+    338823
+   ],
+   [
+    "2026_QoS_Metropole_voix_transports.csv",
+    278320
+   ],
+   [
+    "2026_QoS_Outremer_data_transports.csv",
+    257214
+   ],
+   [
+    "2026_QoS_Metropole_voix_habitations.csv",
+    222624
+   ],
+   [
+    "2026_QoS_Outremer_data_habitations.csv",
+    175058
+   ],
+   [
+    "2026_QoS_Outremer_voix_habitations.csv",
+    50902
+   ]
+  ]
+ },
+ "date_range": [
+  "2026-05-04",
+  "2026-10-02"
+ ],
+ "pmtiles": {
+  "minzoom": 0,
+  "maxzoom": 12,
+  "center_zoom": 5,
+  "center": [
+   2.5,
+   46.6
+  ],
+  "layers": [
+   "qos-measurements"
+  ],
+  "fields": {
+   "qos-measurements": [
+    "bitrate_dl",
+    "bitrate_ul",
+    "operator",
+    "protocole",
+    "result",
+    "situation",
+    "source_file",
+    "techno_start"
+   ]
+  },
+  "path": "qos-measurements/qos-measurements.pmtiles",
+  "size": 44648219,
+  "checksum": "12201c138d1dd8a0f8c9a79f1928b2046bf6f803576da3d595d0a79040e0b6d94cea",
+  "tippecanoe": [
+   "-z12",
+   "-r1",
+   "--drop-densest-as-needed",
+   "--extend-zooms-if-still-dropping"
+  ],
+  "attributes": [
+   "operator",
+   "protocole",
+   "situation",
+   "techno_start",
+   "result",
+   "bitrate_dl",
+   "bitrate_ul",
+   "source_file"
+  ]
+ },
+ "built": "2026-12-25T23:44:07Z"
+}

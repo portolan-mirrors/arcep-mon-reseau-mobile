@@ -1,0 +1,524 @@
+{
+ "collection": "mobile-sites",
+ "kind": "points",
+ "sources": [
+  {
+   "key": "mobile/sites/2026_T3/2026_T3_sites_5G_historique_comptage.csv",
+   "size": 842595,
+   "etag": "2b00c1997570558edaec9c83256f3dde",
+   "last_modified": "2026-12-17T17:00:36.000Z",
+   "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/sites/2026_T3/2026_T3_sites_5G_historique_comptage.csv",
+   "page_url": "https://data.arcep.fr/mobile/sites/2026_T3/2026_T3_sites_5G_historique_comptage.csv",
+   "vintage": "2026_T3"
+  },
+  {
+   "key": "mobile/sites/2026_T3/2026_T3_sites_Metropole.csv",
+   "size": 20586387,
+   "etag": "aced45ee38cb8c468c6491965e614250",
+   "last_modified": "2026-12-17T17:00:37.000Z",
+   "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/sites/2026_T3/2026_T3_sites_Metropole.csv",
+   "page_url": "https://data.arcep.fr/mobile/sites/2026_T3/2026_T3_sites_Metropole.csv",
+   "vintage": "2026_T3"
+  },
+  {
+   "key": "mobile/sites/2026_T3/2026_T3_sites_Outremer.csv",
+   "size": 503123,
+   "etag": "ff79489f109302186559f7fbf81e6f83",
+   "last_modified": "2026-12-17T17:00:36.000Z",
+   "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/sites/2026_T3/2026_T3_sites_Outremer.csv",
+   "page_url": "https://data.arcep.fr/mobile/sites/2026_T3/2026_T3_sites_Outremer.csv",
+   "vintage": "2026_T3"
+  }
+ ],
+ "duplicates_skipped": [],
+ "empty_columns_dropped": [],
+ "rows": 130216,
+ "rows_without_geometry": 0,
+ "rows_per_file": {
+  "2026_T3_sites_Metropole.csv": 126692,
+  "2026_T3_sites_Outremer.csv": 3524
+ },
+ "epsg": 4326,
+ "geometry_from": [
+  "longitude",
+  "latitude"
+ ],
+ "file": {
+  "path": "mobile-sites/mobile-sites.parquet",
+  "size": 4531117,
+  "checksum": "1220edb1d69c12dcaf7f5291274ff29226ef6c788415e7efd937fe99a16805314103"
+ },
+ "columns": [
+  {
+   "name": "code_op",
+   "type": "BIGINT"
+  },
+  {
+   "name": "nom_op",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "num_site",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "id_site_partage",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "id_station_anfr",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "x",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "y",
+   "type": "DOUBLE"
+  },
+  {
+   "name": "nom_reg",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "nom_dep",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "insee_dep",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "nom_com",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "insee_com",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "site_2g",
+   "type": "BIGINT"
+  },
+  {
+   "name": "site_3g",
+   "type": "BIGINT"
+  },
+  {
+   "name": "site_4g",
+   "type": "BIGINT"
+  },
+  {
+   "name": "site_5g",
+   "type": "BIGINT"
+  },
+  {
+   "name": "mes_4g_trim",
+   "type": "BIGINT"
+  },
+  {
+   "name": "site_ZB",
+   "type": "BIGINT"
+  },
+  {
+   "name": "site_DCC",
+   "type": "BIGINT"
+  },
+  {
+   "name": "site_strategique",
+   "type": "BIGINT"
+  },
+  {
+   "name": "site_capa_240mbps",
+   "type": "BIGINT"
+  },
+  {
+   "name": "date_ouverturecommerciale_5g",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "site_5g_700_m_hz",
+   "type": "BIGINT"
+  },
+  {
+   "name": "site_5g_800_m_hz",
+   "type": "BIGINT"
+  },
+  {
+   "name": "site_5g_1800_m_hz",
+   "type": "BIGINT"
+  },
+  {
+   "name": "site_5g_2100_m_hz",
+   "type": "BIGINT"
+  },
+  {
+   "name": "site_5g_3500_m_hz",
+   "type": "BIGINT"
+  },
+  {
+   "name": "source_file",
+   "type": "VARCHAR"
+  },
+  {
+   "name": "xy_epsg",
+   "type": "INTEGER"
+  },
+  {
+   "name": "geometry",
+   "type": "GEOMETRY('OGC:CRS84')"
+  }
+ ],
+ "geometry_types": [
+  "POINT"
+ ],
+ "bbox_native": [
+  -63.152,
+  -21.382,
+  55.829,
+  51.08
+ ],
+ "bbox": [
+  -63.1516,
+  -21.38172,
+  55.82909,
+  51.08034
+ ],
+ "invalid_geometries": 0,
+ "profiles": {
+  "nom_op": [
+   [
+    "Orange",
+    33495
+   ],
+   [
+    "Bouygues Telecom",
+    31485
+   ],
+   [
+    "Free Mobile",
+    31221
+   ],
+   [
+    "SFR",
+    30925
+   ],
+   [
+    "Orange Caraïbe",
+    589
+   ],
+   [
+    "Outremer Telecom",
+    508
+   ],
+   [
+    "SRR",
+    458
+   ],
+   [
+    "Digicel",
+    455
+   ],
+   [
+    "Free Caraïbe",
+    437
+   ],
+   [
+    "Telco-OI",
+    336
+   ],
+   [
+    "Zeop Mobile",
+    273
+   ],
+   [
+    "Dauphin Telecom",
+    25
+   ],
+   [
+    "UTS",
+    9
+   ]
+  ],
+  "code_op": [
+   [
+    20801,
+    33061
+   ],
+   [
+    20820,
+    31485
+   ],
+   [
+    20815,
+    31221
+   ],
+   [
+    20810,
+    30925
+   ],
+   [
+    34001,
+    589
+   ],
+   [
+    34002,
+    508
+   ],
+   [
+    64710,
+    458
+   ],
+   [
+    34020,
+    455
+   ],
+   [
+    34004,
+    437
+   ],
+   [
+    64700,
+    434
+   ],
+   [
+    64703,
+    281
+   ],
+   [
+    64704,
+    273
+   ],
+   [
+    64702,
+    55
+   ],
+   [
+    34008,
+    25
+   ],
+   [
+    34003,
+    9
+   ]
+  ],
+  "site_5g": [
+   [
+    1,
+    80086
+   ],
+   [
+    0,
+    50130
+   ]
+  ],
+  "site_4g": [
+   [
+    1,
+    130124
+   ],
+   [
+    0,
+    92
+   ]
+  ],
+  "site_3g": [
+   [
+    1,
+    98500
+   ],
+   [
+    0,
+    31716
+   ]
+  ],
+  "site_2g": [
+   [
+    0,
+    73405
+   ],
+   [
+    1,
+    56811
+   ]
+  ],
+  "source_file": [
+   [
+    "2026_T3_sites_Metropole.csv",
+    126692
+   ],
+   [
+    "2026_T3_sites_Outremer.csv",
+    3524
+   ]
+  ]
+ },
+ "counts_5g": {
+  "source": {
+   "key": "mobile/sites/2026_T3/2026_T3_sites_5G_historique_comptage.csv",
+   "size": 842595,
+   "etag": "2b00c1997570558edaec9c83256f3dde",
+   "last_modified": "2026-12-17T17:00:36.000Z",
+   "url": "https://arcep.s3.rbx.io.cloud.ovh.net/mobile/sites/2026_T3/2026_T3_sites_5G_historique_comptage.csv",
+   "page_url": "https://data.arcep.fr/mobile/sites/2026_T3/2026_T3_sites_5G_historique_comptage.csv",
+   "vintage": "2026_T3"
+  },
+  "rows": 13835,
+  "file": {
+   "path": "mobile-sites/sites-5g-counts.parquet",
+   "size": 63154,
+   "checksum": "12203356e226b41363b7db7225945d8eba5f2c165134da02f7229532a7e6db6e5973"
+  },
+  "columns": [
+   {
+    "name": "NIVGEO",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "CODGEO",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "LIBGEO",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "nom_operateur",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "date",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "nb_sites5G_freq_700_MHz",
+    "type": "BIGINT"
+   },
+   {
+    "name": "nb_sites5G_freq_2100_MHz",
+    "type": "BIGINT"
+   },
+   {
+    "name": "nb_sites5G_freq_3500_MHz",
+    "type": "BIGINT"
+   },
+   {
+    "name": "nb_sites5G_total",
+    "type": "BIGINT"
+   }
+  ],
+  "profiles": {
+   "NIVGEO": [
+    [
+     "DEP",
+     11478
+    ],
+    [
+     "REG",
+     1850
+    ],
+    [
+     "ZONE",
+     268
+    ],
+    [
+     "FRNAT",
+     239
+    ]
+   ],
+   "nom_operateur": [
+    [
+     "Orange",
+     3318
+    ],
+    [
+     "Bouygues Telecom",
+     3219
+    ],
+    [
+     "Free Mobile",
+     3219
+    ],
+    [
+     "SFR",
+     3219
+    ],
+    [
+     "Orange Caraïbe",
+     348
+    ],
+    [
+     "Outremer Telecom",
+     232
+    ],
+    [
+     "SRR",
+     128
+    ],
+    [
+     "Telco-OI",
+     124
+    ],
+    [
+     "Zeop Mobile",
+     20
+    ],
+    [
+     "Dauphin Telecom",
+     8
+    ]
+   ]
+  },
+  "date_range": [
+   "2020-11-30",
+   "2026-09-30"
+  ]
+ },
+ "pmtiles": {
+  "minzoom": 0,
+  "maxzoom": 12,
+  "center_zoom": 5,
+  "center": [
+   2.5,
+   46.6
+  ],
+  "layers": [
+   "mobile-sites"
+  ],
+  "fields": {
+   "mobile-sites": [
+    "code_op",
+    "date_ouverturecommerciale_5g",
+    "nom_com",
+    "nom_op",
+    "num_site",
+    "site_2g",
+    "site_3g",
+    "site_4g",
+    "site_5g"
+   ]
+  },
+  "path": "mobile-sites/mobile-sites.pmtiles",
+  "size": 23681466,
+  "checksum": "1220e1a6b85eae255e454c70772987ad2aba0cc1a01e9a06b41970e6beec69bd0138",
+  "tippecanoe": [
+   "-z12",
+   "-r1",
+   "--drop-densest-as-needed",
+   "--extend-zooms-if-still-dropping"
+  ],
+  "attributes": [
+   "code_op",
+   "nom_op",
+   "num_site",
+   "nom_com",
+   "site_2g",
+   "site_3g",
+   "site_4g",
+   "site_5g",
+   "date_ouverturecommerciale_5g"
+  ]
+ },
+ "built": "2026-12-25T23:41:12Z"
+}

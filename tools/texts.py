@@ -209,17 +209,16 @@ _COV = {
                          "Where a 4G network should carry mobile data, by operator and, in "
                          "metropolitan France, level."),
     "coverage-5g-data": ("5G data", "5G data",
-                         "Where a 5G network should carry mobile data, by operator: the newest "
-                         "maps ARCEP holds (metropolitan France 2025 T4, La Réunion and Mayotte "
-                         "2026 T2); no levels."),
+                         "Where a 5G network should carry mobile data, by operator, in the "
+                         "territories ARCEP has 5G maps for; no levels."),
 }
 
 for cid, (label, fr, summary) in _COV.items():
     notes = [
-        "Operator names in `operateur_nom` come from ARCEP's operator table; see the known "
-        "issues for the codes the table does not list.",
-        "Values are unchanged except that empty strings are NULL (the 3G and overseas maps "
-        "leave `niveau` empty).",
+        "Operator names in `operateur_nom` come from ARCEP's operator table in "
+        "documentation_couverture.md, except for the codes noted below.",
+        "Values are unchanged except that empty strings are NULL (a map with no coverage "
+        "levels leaves `niveau` empty).",
     ]
     limits = list(_COV_LIMITS)
     if cid == "coverage-2g-voice":
@@ -234,15 +233,9 @@ for cid, (label, fr, summary) in _COV.items():
     if cid == "coverage-5g-data":
         limits.append(("Les cartes 5G ne sont actuellement pas mises à disposition.", DOCS["COUV"]))
         notes.append("ARCEP's documentation says the 5G maps are not published, yet ARCEP's "
-                     "store holds them: the four metropolitan operators' maps in the 2025 T4 "
-                     "folder, and three overseas maps in the 2026 T2 folder (Orange in La "
-                     "Réunion and Mayotte, Zeop in La Réunion). No newer metropolitan 5G maps "
-                     "exist, so the collection mixes the two vintages; each item's datetime "
-                     "and `date` column give its own. The Zeop map gives operator code 64740 "
-                     "where every other Zeop map gives 64704.")
-    if cid in ("coverage-2g3g-voice", "coverage-3g-data", "coverage-4g-data"):
-        notes.append("The UTS maps (Saint-Martin) give operator code 34003; ARCEP's coverage "
-                     "table lists UTS as 34012, its QoS table as 34003.")
+                     "store holds 5G maps for the territories listed under Contents. ARCEP "
+                     "refreshes each territory on its own schedule, so the items can hold "
+                     "different vintages; each item's datetime and `date` column give its own.")
     TEXTS[cid] = {
         "title": f"Theoretical {label} coverage (couverture théorique {fr})",
         "summary": summary,
@@ -255,3 +248,17 @@ for cid, (label, fr, summary) in _COV.items():
         "mirror_notes": notes,
         "keywords": ["mobile coverage", label, "coverage map", "operators"],
     }
+
+
+# Operator codes in the coverage maps that ARCEP's coverage operator table
+# (documentation_couverture.md) does not list as the map gives them.
+# tools/make_catalog.py adds a note for each code a collection's data holds.
+CODE_NOTES = {
+    64704: ("Code 64704 (Zeop Mobile, La Réunion) is not in ARCEP's coverage operator table; "
+            "its name comes from `nom_op` in ARCEP's overseas sites file, which gives the same "
+            "code."),
+    64740: ("Code 64740 is as the Zeop 5G map gives it; every other Zeop map gives 64704. The "
+            "name Zeop Mobile follows the map's `operateur_commercial`."),
+    34003: ("Code 34003 (UTS, Saint-Martin) is as the maps give it; ARCEP's coverage operator "
+            "table lists UTS as 34012, its QoS table as 34003."),
+}
