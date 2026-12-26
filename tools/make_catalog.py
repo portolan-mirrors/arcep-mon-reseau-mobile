@@ -44,6 +44,7 @@ SCHEMA = "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
 FILE_EXT = "https://stac-extensions.github.io/file/v2.1.0/schema.json"
 TABLE_EXT = "https://stac-extensions.github.io/table/v1.2.0/schema.json"
 PROJ_EXT = "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+WEBMAP_EXT = "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
 LICENCE_URL = "https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf"
 LICENCE_TITLE = "Licence Ouverte / Open Licence (Etalab, version 1.0)"
 ARCEP = "https://www.arcep.fr/"
@@ -400,7 +401,7 @@ def build_points_collection(cid: str, rep: dict) -> dict:
     coll = {
         "type": "Collection",
         "stac_version": "1.1.0",
-        "stac_extensions": [SCHEMA, FILE_EXT, TABLE_EXT, PROJ_EXT],
+        "stac_extensions": [SCHEMA, FILE_EXT, TABLE_EXT, PROJ_EXT, WEBMAP_EXT],
         "id": cid,
         "title": title,
         "description": description(cid, rep, vintages),
@@ -525,7 +526,7 @@ def build_coverage_collection(cid: str, rep: dict, data_dir: Path | None) -> dic
     coll = {
         "type": "Collection",
         "stac_version": "1.1.0",
-        "stac_extensions": [SCHEMA, FILE_EXT, TABLE_EXT, PROJ_EXT],
+        "stac_extensions": [SCHEMA, FILE_EXT, TABLE_EXT, PROJ_EXT, WEBMAP_EXT],
         "id": cid,
         "title": title,
         "description": description(cid, rep, vintages),
