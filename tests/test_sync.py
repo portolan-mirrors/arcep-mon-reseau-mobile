@@ -83,7 +83,12 @@ for cid in spec.COLLECTION_IDS:
     srcs = ([s for it in rep["items"].values() for s in it["sources"]]
             if rep["kind"] == "coverage" else rep["sources"])
     built = sorted((s["key"], s["etag"], s["size"]) for s in srcs)
-    built += [(d["key"], d["etag"], d["size"]) for d in rep.get("duplicates_skipped", [])]
+    # sources lists every upstream file, a skipped byte-duplicate included;
+    # the duplicate and the file it repeats must share an ETag there.
+    etags = {s["key"]: s["etag"] for s in srcs}
+    for d in rep.get("duplicates_skipped", []):
+        check(d["key"] in etags and etags.get(d["key"]) == etags.get(d["same_as"]),
+              f"{cid}: skipped duplicate {d['key']} has the ETag of {d['same_as']}")
     check(sorted(built) == sorted(map(tuple, state[cid])),
           f"{cid}: the build report was built from the files upstream.json records")
 
