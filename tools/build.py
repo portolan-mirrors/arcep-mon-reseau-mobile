@@ -103,8 +103,17 @@ TIPPECANOE_POINTS = ["-z12", "-r1", "--drop-densest-as-needed", "--extend-zooms-
 # in the Atlantic. The browser opens at the centre, so it is set to
 # metropolitan France at zoom 5.
 CENTER = (2.5, 46.6, 5)
-TIPPECANOE_COVERAGE = ["-z11", "--coalesce-densest-as-needed", "--detect-shared-borders",
-                       "--simplification=4", "--no-tiny-polygon-reduction-at-maximum-zoom"]
+# Coverage tiles in two passes, joined with tile-join. A metropolitan map has
+# 5.6 million polygon parts and 170 million vertices, and tippecanoe builds
+# each low-zoom tile on one thread, so tiling it whole ran for hours. Zooms
+# 0-8 come from the parts of at least 1 km2 (about 3 pixels at zoom 8),
+# simplified to 200 m in the source CRS; zooms 9-10 from every part, unchanged.
+# Beyond zoom 10 the map overzooms; the GeoParquet holds full detail.
+LOW_MIN_AREA_M2 = 1_000_000
+LOW_SIMPLIFY_M = 200
+TIPPECANOE_COVERAGE_LOW = ["-Z0", "-z8", "--simplification=4", "--no-tile-size-limit"]
+TIPPECANOE_COVERAGE_HIGH = ["-Z9", "-z10", "--simplification=4", "--no-tile-size-limit",
+                            "--no-tiny-polygon-reduction-at-maximum-zoom"]
 
 
 def run(args, **kw) -> None:
@@ -434,7 +443,8 @@ def build_coverage(cid: str, files: list[upstream.UpstreamFile], raw: Path, out:
         [sorted(spec.OPERATORS.items()), sorted(spec.NIVEAUX.items()),
          sorted(spec.TERRITORIES.items())], default=str).encode()).hexdigest()
     items = {}
-    seqs = []
+    seqs: list[Path] = []
+    lows: list[Path] = []
     for item, ifiles in sorted(by_item.items()):
         terr = spec.coverage_parts(ifiles[0])[1]
         _iid, terr_name, epsg = spec.TERRITORIES[terr]
@@ -458,7 +468,11 @@ def build_coverage(cid: str, files: list[upstream.UpstreamFile], raw: Path, out:
         if rows != sum(v["features"] for v in per_file.values()):
             raise SystemExit(f"{cid}/{item}: row count mismatch")
         seq = work / f"{cid}-{item}.geojsonseq"
-        seqs += export_seq_parts(con, target, epsg, COVERAGE_TILE_ATTRS + ["dept"], seq)
+        seqs += export_seq_parts(con, target, epsg, COVERAGE_TILE_ATTRS, seq, explode=True)
+        low = work / f"{cid}-{item}.low.geojsonseq"
+        export_seq(con, target, epsg, COVERAGE_TILE_ATTRS, low, explode=True,
+                   min_area=LOW_MIN_AREA_M2, simplify=LOW_SIMPLIFY_M)
+        lows.append(low)
         items[item] = {
             "territory": terr, "territory_name": terr_name, "epsg": epsg,
             "sources": [src_entry(f) for f in ifiles],
@@ -469,10 +483,14 @@ def build_coverage(cid: str, files: list[upstream.UpstreamFile], raw: Path, out:
         }
         print(f"{cid}/{item}: {rows} features from {len(ifiles)} files", flush=True)
     pm = cdir / f"{cid}.pmtiles"
-    run(["tippecanoe", "-o", pm, "--force", "-Z0", "-P", "--quiet", "-l", "coverage",
-         *TIPPECANOE_COVERAGE, *seqs])
-    for s in seqs:
-        s.unlink()
+    pm_low, pm_high = work / f"{cid}.low.pmtiles", work / f"{cid}.high.pmtiles"
+    run(["tippecanoe", "-o", pm_low, "--force", "-P", "--quiet", "-l", "coverage",
+         *TIPPECANOE_COVERAGE_LOW, *[p for p in lows if p.stat().st_size]])
+    run(["tippecanoe", "-o", pm_high, "--force", "-P", "--quiet", "-l", "coverage",
+         *TIPPECANOE_COVERAGE_HIGH, *[p for p in seqs if p.stat().st_size]])
+    run(["tile-join", "-o", pm, "--force", "--quiet", "--no-tile-size-limit", pm_low, pm_high])
+    for p in [*seqs, *lows, pm_low, pm_high]:
+        p.unlink()
     if "metropole" in items:
         set_center(pm, *CENTER)
     else:
@@ -480,14 +498,17 @@ def build_coverage(cid: str, files: list[upstream.UpstreamFile], raw: Path, out:
         set_center(pm, (b[0] + b[2]) / 2, (b[1] + b[3]) / 2, 9)
     return {"collection": cid, "kind": "coverage", "items": items,
             "pmtiles": {**pmtiles_meta(pm), **file_entry(pm, out),
-                        "tippecanoe": TIPPECANOE_COVERAGE}}
+                        "tippecanoe": {"low": TIPPECANOE_COVERAGE_LOW,
+                                       "high": TIPPECANOE_COVERAGE_HIGH,
+                                       "low_min_area_m2": LOW_MIN_AREA_M2,
+                                       "low_simplify_m": LOW_SIMPLIFY_M}}}
 
 
 # --------------------------------------------------------------------------- shared
 
 
 def export_seq_parts(con, parquet: Path, epsg: int, attrs: list[str], seq: Path,
-                     parts: int | None = None) -> list[Path]:
+                     parts: int | None = None, explode: bool = False) -> list[Path]:
     """export_seq split over several cursors and files (tippecanoe reads them
     all): reprojecting a metropolitan coverage item on one thread takes
     minutes. Each row goes to exactly one part. The number of parts is bounded
@@ -495,28 +516,37 @@ def export_seq_parts(con, parquet: Path, epsg: int, attrs: list[str], seq: Path,
     from concurrent.futures import ThreadPoolExecutor
     parts = parts or parallel_workers(con, str(parquet))
     if parts == 1:
-        export_seq(con, parquet, epsg, attrs, seq)
+        export_seq(con, parquet, epsg, attrs, seq, explode=explode)
         return [seq]
     out = [seq.with_name(f"{seq.stem}-{i:02d}{seq.suffix}") for i in range(parts)]
 
     def one(i: int) -> None:
-        export_seq(con.cursor(), parquet, epsg, attrs, out[i], where=f"r % {parts} = {i}")
+        export_seq(con.cursor(), parquet, epsg, attrs, out[i], where=f"r % {parts} = {i}",
+                   explode=explode)
     with ThreadPoolExecutor(parts) as ex:
         list(ex.map(one, range(parts)))
     return [p for p in out if p.exists()]
 
 
 def export_seq(con, parquet: Path, epsg: int, attrs: list[str], seq: Path,
-               where: str = "true") -> None:
-    """GeoJSON text sequence in WGS 84 for tippecanoe."""
+               where: str = "true", explode: bool = False, min_area: float = 0,
+               simplify: float = 0) -> None:
+    """GeoJSON text sequence in WGS 84 for tippecanoe. With ``explode``, one
+    feature per polygon part; ``min_area`` (m2) and ``simplify`` (m) then apply
+    to each part in the source CRS, which is metric for every coverage item."""
     cols = ", ".join(f'"{a}"' for a in attrs)
-    geom = ("geometry" if epsg == 4326 else
-            f"ST_Transform(geometry, 'EPSG:{epsg}', 'EPSG:4326', always_xy := true)")
     src = (f"read_parquet('{parquet}')" if where == "true" else
            f"(SELECT *, row_number() OVER () AS r FROM read_parquet('{parquet}'))")
+    src = f"(SELECT * FROM {src} WHERE geometry IS NOT NULL AND {where})"
+    if explode:
+        src = f"(SELECT {cols}, UNNEST(ST_Dump(geometry)).geom AS geometry FROM {src})"
+        if min_area:
+            src = f"(SELECT * FROM {src} WHERE ST_Area(geometry) >= {min_area})"
+    g = f"ST_Simplify(geometry, {simplify})" if simplify else "geometry"
+    geom = (g if epsg == 4326 else
+            f"ST_Transform({g}, 'EPSG:{epsg}', 'EPSG:4326', always_xy := true)")
     con.execute(f"""
-        COPY (SELECT {cols}, {geom} AS geometry FROM {src}
-              WHERE geometry IS NOT NULL AND {where})
+        COPY (SELECT {cols}, {geom} AS geometry FROM {src})
         TO '{seq}' (FORMAT gdal, DRIVER 'GeoJSONSeq', LAYER_CREATION_OPTIONS 'RS=NO')""")
 
 
