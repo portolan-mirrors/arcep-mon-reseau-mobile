@@ -205,6 +205,13 @@ def write_items_parquet(item_paths: list[Path], out: Path) -> None:
 # ------------------------------------------------------------------ collections
 
 def style_assets(cid: str, cdir: Path, styles: list[dict], attrib: str) -> dict:
+    # A style no longer generated (an operator whose map ARCEP withdrew) is
+    # removed, so it is neither committed nor published.
+    keep = {st["id"] for st in styles}
+    for f in sorted((cdir / "styles").glob("*.json")):
+        if f.stem not in keep:
+            f.unlink()
+            print(f"removed stale style {cid}/{f.name}")
     out = {}
     for st in styles:
         spath = cdir / "styles" / f"{st['id']}.json"
@@ -242,9 +249,11 @@ def processing_notes(cid: str, rep: dict) -> str:
                  "layer `coverage` with the attributes listed on the asset, in two passes "
                  "joined with tile-join: zooms 0-8 from the polygon parts of at least "
                  f"{tp['low_min_area_m2'] / 1e6:g} km², simplified to {tp['low_simplify_m']} m "
-                 f"(`{' '.join(tp['low'])}`), and zooms 9-10 from every part, unsimplified "
-                 f"(`{' '.join(tp['high'])}`). Smaller parts appear from zoom 9; beyond "
-                 "zoom 10 the map overzooms, and the GeoParquet has full detail.")
+                 f"(`{' '.join(tp['low'])}`), and zooms 9-10 from every part without that "
+                 f"pre-simplification (`{' '.join(tp['high'])}`; tippecanoe still "
+                 "simplifies within each tile and may merge sub-pixel parts at zoom 9). "
+                 "Smaller parts appear from zoom 9; beyond zoom 10 the map overzooms, and "
+                 "the GeoParquet has full detail.")
     else:
         n.append("Listed ARCEP's public object store (the target of data.arcep.fr's redirects) "
                  "and took every file of the newest vintage folder, checked against the "

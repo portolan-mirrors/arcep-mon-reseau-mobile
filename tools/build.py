@@ -107,13 +107,17 @@ CENTER = (2.5, 46.6, 5)
 # 5.6 million polygon parts and 170 million vertices, and tippecanoe builds
 # each low-zoom tile on one thread, so tiling it whole ran for hours. Zooms
 # 0-8 come from the parts of at least 1 km2 (about 3 pixels at zoom 8),
-# simplified to 200 m in the source CRS; zooms 9-10 from every part, unchanged.
-# Beyond zoom 10 the map overzooms; the GeoParquet holds full detail.
+# simplified to 200 m in the source CRS; zooms 9-10 from every part, without
+# that pre-simplification (tippecanoe still simplifies each tile, and may
+# merge parts smaller than a pixel at zoom 9). Beyond zoom 10 the map
+# overzooms; the GeoParquet holds full detail. Neither pass may drop
+# features, so both lift the tile size and feature count limits.
 LOW_MIN_AREA_M2 = 1_000_000
 LOW_SIMPLIFY_M = 200
-TIPPECANOE_COVERAGE_LOW = ["-Z0", "-z8", "--simplification=4", "--no-tile-size-limit"]
+TIPPECANOE_COVERAGE_LOW = ["-Z0", "-z8", "--simplification=4", "--no-tile-size-limit",
+                           "--no-feature-limit"]
 TIPPECANOE_COVERAGE_HIGH = ["-Z9", "-z10", "--simplification=4", "--no-tile-size-limit",
-                            "--no-tiny-polygon-reduction-at-maximum-zoom"]
+                            "--no-feature-limit", "--no-tiny-polygon-reduction-at-maximum-zoom"]
 
 
 def run(args, **kw) -> None:
