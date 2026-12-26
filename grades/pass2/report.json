@@ -17,7 +17,7 @@
   },
   "honesty": {
    "grade": "A",
-   "summary": "Counts, sizes and vintages are generated from build reports or returned by queries; quirks quoted or measured; 0 claim checks failed."
+   "summary": "Counts, sizes and vintages are generated from build reports or returned by queries; 26 claims checked by hand, none wrong; no automated claim checks are defined."
   },
   "documentation": {
    "grade": "A",

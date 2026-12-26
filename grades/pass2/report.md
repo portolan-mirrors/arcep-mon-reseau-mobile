@@ -5,7 +5,7 @@ Only concision is B (generated sibling coverage docs share structure); every oth
 | Area | Grade | Reason |
 |---|---|---|
 | Machine contract | A | rashid 0 errors / 0 warnings |
-| Honesty | A | generated numbers, 0 failed claim checks |
+| Honesty | A | generated numbers; 26 claims checked by hand, none wrong (no automated claim checks defined) |
 | Documentation | A | complete README and AGENTS.md everywhere |
 | Access | A | 39 of 39 blocks run on published URLs |
 | Visuals | A | 11 thumbnails viewed, data-driven styles |
