@@ -30,7 +30,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 import columns  # noqa: E402
 import spec  # noqa: E402
 from styles import coverage_styles, lower_first, point_styles  # noqa: E402
-from texts import CODE_NOTES, DATAGOUV, MRM, TEXTS  # noqa: E402
+from texts import (CODE_NOTES, DATAGOUV, MRM, OVERSEAS_4G_LEVELS_NOTE, ROAMING_NOTE,  # noqa: E402
+                   TEXTS)
 
 CAT = ROOT / "catalog"
 REPORTS = ROOT / "tools" / "reports"
@@ -237,7 +238,7 @@ def processing_notes(cid: str, rep: dict) -> str:
         n.append("Listed ARCEP's public object store (the target of data.arcep.fr's redirects) "
                  "and took the newest vintage of each coverage map; 2G, 2G3G and 3G maps are "
                  "published in T2 and T4, 4G maps every quarter. Each `.gpkg.7z` was checked "
-                 "against the listing's size and MD5 ETag and unpacked with 7-Zip.")
+                 "against the listing's size and ETag (the MD5 for a single-part upload; a multipart upload's ETag, ending in `-N`, is not a file MD5, so those files were checked by size only) and unpacked with 7-Zip.")
         n.append("Every territory's maps (one per operator) were read with DuckDB `ST_Read` "
                  "into one GeoParquet per territory in ARCEP's CRS for that territory (EPSG "
                  "code checked against the GeoPackage SRID), one row per source feature, with "
@@ -257,8 +258,8 @@ def processing_notes(cid: str, rep: dict) -> str:
                  "the GeoParquet has full detail.")
     else:
         n.append("Listed ARCEP's public object store (the target of data.arcep.fr's redirects) "
-                 "and took every file of the newest vintage folder, checked against the "
-                 "listing's size and MD5 ETag.")
+                 "and took every file of the newest vintage folder, checked "
+                 "against the listing's size and ETag (the MD5 for a single-part upload; a multipart upload's ETag, ending in `-N`, is not a file MD5, so those files were checked by size only).")
         n.append("DuckDB read every column as text; a column whose every value is a number "
                  "(point or comma decimal separator) with no leading zero became BIGINT or "
                  "DOUBLE, and code columns (INSEE, MCC/MNC, identifiers, dates) stayed text. "
@@ -285,6 +286,10 @@ def processing_notes(cid: str, rep: dict) -> str:
     return " ".join(n)
 
 
+def _measured_any(profile: list) -> bool:
+    return any(v is not None for v, _n in profile)
+
+
 def known_issues(cid: str, rep: dict | None = None) -> list[str]:
     t = TEXTS[cid]
     out = [f"ARCEP: \"{q}\" ([source]({u}))" for q, u in t["limitations"]] + t["mirror_notes"]
@@ -292,6 +297,21 @@ def known_issues(cid: str, rep: dict | None = None) -> list[str]:
         codes = {v for it in rep["items"].values() for v, _n in it["profiles"]["operateur"]}
         # Each note names its code, so no lead-in is needed.
         out += [note for code, note in CODE_NOTES.items() if code in codes]
+        roam = []
+        for item, it in sorted(rep["items"].items()):
+            com = dict(map(tuple, it["profiles"].get("operateur_commercial") or []))
+            infra = dict(map(tuple, it["profiles"].get("operateur_infra") or []))
+            # Only where every infra value is also a commercial code: the
+            # 2026 T2 Zeop 5G map gives operateur_infra 64740, not a short code.
+            if set(infra) <= set(com):
+                roam += [f"{k} in {item}" for k, n in sorted(com.items())
+                         if n > infra.get(k, 0)]
+        if roam:
+            out.append(ROAMING_NOTE.format(which=", ".join(roam)))
+        overseas = [it for i, it in rep["items"].items() if i != "metropole"]
+        if cid == "coverage-4g-data" and overseas and all(
+                _measured_any(it["profiles"]["niveau"]) for it in overseas):
+            out.append(OVERSEAS_4G_LEVELS_NOTE)
     gone = (rep or {}).get("withdrawn") or []
     if gone:
         out.append("Left out because ARCEP no longer refreshes them (other operators in the "
@@ -662,7 +682,7 @@ def coverage_readme(cid: str, coll: dict, rep: dict, styles: list[dict]) -> str:
 
 ## Data date
 
-Vintage **{', '.join(coll['arcep:vintages'])}**: each map describes the network at the quarter end in its `date` column. Each item's `arcep:sources` lists the ARCEP archives it was built from, with their size, MD5 ETag and last-modified time. The mirror checks ARCEP's files every day; see [How this mirror stays current]({REPO}#how-this-mirror-stays-current).
+Vintage **{', '.join(coll['arcep:vintages'])}**: each map describes the network at the quarter end in its `date` column. Each item's `arcep:sources` lists the ARCEP archives it was built from, with their size, ETag (an MD5 unless it ends in `-N`, a multipart upload) and last-modified time. The mirror checks ARCEP's files every day; see [How this mirror stays current]({REPO}#how-this-mirror-stays-current).
 
 {sources_md(sorted(srcs, key=lambda s: s['key']))}
 

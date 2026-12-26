@@ -63,7 +63,9 @@ SITES = {
                          "Site issu du programme \"France Mobile\""),
     "site_capa_240mbps": ("1 if the site's theoretical maximum capacity is 240 Mbit/s or more (metropolitan file only).",
                           "Site dont la capacité maximum théorique est supérieure ou égale à 240 Mbs"),
-    "date_ouverturecommerciale_5g": ("Date 5G first opened commercially on the site (YYYY-MM-DD, text).",
+    "date_ouverturecommerciale_5g": ("Date 5G first opened commercially on the site (text: an ISO timestamp such as "
+                                     "2025-02-10T00:00:00Z in the metropolitan file, YYYY-MM-DD in the overseas "
+                                     "file; `left(date_ouverturecommerciale_5g, 10)::DATE` reads both).",
                                      "Date de la première ouverture commerciale de la 5G sur le site"),
     "site_5g_700_m_hz": ("1 if the site has 5G in the 700 MHz band.", "Site 5G sur la bande de fréquences 700 Mhz"),
     "site_5g_800_m_hz": ("1 if the site has 5G in the 800 MHz band.", "Site 5G sur la bande de fréquences 800 Mhz"),
@@ -99,7 +101,8 @@ COUNTS = {
 }
 
 COVERAGE = {
-    "operateur": ("Operator code: MCC and MNC concatenated (5 digits).",
+    "operateur": ("Operator code: MCC and MNC concatenated (5 digits). In the 2026 maps it is the "
+                  "network operator (`operateur_infra`), also on roaming rows.",
                   "Concaténation des code MCC et MNC de l'opérateur"),
     "operateur_commercial": ("Short code of the commercial operator (coverage through roaming).",
                              "Abbréviation du nom de l'opérateur commercial (couverture en itinérance)"),
@@ -110,8 +113,8 @@ COVERAGE = {
                "Technologie de la couverture"),
     "usage": ("Usage: voix (voice and SMS) or data.", "Usage de la couverture"),
     "niveau": ("Coverage level: TBC (très bonne couverture, very good), BC (bonne couverture, good), "
-               "CL (couverture limitée, limited). NULL where the map has no levels: 3G data, the overseas "
-               "4G maps, the 5G maps.",
+               "CL (couverture limitée, limited). NULL where the map has no levels: 3G data and the 5G "
+               "maps.",
                "Niveau de qualité de la couverture : couverture limitée, bonne couverture, très bonne couverture"),
     "dept": ("INSEE department code (text). In metropolitan France each feature is one department.",
              "Code INSEE du département"),

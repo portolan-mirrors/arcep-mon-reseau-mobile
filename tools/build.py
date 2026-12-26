@@ -94,7 +94,8 @@ PROFILE = {
 }
 COVERAGE_PROFILE = ["operateur", "operateur_nom", "niveau", "niveau_libelle", "techno", "usage",
                     "date", "dept", "operateur_infra", "operateur_commercial"]
-COVERAGE_TILE_ATTRS = ["operateur", "operateur_nom", "niveau", "niveau_libelle", "date"]
+COVERAGE_TILE_ATTRS = ["operateur", "operateur_nom", "operateur_commercial", "operateur_infra",
+                       "niveau", "niveau_libelle", "date"]
 
 TIPPECANOE_POINTS = ["-z12", "-r1", "--drop-densest-as-needed", "--extend-zooms-if-still-dropping"]
 

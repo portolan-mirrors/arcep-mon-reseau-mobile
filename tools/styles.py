@@ -23,6 +23,12 @@ ATTRIBUTION = "Arcep, Mon réseau mobile"
 # gives them, and the colour each gets wherever operators are compared.
 METRO = [(20801, "Orange France", "#ff7900"), (20810, "SFR", "#d7191c"),
          (20820, "Bouygues Telecom", "#1f78b4"), (20815, "Free Mobile", "#6a3d9a")]
+# Each metropolitan operator's short code in the coverage maps'
+# operateur_commercial and operateur_infra, as the 2026 files give them.
+METRO_SHORT = {20801: "OF", 20810: "SFR0", 20820: "BOUY", 20815: "FREE"}
+# Coverage an operator offers through roaming on another operator's network
+# (operateur_commercial differs from operateur_infra).
+ROAMING_COLOUR = "#737373"
 OTHER_COLOURS = ["#1b9e77", "#a6761d", "#e7298a", "#66a61e", "#e6ab02", "#7570b3",
                  "#17becf", "#8c564b", "#bcbd22", "#525252", "#9e0142"]
 
@@ -86,6 +92,15 @@ def _op_colours(names: list[str]) -> list[tuple[str, str]]:
     return [(n, metro.get(n) or next(others)) for n in names]
 
 
+def _roaming(rep: dict, short: str) -> bool:
+    """True when the metropolitan map has rows where ``short`` is the commercial
+    operator on another operator's network: more commercial rows than own rows."""
+    p = rep["items"]["metropole"]["profiles"]
+    com = dict(map(tuple, p.get("operateur_commercial") or []))
+    infra = dict(map(tuple, p.get("operateur_infra") or []))
+    return com.get(short, 0) > infra.get(short, 0)
+
+
 def coverage_styles(cid: str, rep: dict, title: str) -> list[dict]:
     mz = rep["pmtiles"]["maxzoom"]
     names = _operators(rep)
@@ -95,33 +110,48 @@ def coverage_styles(cid: str, rep: dict, title: str) -> list[dict]:
     out = []
     metro_present = [m for m in METRO if m[1] in names] if has_metro else []
     for code, name, colour in metro_present:
+        short = METRO_SHORT[code]
+        roams = _roaming(rep, short)
+        own = ["all", ["==", ["get", "operateur_commercial"], short],
+               ["==", ["get", "operateur_infra"], short]]
         if levels:
             fill = _match("niveau_libelle", [(lv, pal[lv]) for lv in levels], "#bdbdbd")
             checks = [("niveau_libelle", levels)]
-            desc = (f"{name} ({code}) {lower_first(title)} in metropolitan France, coloured by "
-                    "ARCEP's coverage level (niveau): " +
+            desc = (f"{name} ({code}) {lower_first(title)} in metropolitan France on its own "
+                    "network, coloured by ARCEP's coverage level (niveau): " +
                     ", ".join(f"{lv} ({k})" for k, lv in
-                              zip(("TBC", "BC", "CL"), LEVELS) if lv in levels) +
-                    ". Overseas maps are drawn by the all-operators style.")
+                              zip(("TBC", "BC", "CL"), LEVELS) if lv in levels) + ".")
         else:
-            fill = _match("operateur_nom", [(name, colour)], "#bdbdbd")
-            checks = [("operateur_nom", [name])]
-            desc = (f"{name} ({code}) {lower_first(title)} in metropolitan France. ARCEP's "
-                    "maps for this technology have no coverage level.")
+            fill = _match("operateur_infra", [(short, colour)], "#bdbdbd")
+            checks = [("operateur_infra", [short])]
+            desc = (f"{name} ({code}) {lower_first(title)} in metropolitan France on its own "
+                    f"network, in {colour}. ARCEP's maps for this technology have no coverage "
+                    "level.")
+        layers = [{"id": "coverage", "type": "fill", "source": cid, "source-layer": "coverage",
+                   "filter": own, "paint": {"fill-color": fill, "fill-opacity": 0.75}}]
+        if roams:
+            desc += (f" Coverage {name} offers through roaming on another operator's network "
+                     f"(operateur_commercial {short}, a different operateur_infra) is drawn "
+                     f"in grey ({ROAMING_COLOUR}) beneath it.")
+            layers.insert(0, {"id": "roaming", "type": "fill", "source": cid,
+                              "source-layer": "coverage",
+                              "filter": ["all", ["==", ["get", "operateur_commercial"], short],
+                                         ["!=", ["get", "operateur_infra"], short]],
+                              "paint": {"fill-color": ROAMING_COLOUR, "fill-opacity": 0.5}})
+        desc += " Overseas maps are drawn by the all-operators style."
         sid = name.lower().replace(" ", "-")
         out.append({
             "id": sid, "title": f"{name}: {lower_first(title)}",
             "default": code == 20801,
             "checks": checks,
-            "json": _style(cid, f"{name}: {title}", desc, [
-                {"id": "coverage", "type": "fill", "source": cid, "source-layer": "coverage",
-                 "filter": ["==", ["get", "operateur"], code],
-                 "paint": {"fill-color": fill, "fill-opacity": 0.75}}], mz),
+            "json": _style(cid, f"{name}: {title}", desc, layers, mz),
         })
     pairs = _op_colours(names)
-    desc = ("Every operator's map drawn on top of the others, each in its own colour at low "
-            "opacity, in metropolitan France and the overseas territories. Darker areas are "
-            "covered by more operators. Operators: " + ", ".join(names) + ".")
+    desc = ("Every network operator's map (operateur) drawn on top of the others, each in its "
+            "own colour at low opacity, in metropolitan France and the overseas territories. "
+            "Darker areas are covered by more networks. Where an operator's customers roam on "
+            "another network, ARCEP files that coverage under the host network's code, so it "
+            "shows in the host's colour. Operators: " + ", ".join(names) + ".")
     out.append({
         "id": "all-operators", "title": f"All operators: {lower_first(title)}",
         "default": not metro_present,

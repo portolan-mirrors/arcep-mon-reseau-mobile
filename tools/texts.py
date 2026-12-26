@@ -18,7 +18,10 @@ _COV_COMMON = (
     "(theoretical coverage maps are simulations of where network access should be possible). "
     "The operators produce them and ARCEP checks them by field tests; they are not measurements. "
     "One item per territory holds every operator's map for that territory, in the territory's "
-    "own CRS, one row per operator, coverage level and (in metropolitan France) department."
+    "own CRS, one row per operator, coverage level (where the map has levels) and (in "
+    "metropolitan France) department. `operateur` is the network the coverage is on "
+    "(`operateur_infra`); where an operator's customers roam on another network, the row's "
+    "`operateur_commercial` names the operator selling the service."
 )
 
 _COV_LIMITS = [
@@ -206,8 +209,8 @@ _COV = {
     "coverage-3g-data": ("3G data", "3G data",
                          "Where a 3G network should carry mobile data, by operator; no levels."),
     "coverage-4g-data": ("4G data", "4G data",
-                         "Where a 4G network should carry mobile data, by operator and, in "
-                         "metropolitan France, level."),
+                         "Where a 4G network should carry mobile data, by operator and "
+                         "level."),
     "coverage-5g-data": ("5G data", "5G data",
                          "Where a 5G network should carry mobile data, by operator, in the "
                          "territories ARCEP has 5G maps for; no levels."),
@@ -257,8 +260,23 @@ CODE_NOTES = {
     64704: ("Code 64704 (Zeop Mobile, La Réunion) is not in ARCEP's coverage operator table; "
             "its name comes from `nom_op` in ARCEP's overseas sites file, which gives the same "
             "code."),
-    64740: ("Code 64740 is as the Zeop 5G map gives it; every other Zeop map gives 64704. The "
-            "name Zeop Mobile follows the map's `operateur_commercial`."),
+    64740: ("Code 64740 is as the Zeop 5G map gives it, in `operateur` and in `operateur_infra` "
+            "(where other maps give a short code); every other Zeop map gives 64704. The name "
+            "Zeop Mobile follows the map's `operateur_commercial` ZEOP."),
     34003: ("Code 34003 (UTS, Saint-Martin) is as the maps give it; ARCEP's coverage operator "
             "table lists UTS as 34012, its QoS table as 34003."),
 }
+
+
+# Added by tools/make_catalog.py when a coverage report shows roaming rows
+# (more operateur_commercial rows than operateur_infra rows for an operator).
+ROAMING_NOTE = ("Coverage an operator sells through roaming on another network is filed under "
+                "the host network's code: such a row has the host's `operateur` and "
+                "`operateur_infra` and the roaming operator's `operateur_commercial` ({which}). "
+                "Group by `operateur_commercial` for what each operator sells, and filter "
+                "`operateur_commercial = operateur_infra` for each network's own coverage.")
+# Added when the overseas items of a 4G report have coverage levels, which
+# ARCEP's documentation (quoted under Known limitations) says they lack.
+OVERSEAS_4G_LEVELS_NOTE = ("ARCEP's documentation says the overseas 4G maps have no coverage "
+                           "levels, but the overseas maps mirrored here give TBC, BC and CL rows, "
+                           "as the metropolitan maps do.")

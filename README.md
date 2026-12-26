@@ -65,12 +65,12 @@ involved:
 1. **Probe** (about ten requests, a few hundred kB, no data): read the
    [data.gouv.fr record](https://www.data.gouv.fr/api/1/datasets/mon-reseau-mobile/) and list
    ARCEP's object store, which every data.arcep.fr link redirects to. The listing gives each
-   file's size, MD5 ETag and last-modified time. [`tools/upstream.py`](tools/upstream.py) picks
+   file's size, ETag (the MD5 of a single-part upload) and last-modified time. [`tools/upstream.py`](tools/upstream.py) picks
    the current file of each family, and the probe compares each collection's files with
    [`tools/upstream.json`](tools/upstream.json). A new vintage, a corrected file or a withdrawn
    file is a change. Most days the run stops here.
-2. **Rebuild**, only for the collections that changed: download their files (one worker, MD5
-   checked), convert them with [`tools/build.py`](tools/build.py), regenerate the metadata,
+2. **Rebuild**, only for the collections that changed: download their files (one worker, checked
+   against the MD5 ETag, or by size for a multipart upload), convert them with [`tools/build.py`](tools/build.py), regenerate the metadata,
    `items.parquet` and the thumbnails, and run the offline gates. Then upload the new data and
    publish the metadata through the org-wide Source Cooperative OIDC role. No secret is stored.
    `build.py` stops when ARCEP adds a technology, territory, operator code or column that
