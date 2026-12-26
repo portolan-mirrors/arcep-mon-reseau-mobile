@@ -289,7 +289,9 @@ def known_issues(cid: str, rep: dict | None = None) -> list[str]:
     out = [f"ARCEP: \"{q}\" ([source]({u}))" for q, u in t["limitations"]] + t["mirror_notes"]
     if rep and rep.get("kind") == "coverage":
         codes = {v for it in rep["items"].values() for v, _n in it["profiles"]["operateur"]}
-        out += [note for code, note in CODE_NOTES.items() if code in codes]
+        notes = [note for code, note in CODE_NOTES.items() if code in codes]
+        if notes:
+            out += ["Operator codes ARCEP's table lists differently, or not at all:"] + notes
     gone = (rep or {}).get("withdrawn") or []
     if gone:
         out.append("Left out because ARCEP no longer refreshes them (other operators in the "

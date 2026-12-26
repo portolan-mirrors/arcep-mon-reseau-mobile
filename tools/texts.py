@@ -216,7 +216,7 @@ _COV = {
 for cid, (label, fr, summary) in _COV.items():
     notes = [
         "Operator names in `operateur_nom` come from ARCEP's operator table in "
-        "documentation_couverture.md, except for the codes noted below.",
+        "documentation_couverture.md.",
         "Values are unchanged except that empty strings are NULL (a map with no coverage "
         "levels leaves `niveau` empty).",
     ]

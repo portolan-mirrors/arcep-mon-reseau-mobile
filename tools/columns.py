@@ -116,7 +116,7 @@ COVERAGE = {
     "dept": ("INSEE department code (text). In metropolitan France each feature is one department.",
              "Code INSEE du département"),
     "operateur_nom": ("MIRROR: commercial name of `operateur`, from ARCEP's operator table in "
-                      "documentation_couverture.md; codes the table does not list as the map gives them are named under known issues.", None),
+                      "documentation_couverture.md; any code the table lists differently or not at all is explained under Known limitations.", None),
     "niveau_libelle": ("MIRROR: ARCEP's label for `niveau` (Très bonne couverture, Bonne couverture, "
                        "Couverture limitée), from documentation_couverture.md; NULL where `niveau` is NULL.", None),
     "source_file": ("MIRROR: the ARCEP archive this row was read from.", None),
