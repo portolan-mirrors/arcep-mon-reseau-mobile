@@ -1,0 +1,154 @@
+{
+ "schema": "catalog-grader-report/1",
+ "catalog": "/home/ubuntu/arcep-mon-reseau-mobile/catalog",
+ "repo": "/home/ubuntu/arcep-mon-reseau-mobile",
+ "grade": "A",
+ "complete": true,
+ "incomplete_reasons": [],
+ "ceiling": {
+  "grade": "none",
+  "reason": "rashid 0.5.2: 0 errors, 0 warnings, 11 infos across 47 files (/rashid)."
+ },
+ "invented_claims": 0,
+ "areas": {
+  "machine-contract": {
+   "grade": "A",
+   "summary": "rashid clean; every column described with ARCEP's definition quoted; coded values decoded."
+  },
+  "honesty": {
+   "grade": "A",
+   "summary": "Counts, sizes and vintages are generated from build reports or returned by queries; quirks quoted or measured; 0 claim checks failed."
+  },
+  "documentation": {
+   "grade": "A",
+   "summary": "Every README and AGENTS.md complete: prose, sources, vintage, contents, columns, quickstart, limitations, provenance, row keys, CRS, recipes."
+  },
+  "access": {
+   "grade": "A",
+   "summary": "All 39 code blocks run against published URLs, including cross-collection joins (QoS to sites) and point-in-polygon."
+  },
+  "visuals": {
+   "grade": "A",
+   "summary": "11 thumbnails viewed and legible; several data-driven styles per collection; per-technology palettes; roaming drawn separately."
+  },
+  "organization": {
+   "grade": "A",
+   "summary": "One collection per ARCEP file family, items per territory, clear IDs."
+  },
+  "maintenance": {
+   "grade": "A",
+   "summary": "updated current, via links per file, contact email, generated docs, daily sync (dry run green on Actions)."
+  },
+  "concision": {
+   "grade": "B",
+   "summary": "Sibling coverage READMEs and guides share their generated structure (similarity up to 0.958 for 2G3G vs 3G)."
+  }
+ },
+ "a_requirements": {
+  "met": true,
+  "requirements": {
+   "git": {
+    "met": true,
+    "evidence": "/repo/vcs_link_matches_remote true."
+   },
+   "ci": {
+    "met": true,
+    "evidence": "/repo/ci_validates_on_pull_request and /repo/ci_checks_docs_on_schedule true."
+   },
+   "logo": {
+    "met": true,
+    "evidence": "/icon decodes, 64x64, viewed."
+   },
+   "registry": {
+    "met": true,
+    "evidence": "Waived for a submission."
+   }
+  }
+ },
+ "a_plus": {
+  "awarded": false,
+  "requirements": {
+   "rashid-clean": {
+    "met": true,
+    "evidence": "0 errors, 0 warnings."
+   },
+   "candid": {
+    "met": false,
+    "evidence": "No suggested or inappropriate uses section in the READMEs."
+   },
+   "narrative": {
+    "met": true,
+    "evidence": "'What the data describes' sections explain simulations vs measurements."
+   },
+   "experience": {
+    "met": true,
+    "evidence": "Thumbnails pass; joins run."
+   }
+  }
+ },
+ "computation": [
+  "ceiling: none",
+  "areas: lowest B (concision)",
+  "combine: B raised to A (7 of the other 7 areas are A)",
+  "honesty cap: none",
+  "ceiling applied: A",
+  "A requirements met: A",
+  "A+ not awarded (candid): A"
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "area": "concision",
+   "severity": "minor",
+   "kind": "duplicated",
+   "where": {
+    "node": "coverage-3g-data",
+    "file": "docs/coverage-3g-data/README.md.saved",
+    "line": null
+   },
+   "quote": null,
+   "fact": "/readme_similarity/0",
+   "evidence": "2G3G and 3G READMEs similarity 0.958; the shared parts are generated and accurate.",
+   "fix": "Move shared coverage text to the catalog README and keep per-technology text in each collection."
+  },
+  {
+   "id": "F2",
+   "area": "documentation",
+   "severity": "minor",
+   "kind": "missing",
+   "where": {
+    "node": "mobile-sites",
+    "file": "docs/mobile-sites/README.md.saved",
+    "line": null
+   },
+   "quote": null,
+   "fact": null,
+   "evidence": "No uses or misuses section in any README (blocks the A+ candid requirement).",
+   "fix": "Add sourced suggested and inappropriate uses per collection."
+  }
+ ],
+ "checked": {
+  "collections_read": [
+   "root",
+   "coverage-2g-voice",
+   "coverage-2g3g-voice",
+   "coverage-3g-data",
+   "coverage-4g-data",
+   "coverage-5g-data",
+   "mobile-sites",
+   "qos-measurements",
+   "crowdsourcing-measurements",
+   "targeted-coverage-zones",
+   "targeted-coverage-sites",
+   "fixed-4g-sites"
+  ],
+  "claims_checked": 26,
+  "unverified": [
+   {
+    "quote": "legend_checks",
+    "where": "/nodes/*/legend_checks",
+    "reason": "Data not in the local tree; labels verified against build-report profiles by tests/test_layout.py. The 23 local 'broken' links are data files in the bucket, all served with 206 and CORS."
+   }
+  ]
+ }
+}
