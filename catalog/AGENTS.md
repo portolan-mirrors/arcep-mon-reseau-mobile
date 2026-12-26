@@ -26,7 +26,7 @@ Licence: Licence Ouverte / Open Licence 1.0 (the `fr-lo` licence of the data.gou
 
 - **Operator.** The MCC-MNC code is the one key shared by every file. It is `operateur` in the coverage maps, `code_op` in the sites, and the column names `20801` (Orange), `20810` (SFR), `20815` (Free Mobile) and `20820` (Bouygues Telecom) in the New Deal files. The names differ between files: the sites file says `Orange`, the coverage `operateur_nom` says `Orange France`, and the QoS files say `Orange`, `Free` and `Bouygues`. Join on the code, not the name. The QoS files carry `mcc_start` and `mnc_start` as text: the network the phone was on when the test started, which is not always the operator tested (`operator`), and ARCEP writes the MNC both with and without its leading zero (`1` and `01` for Orange). Build the code with `(mcc_start || lpad(mnc_start, 2, '0'))::BIGINT`; a `0` MCC means no network was recorded.
 - **Place.** `insee_com` and `insee_dep` are INSEE codes kept as text (`01`, `2A`, `971`). In the coverage maps, `dept` is the department code.
-- **Space.** The coverage maps are in each territory's own projected CRS. To test a WGS 84 point against them, transform the point, not the polygons:
+- **Space.** The coverage maps are in each territory's own projected CRS, as ARCEP documents it: EPSG:2154 (Lambert-93) in metropolitan France, 5490 in Guadeloupe, Martinique, Saint-Barthélemy and Saint-Martin, 2972 in Guyane, 2975 in La Réunion, 4471 in Mayotte (`proj:code` on each item). To test a WGS 84 point against them, transform the point, not the polygons:
 
 ```sql
 INSTALL spatial; LOAD spatial; SET geometry_always_xy = true;
@@ -48,7 +48,7 @@ GROUP BY nom_op
 ORDER BY sites_5g DESC;
 ```
 
-ARCEP's own count table (`sites-5g-counts.parquet` in `mobile-sites`) gives the same totals for the same quarter, bar one Orange site.
+ARCEP's own count table (`sites-5g-counts.parquet` in `mobile-sites`, described in its guide) gives per-operator totals for the same quarter to check these against.
 
 ## Quirks that change answers
 

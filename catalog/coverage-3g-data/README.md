@@ -70,7 +70,7 @@ Vintage **2026_T2**: each map describes the network at the quarter end in its `d
 | `operateur_commercial` | string | Short code of the commercial operator (coverage through roaming). ARCEP: "Abbréviation du nom de l'opérateur commercial (couverture en itinérance)". |
 | `operateur_infra` | string | Short code of the infrastructure operator (own coverage). ARCEP: "Abbréviation du nom de l'opérateur d'infrastructure (couverture propre)". |
 | `date` | string | Quarter end date the map describes (YYYY-MM-DD, text). ARCEP: "Date butoir du trimestre". |
-| `techno` | string | Technology of the coverage map: 2G, 2G3G, 3G, 4G (and 5G in the overseas 5G maps). ARCEP: "Technologie de la couverture". |
+| `techno` | string | Technology of the coverage map: 2G, 2G3G, 3G, 4G or 5G. ARCEP: "Technologie de la couverture". |
 | `usage` | string | Usage: voix (voice and SMS) or data. ARCEP: "Usage de la couverture". |
 | `niveau` | string | Coverage level: TBC (très bonne couverture, very good), BC (bonne couverture, good), CL (couverture limitée, limited). NULL where the map has no levels: 3G data and the 5G maps. ARCEP: "Niveau de qualité de la couverture : couverture limitée, bonne couverture, très bonne couverture". |
 | `dept` | string | INSEE department code (text). In metropolitan France each feature is one department. ARCEP: "Code INSEE du département". |

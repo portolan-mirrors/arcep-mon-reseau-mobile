@@ -134,8 +134,8 @@
       "roles": [
         "collection-mirror"
       ],
-      "file:size": 17234,
-      "file:checksum": "1220ecf6097b28c7835db3f286047c9b36df348ef504bb67b15f679b597726ecbe56"
+      "file:size": 17227,
+      "file:checksum": "12203dacf3d3fa92c72989e1f009da1a7d4296826f185218fd89454bba15c89bf9df"
     },
     "pmtiles": {
       "href": "./coverage-2g3g-voice.pmtiles",
@@ -381,7 +381,7 @@
     {
       "name": "techno",
       "type": "string",
-      "description": "Technology of the coverage map: 2G, 2G3G, 3G, 4G (and 5G in the overseas 5G maps). ARCEP: \"Technologie de la couverture\"."
+      "description": "Technology of the coverage map: 2G, 2G3G, 3G, 4G or 5G. ARCEP: \"Technologie de la couverture\"."
     },
     {
       "name": "usage",

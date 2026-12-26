@@ -4,18 +4,18 @@ Every claim in this file is quoted from ARCEP's documentation or measured from t
 
 ## What a row is
 
-One coverage multipolygon, as ARCEP ships it in its GeoPackage: one row per commercial operator and network (`operateur_commercial`, `operateur_infra`) and coverage level, and in metropolitan France per department too. The collection has one item per territory; each item's GeoParquet holds every operator's map for that territory. ARCEP: "Les cartes de couverture théorique sont le produit de simulations numériques permettant d'estimer les zones du territoire où un accès au réseau devrait être possible". They are simulations by the operators, not measurements; the measurements are in `qos-measurements`.
+One coverage multipolygon, as ARCEP ships it in its GeoPackage: one row per commercial operator and network (`operateur_commercial`, `operateur_infra`) and coverage level, and in metropolitan France per department too. One item per territory holds every operator's map for it. These are the operators' simulations, not measurements; for measurements use `qos-measurements`.
 
 `niveau` is TBC (très bonne couverture), BC (bonne couverture) or CL (couverture limitée) in metropolitan France and overseas.
 
 ## CRS
 
-Each item is in its territory's CRS, as ARCEP documents it: EPSG:2154 (Lambert-93) in metropolitan France, 5490 in Guadeloupe, Martinique, Saint-Barthélemy and Saint-Martin, 2972 in Guyane, 2975 in La Réunion, 4471 in Mayotte (`proj:code` on each item). Areas in square metres come straight from `ST_Area`. To test WGS 84 points, transform the points to the item's CRS (see the catalog guide), not the polygons. The geometries are large: a metropolitan feature is one department's coverage with thousands of polygon parts.
+Each item is in its territory's projected CRS (`proj:code`; the list and the point-in-polygon pattern are in the catalog guide), so `ST_Area` gives square metres. A metropolitan feature is one department's coverage with thousands of polygon parts: filter on `dept` before any geometry work.
 
 ## Recipes
 
 ```sql
-INSTALL spatial; LOAD spatial;
+INSTALL spatial; LOAD spatial; SET enable_progress_bar = false;
 -- Features and polygon parts per operator and level, metropolitan France
 SELECT operateur_commercial, operateur_infra, niveau, count(*) AS features,
        sum(ST_NumGeometries(geometry)) AS polygons
@@ -24,7 +24,7 @@ GROUP BY ALL ORDER BY 1, 2, 3;
 ```
 
 ```sql
-INSTALL spatial; LOAD spatial;
+INSTALL spatial; LOAD spatial; SET enable_progress_bar = false;
 -- Covered area per operator and level in one department (48), km², in Lambert-93
 SELECT operateur_commercial, operateur_infra, niveau, round(sum(ST_Area(geometry)) / 1e6) AS km2
 FROM read_parquet('https://data.source.coop/portolan-mirrors/arcep-mon-reseau-mobile/coverage-4g-data/metropole/metropole.parquet')

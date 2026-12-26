@@ -109,7 +109,7 @@ COVERAGE = {
     "operateur_infra": ("Short code of the infrastructure operator (own coverage).",
                         "Abbréviation du nom de l'opérateur d'infrastructure (couverture propre)"),
     "date": ("Quarter end date the map describes (YYYY-MM-DD, text).", "Date butoir du trimestre"),
-    "techno": ("Technology of the coverage map: 2G, 2G3G, 3G, 4G (and 5G in the overseas 5G maps).",
+    "techno": ("Technology of the coverage map: 2G, 2G3G, 3G, 4G or 5G.",
                "Technologie de la couverture"),
     "usage": ("Usage: voix (voice and SMS) or data.", "Usage de la couverture"),
     "niveau": ("Coverage level: TBC (très bonne couverture, very good), BC (bonne couverture, good), "

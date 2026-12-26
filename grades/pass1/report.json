@@ -1,0 +1,214 @@
+{
+ "schema": "catalog-grader-report/1",
+ "catalog": "/home/ubuntu/arcep-mon-reseau-mobile/catalog",
+ "repo": "/home/ubuntu/arcep-mon-reseau-mobile",
+ "grade": "A",
+ "complete": true,
+ "incomplete_reasons": [],
+ "ceiling": {
+  "grade": "none",
+  "reason": "rashid 0.5.2: 0 errors, 0 warnings, 11 infos across 47 files (/rashid)."
+ },
+ "invented_claims": 0,
+ "areas": {
+  "machine-contract": {
+   "grade": "A",
+   "summary": "rashid clean; every table:columns entry described, with ARCEP's French definition quoted and coded values (niveau, operateur, protocole) decoded."
+  },
+  "honesty": {
+   "grade": "B",
+   "summary": "No claim checked was wrong, but hand-written figures (2,992 tests, 'bar one Orange site', 5G vintages) will drift."
+  },
+  "documentation": {
+   "grade": "A",
+   "summary": "Each README has prose, source table, vintage, contents, columns, quickstart, limitations and provenance; each AGENTS.md has row key, CRS, recipes and quirks."
+  },
+  "access": {
+   "grade": "B",
+   "summary": "32 of 39 blocks ran; 7 metropolitan coverage recipes returned no parseable result in the grader's runner (DuckDB progress bar on stdout for slow remote reads)."
+  },
+  "visuals": {
+   "grade": "A",
+   "summary": "11 framed 3:2 thumbnails, all legible; several data-driven styles per collection with distinct per-technology palettes; labels checked against measured values by tests/test_layout.py."
+  },
+  "organization": {
+   "grade": "A",
+   "summary": "One collection per ARCEP file family; coverage items per territory; short lowercase IDs."
+  },
+  "maintenance": {
+   "grade": "A",
+   "summary": "updated current, via links to data.gouv.fr and each ARCEP file, contact email, generated docs, daily sync."
+  },
+  "concision": {
+   "grade": "B",
+   "summary": "Coverage AGENTS.md files repeat the same CRS and row paragraphs (similarity up to 0.954)."
+  }
+ },
+ "a_requirements": {
+  "met": true,
+  "requirements": {
+   "git": {
+    "met": true,
+    "evidence": "/repo/vcs_link_matches_remote true; tools/make_catalog.py builds catalog/."
+   },
+   "ci": {
+    "met": true,
+    "evidence": "/repo/ci_validates_on_pull_request and /repo/ci_checks_docs_on_schedule true (ci.yml, docs-check.yml)."
+   },
+   "logo": {
+    "met": true,
+    "evidence": "/icon: 64x64 PNG radio-mast icon, decodes, not blank; viewed."
+   },
+   "registry": {
+    "met": true,
+    "evidence": "Waived: registry submission (/registry/submission)."
+   }
+  }
+ },
+ "a_plus": {
+  "awarded": false,
+  "requirements": {
+   "rashid-clean": {
+    "met": true,
+    "evidence": "0 errors, 0 warnings."
+   },
+   "candid": {
+    "met": true,
+    "evidence": "READMEs quote ARCEP on what the maps are (simulations), their limits, the excluded Ookla data and withdrawn maps."
+   },
+   "narrative": {
+    "met": true,
+    "evidence": "Each README opens with what the data describes in the world."
+   },
+   "experience": {
+    "met": false,
+    "evidence": "Seven coverage recipes did not run in the grader's environment."
+   }
+  }
+ },
+ "computation": [
+  "ceiling: none (rashid clean)",
+  "areas: lowest B (honesty, access, concision)",
+  "combine: B raised to A (5 of the other 7 areas are A)",
+  "honesty cap: none (0 invented)",
+  "ceiling applied: A",
+  "A requirements met: A",
+  "A+ not awarded (experience): A"
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "area": "access",
+   "severity": "minor",
+   "kind": "broken",
+   "where": {
+    "node": "coverage-2g3g-voice",
+    "file": "docs/coverage-2g3g-voice/AGENTS.md.saved",
+    "line": 17
+   },
+   "quote": null,
+   "fact": "/queries",
+   "evidence": "Seven SQL blocks on metropolitan coverage files returned 'query runner returned no result'. Rerun by hand they succeed; the runner reads the last stdout line, which DuckDB's progress bar prefixes on queries over 2 s.",
+   "fix": "Start the slow coverage recipes with SET enable_progress_bar = false."
+  },
+  {
+   "id": "F2",
+   "area": "honesty",
+   "severity": "minor",
+   "kind": "drift-prone",
+   "where": {
+    "node": "qos-measurements",
+    "file": "docs/qos-measurements/AGENTS.md.saved",
+    "line": null
+   },
+   "quote": "mostly 20816 (2,992 tests, nearly all Free's)",
+   "fact": null,
+   "evidence": "Correct today (measured 2,992) but hand-written.",
+   "fix": "Drop the count; the recipe returns it."
+  },
+  {
+   "id": "F3",
+   "area": "honesty",
+   "severity": "minor",
+   "kind": "drift-prone",
+   "where": {
+    "node": ".",
+    "file": "docs/root/AGENTS.md.saved",
+    "line": null
+   },
+   "quote": "gives the same totals for the same quarter, bar one Orange site.",
+   "fact": null,
+   "evidence": "True for 2026 T3 (Orange 19358 vs 19357), will drift.",
+   "fix": "Point to the count table without stating the difference."
+  },
+  {
+   "id": "F4",
+   "area": "honesty",
+   "severity": "minor",
+   "kind": "drift-prone",
+   "where": {
+    "node": "coverage-5g-data",
+    "file": "docs/coverage-5g-data/AGENTS.md.saved",
+    "line": null
+   },
+   "quote": "The newest metropolitan maps are 2025 T4; La Réunion and Mayotte have 2026 T2 maps",
+   "fact": null,
+   "evidence": "Hand-written vintages; the sync can add newer maps.",
+   "fix": "Say territories differ in vintage and point to the date column."
+  },
+  {
+   "id": "F5",
+   "area": "concision",
+   "severity": "minor",
+   "kind": "duplicated",
+   "where": {
+    "node": "coverage-3g-data",
+    "file": "docs/coverage-3g-data/AGENTS.md.saved",
+    "line": null
+   },
+   "quote": null,
+   "fact": "/agents_similarity/0",
+   "evidence": "2G3G vs 3G AGENTS.md similarity 0.954; the CRS paragraph and ARCEP quote repeat in all five.",
+   "fix": "Move the CRS list to the catalog guide and keep one line per collection."
+  },
+  {
+   "id": "F6",
+   "area": "documentation",
+   "severity": "minor",
+   "kind": "other",
+   "where": {
+    "node": "coverage-5g-data",
+    "file": "docs/coverage-5g-data/README.md.saved",
+    "line": null
+   },
+   "quote": "(and 5G in the overseas 5G maps)",
+   "fact": null,
+   "evidence": "The metropolitan 5G item also has techno 5G (384 rows).",
+   "fix": "Describe techno as 2G, 2G3G, 3G, 4G or 5G."
+  }
+ ],
+ "checked": {
+  "collections_read": [
+   "root",
+   "coverage-2g-voice",
+   "coverage-2g3g-voice",
+   "coverage-3g-data",
+   "coverage-4g-data",
+   "coverage-5g-data",
+   "mobile-sites",
+   "qos-measurements",
+   "crowdsourcing-measurements",
+   "targeted-coverage-zones",
+   "targeted-coverage-sites",
+   "fixed-4g-sites"
+  ],
+  "claims_checked": 24,
+  "unverified": [
+   {
+    "quote": "legend_checks",
+    "where": "/nodes/*/legend_checks",
+    "reason": "Data not in the local tree; labels verified instead against build-report profiles by tests/test_layout.py, and links checked against published URLs (HTTP 206)."
+   }
+  ]
+ }
+}

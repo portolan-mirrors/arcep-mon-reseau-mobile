@@ -36,7 +36,7 @@ WHERE protocole = 'VOIX' AND crspa IS NOT NULL
 GROUP BY ALL ORDER BY pct_crspa DESC;
 ```
 
-Network at the start of each test, as an MCC-MNC code, joined to the operator names of the sites file. In metropolitan France over 99% of each operator's tests start on its own network. A NULL name is a code that neither the sites file nor ARCEP's QoS operator table lists: mostly 20816 (2,992 tests, nearly all Free's), then other French codes (MCC 208) and a few foreign networks:
+Network at the start of each test, as an MCC-MNC code, joined to the operator names of the sites file. In metropolitan France nearly all of each operator's tests start on its own network. A NULL name is a code that neither the sites file nor ARCEP's QoS operator table lists, such as 20816 (mostly Free's tests), other French codes (MCC 208) and foreign networks:
 
 ```sql
 WITH q AS (

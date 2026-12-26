@@ -106,7 +106,7 @@
       {
         "name": "techno",
         "type": "string",
-        "description": "Technology of the coverage map: 2G, 2G3G, 3G, 4G (and 5G in the overseas 5G maps). ARCEP: \"Technologie de la couverture\"."
+        "description": "Technology of the coverage map: 2G, 2G3G, 3G, 4G or 5G. ARCEP: \"Technologie de la couverture\"."
       },
       {
         "name": "usage",
