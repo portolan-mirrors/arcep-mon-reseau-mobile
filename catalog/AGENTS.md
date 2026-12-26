@@ -29,7 +29,7 @@ Licence: Licence Ouverte / Open Licence 1.0 (the `fr-lo` licence of the data.gou
 - **Space.** The coverage maps are in each territory's own projected CRS, as ARCEP documents it: EPSG:2154 (Lambert-93) in metropolitan France, 5490 in Guadeloupe, Martinique, Saint-Barthélemy and Saint-Martin, 2972 in Guyane, 2975 in La Réunion, 4471 in Mayotte (`proj:code` on each item). To test a WGS 84 point against them, transform the point, not the polygons:
 
 ```sql
-INSTALL spatial; LOAD spatial; SET geometry_always_xy = true;
+INSTALL spatial; LOAD spatial; SET geometry_always_xy = true; SET enable_progress_bar = false;
 -- Which operators' 4G reaches the centre of Mende (Lozère), and at what level?
 WITH p AS (SELECT ST_Transform(ST_Point(3.4997, 44.5181), 'EPSG:4326', 'EPSG:2154') AS g)
 SELECT c.operateur_nom, c.niveau

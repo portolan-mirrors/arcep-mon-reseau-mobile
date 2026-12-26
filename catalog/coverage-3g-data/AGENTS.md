@@ -46,5 +46,5 @@ ORDER BY id;
 - `operateur_nom` is added by this mirror from ARCEP's operator table in documentation_couverture.md.
 - Code 64704 (Zeop Mobile, La Réunion) is not in ARCEP's coverage operator table; its name comes from `nom_op` in ARCEP's overseas sites file, which gives the same code.
 - Code 34003 (UTS, Saint-Martin) is as the maps give it; ARCEP's coverage operator table lists UTS as 34012, its QoS table as 34003.
-- `operateur` is the network the coverage is on. In metropolitan France, the roaming coverage of `operateur_commercial` FREE (96 rows) is filed under the host network: those rows have the host's `operateur` and `operateur_infra` and the roaming operator's `operateur_commercial`. The recipes group by `operateur_commercial` and `operateur_infra`, so roaming rows stand apart.
+- `operateur` is the network the coverage is on. In metropolitan France, the roaming coverage of `operateur_commercial` FREE is filed under the host network: those rows have the host's `operateur` and `operateur_infra` and the roaming operator's `operateur_commercial`. The recipes group by `operateur_commercial` and `operateur_infra`, so roaming rows stand apart.
 - `date` is the quarter end the map describes, as text.
