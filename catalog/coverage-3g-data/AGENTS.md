@@ -4,7 +4,7 @@ Every claim in this file is quoted from ARCEP's documentation or measured from t
 
 ## What a row is
 
-One coverage multipolygon of one operator, as ARCEP ships it in its GeoPackage: one row per operator, and in metropolitan France per department too. The collection has one item per territory; each item's GeoParquet holds every operator's map for that territory. ARCEP: "Les cartes de couverture théorique sont le produit de simulations numériques permettant d'estimer les zones du territoire où un accès au réseau devrait être possible". They are simulations by the operators, not measurements; the measurements are in `qos-measurements`.
+One coverage multipolygon, as ARCEP ships it in its GeoPackage: one row per commercial operator and network (`operateur_commercial`, `operateur_infra`), and in metropolitan France per department too. The collection has one item per territory; each item's GeoParquet holds every operator's map for that territory. ARCEP: "Les cartes de couverture théorique sont le produit de simulations numériques permettant d'estimer les zones du territoire où un accès au réseau devrait être possible". They are simulations by the operators, not measurements; the measurements are in `qos-measurements`.
 
 These maps have no coverage level: `niveau` is NULL on every row.
 

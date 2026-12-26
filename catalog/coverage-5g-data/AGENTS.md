@@ -4,7 +4,7 @@ Every claim in this file is quoted from ARCEP's documentation or measured from t
 
 ## What a row is
 
-One coverage multipolygon of one operator, as ARCEP ships it in its GeoPackage: one row per operator, and in metropolitan France per department too. The collection has one item per territory; each item's GeoParquet holds every operator's map for that territory. ARCEP: "Les cartes de couverture théorique sont le produit de simulations numériques permettant d'estimer les zones du territoire où un accès au réseau devrait être possible". They are simulations by the operators, not measurements; the measurements are in `qos-measurements`.
+One coverage multipolygon, as ARCEP ships it in its GeoPackage: one row per commercial operator and network (`operateur_commercial`, `operateur_infra`), and in metropolitan France per department too. The collection has one item per territory; each item's GeoParquet holds every operator's map for that territory. ARCEP: "Les cartes de couverture théorique sont le produit de simulations numériques permettant d'estimer les zones du territoire où un accès au réseau devrait être possible". They are simulations by the operators, not measurements; the measurements are in `qos-measurements`.
 
 These maps have no coverage level: `niveau` is NULL on every row.
 
@@ -44,6 +44,6 @@ ORDER BY id;
 
 - Features of different operators overlap. A union across operators answers "covered by at least one operator", not a coverage share.
 - `operateur_nom` is added by this mirror from ARCEP's operator table in documentation_couverture.md.
-- Code 64740 is as the Zeop 5G map gives it, in `operateur` and in `operateur_infra` (where other maps give a short code); every other Zeop map gives 64704. The name Zeop Mobile follows the map's `operateur_commercial` ZEOP.
+- Code 64740 is as the Zeop 5G map gives it, in `operateur` and in `operateur_infra` (where other maps give a short code); every other Zeop map gives 64704. The name Zeop Mobile follows the map's `operateur_commercial` ZEOP. The row is Zeop's own coverage, not roaming, although `operateur_commercial = operateur_infra` is false for it.
 - `date` is the quarter end the map describes, as text.
 - ARCEP's documentation says the 5G maps are not published ("Les cartes 5G ne sont actuellement pas mises à disposition"), but ARCEP's store holds them. The newest metropolitan maps are 2025 T4; La Réunion and Mayotte have 2026 T2 maps; the other overseas territories have none. Each item's `date` column gives its quarter.

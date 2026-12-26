@@ -8,7 +8,7 @@ License: [Licence Ouverte / Open Licence (Etalab, version 1.0)](https://www.etal
 
 ## What the data describes
 
-ARCEP: "Les cartes de couverture théorique sont le produit de simulations numériques permettant d'estimer les zones du territoire où un accès au réseau devrait être possible" (theoretical coverage maps are simulations of where network access should be possible). The operators produce them and ARCEP checks them by field tests; they are not measurements. One item per territory holds every operator's map for that territory, in the territory's own CRS, one row per operator, coverage level (where the map has levels) and (in metropolitan France) department. `operateur` is the network the coverage is on (`operateur_infra`); where an operator's customers roam on another network, the row's `operateur_commercial` names the operator selling the service. These maps have no coverage levels.
+ARCEP: "Les cartes de couverture théorique sont le produit de simulations numériques permettant d'estimer les zones du territoire où un accès au réseau devrait être possible" (theoretical coverage maps are simulations of where network access should be possible). The operators produce them and ARCEP checks them by field tests; they are not measurements. One item per territory holds every operator's map for that territory, in the territory's own CRS, one row per commercial operator (`operateur_commercial`), network (`operateur_infra`), coverage level (where the map has levels) and (in metropolitan France) department. `operateur` is the network the coverage is on (`operateur_infra`); where an operator's customers roam on another network, the row's `operateur_commercial` names the operator selling the service. These maps have no coverage levels.
 
 ## Data date
 
@@ -68,7 +68,7 @@ More recipes, joins and quirks are in [AGENTS.md](AGENTS.md).
 | `sfr` | SFR (20810) theoretical 5G data coverage in metropolitan France on its own network, in #d7191c. ARCEP's maps for this technology have no coverage level. Overseas maps are drawn by the all-operators style. |
 | `bouygues-telecom` | Bouygues Telecom (20820) theoretical 5G data coverage in metropolitan France on its own network, in #1f78b4. ARCEP's maps for this technology have no coverage level. Overseas maps are drawn by the all-operators style. |
 | `free-mobile` | Free Mobile (20815) theoretical 5G data coverage in metropolitan France on its own network, in #6a3d9a. ARCEP's maps for this technology have no coverage level. Overseas maps are drawn by the all-operators style. |
-| `all-operators` | Every network operator's map (operateur) drawn on top of the others, each in its own colour at low opacity, in metropolitan France and the overseas territories. Darker areas are covered by more networks. Where an operator's customers roam on another network, ARCEP files that coverage under the host network's code, so it shows in the host's colour. Operators: Orange France, SFR, Bouygues Telecom, Free Mobile, Zeop Mobile. |
+| `all-operators` | Every network operator's own map (operateur) drawn on top of the others, each in its own colour at low opacity, in metropolitan France and the overseas territories. Darker areas are covered by more networks. Coverage an operator sells through roaming on another network is left out, since it adds no network. Operators: Orange France, SFR, Bouygues Telecom, Free Mobile, Zeop Mobile. |
 
 ## Known limitations
 
@@ -78,7 +78,7 @@ More recipes, joins and quirks are in [AGENTS.md](AGENTS.md).
 - Operator names in `operateur_nom` come from ARCEP's operator table in documentation_couverture.md.
 - Values are unchanged except that empty strings are NULL (a map with no coverage levels leaves `niveau` empty).
 - ARCEP's documentation says the 5G maps are not published, yet ARCEP's store holds 5G maps for the territories listed under Contents. ARCEP refreshes each territory on its own schedule, so the items can hold different vintages; each item's datetime and `date` column give its own.
-- Code 64740 is as the Zeop 5G map gives it, in `operateur` and in `operateur_infra` (where other maps give a short code); every other Zeop map gives 64704. The name Zeop Mobile follows the map's `operateur_commercial` ZEOP.
+- Code 64740 is as the Zeop 5G map gives it, in `operateur` and in `operateur_infra` (where other maps give a short code); every other Zeop map gives 64704. The name Zeop Mobile follows the map's `operateur_commercial` ZEOP. The row is Zeop's own coverage, not roaming, although `operateur_commercial = operateur_infra` is false for it.
 
 ## Provenance
 

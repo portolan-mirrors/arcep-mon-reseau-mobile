@@ -14,7 +14,7 @@ Licence: Licence Ouverte / Open Licence 1.0 (the `fr-lo` licence of the data.gou
 
 | Collection | Rows are | Geometry and CRS | Key columns |
 |---|---|---|---|
-| `coverage-2g-voice`, `coverage-2g3g-voice`, `coverage-3g-data`, `coverage-4g-data`, `coverage-5g-data` | one multipolygon per network operator, coverage level (where the map has levels) and (in metropolitan France) department; one item per territory | MultiPolygon in the territory's CRS (EPSG:2154 in metropolitan France) | `operateur`, `operateur_commercial`, `operateur_infra`, `niveau`, `dept` |
+| `coverage-2g-voice`, `coverage-2g3g-voice`, `coverage-3g-data`, `coverage-4g-data`, `coverage-5g-data` | one multipolygon per commercial operator and network (`operateur_commercial`, `operateur_infra`), coverage level (where the map has levels) and (in metropolitan France) department; one item per territory | MultiPolygon in the territory's CRS (EPSG:2154 in metropolitan France) | `operateur`, `operateur_commercial`, `operateur_infra`, `niveau`, `dept` |
 | `mobile-sites` | one site of one operator | Point, OGC:CRS84 | `code_op`, `id_station_anfr`, `insee_com` |
 | `qos-measurements` | one test of ARCEP's campaign | Point (start of test), OGC:CRS84 | `operator`, `protocole`, `insee_com` |
 | `crowdsourcing-measurements` | one Speedchecker throughput test | Point, OGC:CRS84 | `operator`, `protocole` |
@@ -54,7 +54,7 @@ ARCEP's own count table (`sites-5g-counts.parquet` in `mobile-sites`) gives the 
 
 - A site shared between operators is one row per operator. Each row has its own `id_station_anfr`.
 - Coverage levels (`niveau`: TBC, BC, CL) exist for 2G, 2G3G voice and 4G, in metropolitan France and overseas. The 3G data and 5G maps leave `niveau` NULL. ARCEP's documentation says the overseas 4G maps have no levels; the mirrored ones do.
-- In the coverage maps `operateur` is the network the coverage is on. Coverage an operator sells through roaming on another network (Free Mobile on Orange in the metropolitan 2G3G and 3G maps) has the host's `operateur` and the roaming operator's `operateur_commercial`. Group by `operateur_commercial` for what each operator sells; filter `operateur_commercial = operateur_infra` for each network's own coverage.
+- In the coverage maps `operateur` is the network the coverage is on. Coverage an operator sells through roaming on another network (Free Mobile on Orange in the metropolitan 2G3G and 3G maps) has the host's `operateur` and the roaming operator's `operateur_commercial`. Group by `operateur_commercial` for what each operator sells; in the metropolitan maps, filter `operateur_commercial = operateur_infra` for each network's own coverage. That filter does not work for the Zeop 5G map of La Réunion, whose `operateur_infra` is `64740` rather than `ZEOP`: that row is Zeop's own coverage, not roaming.
 - A coverage feature covers one operator. Overlapping features of different operators are normal. Do not union them across operators.
 - In the coverage maps, operator code 64740 (the Zeop 5G map; every other Zeop map gives 64704) and 34003 (UTS; ARCEP's coverage table lists 34012) are as ARCEP wrote them. 64704 is not in ARCEP's coverage table at all; its name comes from the overseas sites file.
 - The QoS files hold every protocol in one table. A column a protocol does not use is NULL (ARCEP: "Lorsqu'une mesure n'est pas concernée par un champ, la valeur est à Null"). Filter on `protocole` before you aggregate.

@@ -2,7 +2,7 @@
   "version": 8,
   "name": "All operators: Theoretical 2G voice coverage",
   "metadata": {
-    "portolan:description": "Every network operator's map (operateur) drawn on top of the others, each in its own colour at low opacity, in metropolitan France and the overseas territories. Darker areas are covered by more networks. Where an operator's customers roam on another network, ARCEP files that coverage under the host network's code, so it shows in the host's colour. Operators: Orange France, SFR, Bouygues Telecom, Orange Caraïbe, Outremer Telecom, SRR, Telco-OI."
+    "portolan:description": "Every network operator's own map (operateur) drawn on top of the others, each in its own colour at low opacity, in metropolitan France and the overseas territories. Darker areas are covered by more networks. Coverage an operator sells through roaming on another network is left out, since it adds no network. Operators: Orange France, SFR, Bouygues Telecom, Orange Caraïbe, Outremer Telecom, SRR, Telco-OI."
   },
   "sources": {
     "coverage-2g-voice": {
@@ -19,6 +19,42 @@
       "type": "fill",
       "source": "coverage-2g-voice",
       "source-layer": "coverage",
+      "filter": [
+        "!",
+        [
+          "all",
+          [
+            "!=",
+            [
+              "get",
+              "operateur_commercial"
+            ],
+            [
+              "get",
+              "operateur_infra"
+            ]
+          ],
+          [
+            "in",
+            [
+              "get",
+              "operateur_infra"
+            ],
+            [
+              "literal",
+              [
+                "BOUY",
+                "OF",
+                "OMT",
+                "ORCA",
+                "SFR0",
+                "SRR",
+                "TELC"
+              ]
+            ]
+          ]
+        ]
+      ],
       "paint": {
         "fill-color": [
           "match",

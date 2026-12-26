@@ -18,8 +18,9 @@ _COV_COMMON = (
     "(theoretical coverage maps are simulations of where network access should be possible). "
     "The operators produce them and ARCEP checks them by field tests; they are not measurements. "
     "One item per territory holds every operator's map for that territory, in the territory's "
-    "own CRS, one row per operator, coverage level (where the map has levels) and (in "
-    "metropolitan France) department. `operateur` is the network the coverage is on "
+    "own CRS, one row per commercial operator (`operateur_commercial`), network "
+    "(`operateur_infra`), coverage level (where the map has levels) and (in metropolitan "
+    "France) department. `operateur` is the network the coverage is on "
     "(`operateur_infra`); where an operator's customers roam on another network, the row's "
     "`operateur_commercial` names the operator selling the service."
 )
@@ -262,7 +263,9 @@ CODE_NOTES = {
             "code."),
     64740: ("Code 64740 is as the Zeop 5G map gives it, in `operateur` and in `operateur_infra` "
             "(where other maps give a short code); every other Zeop map gives 64704. The name "
-            "Zeop Mobile follows the map's `operateur_commercial` ZEOP."),
+            "Zeop Mobile follows the map's `operateur_commercial` ZEOP. The row is Zeop's own "
+            "coverage, not roaming, although `operateur_commercial = operateur_infra` is false "
+            "for it."),
     34003: ("Code 34003 (UTS, Saint-Martin) is as the maps give it; ARCEP's coverage operator "
             "table lists UTS as 34012, its QoS table as 34003."),
 }

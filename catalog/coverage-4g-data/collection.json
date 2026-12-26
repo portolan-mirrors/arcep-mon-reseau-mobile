@@ -201,12 +201,12 @@
       "href": "./styles/all-operators.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "All operators: theoretical 4G data coverage",
-      "description": "Every network operator's map (operateur) drawn on top of the others, each in its own colour at low opacity, in metropolitan France and the overseas territories. Darker areas are covered by more networks. Where an operator's customers roam on another network, ARCEP files that coverage under the host network's code, so it shows in the host's colour. Operators: Orange France, SFR, Bouygues Telecom, Free Mobile, Dauphin Telecom, Digicel AFG, Free Caraïbe, Orange Caraïbe, Outremer Telecom, SRR, Telco-OI, UTS, Zeop Mobile.",
+      "description": "Every network operator's own map (operateur) drawn on top of the others, each in its own colour at low opacity, in metropolitan France and the overseas territories. Darker areas are covered by more networks. Coverage an operator sells through roaming on another network is left out, since it adds no network. Operators: Orange France, SFR, Bouygues Telecom, Free Mobile, Dauphin Telecom, Digicel AFG, Free Caraïbe, Orange Caraïbe, Outremer Telecom, SRR, Telco-OI, UTS, Zeop Mobile.",
       "roles": [
         "style"
       ],
-      "file:size": 1821,
-      "file:checksum": "1220c7e973571593692f6788e02d870c8342b207606ba6c6567445b82b3d90b29a3b"
+      "file:size": 2585,
+      "file:checksum": "12204a91d661a6c37e5bae77cd5cb3f1cb845781c18c2a3f39d549a887fa0ede3203"
     },
     "thumbnail": {
       "href": "./thumbnail.png",

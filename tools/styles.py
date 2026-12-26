@@ -147,17 +147,26 @@ def coverage_styles(cid: str, rep: dict, title: str) -> list[dict]:
             "json": _style(cid, f"{name}: {title}", desc, layers, mz),
         })
     pairs = _op_colours(names)
-    desc = ("Every network operator's map (operateur) drawn on top of the others, each in its "
-            "own colour at low opacity, in metropolitan France and the overseas territories. "
-            "Darker areas are covered by more networks. Where an operator's customers roam on "
-            "another network, ARCEP files that coverage under the host network's code, so it "
-            "shows in the host's colour. Operators: " + ", ".join(names) + ".")
+    # Roaming rows (a commercial operator on another operator's network, whose
+    # operateur_infra is itself a commercial code) are left out, so each
+    # network is painted once. The Zeop 5G row's operateur_infra is 64740,
+    # not a short code, and it is Zeop's own coverage, so it stays.
+    shorts = sorted({v for it in rep["items"].values()
+                     for v in _measured(it["profiles"].get("operateur_commercial") or [])})
+    own_only = ["!", ["all", ["!=", ["get", "operateur_commercial"], ["get", "operateur_infra"]],
+                      ["in", ["get", "operateur_infra"], ["literal", shorts]]]]
+    desc = ("Every network operator's own map (operateur) drawn on top of the others, each in "
+            "its own colour at low opacity, in metropolitan France and the overseas "
+            "territories. Darker areas are covered by more networks. Coverage an operator "
+            "sells through roaming on another network is left out, since it adds no network. "
+            "Operators: " + ", ".join(names) + ".")
     out.append({
         "id": "all-operators", "title": f"All operators: {lower_first(title)}",
         "default": not metro_present,
         "checks": [("operateur_nom", names)],
         "json": _style(cid, f"All operators: {title}", desc, [
             {"id": "coverage", "type": "fill", "source": cid, "source-layer": "coverage",
+             "filter": own_only,
              "paint": {"fill-color": _match("operateur_nom", pairs, "#bdbdbd"),
                        "fill-opacity": 0.3}}], mz),
     })
